@@ -203,7 +203,9 @@ function App() {
 
         setRepositories(featured);
 
-        const languageCounts = repos.reduce((counts, repo) => {
+        const languageCounts = repos
+          .filter((repo) => !HIDDEN_REPOSITORIES.has(repo.name))
+          .reduce((counts, repo) => {
           if (repo.language) {
             counts[repo.language] = (counts[repo.language] || 0) + 1;
           }
@@ -228,7 +230,11 @@ function App() {
       }
 
       if (eventsResult.status === 'fulfilled') {
-        setEvents(eventsResult.value);
+        const visibleEvents = eventsResult.value.filter((event) => {
+          const repositoryName = event.repo?.name?.split('/').pop();
+          return !HIDDEN_REPOSITORIES.has(repositoryName);
+        });
+        setEvents(visibleEvents);
       } else if (eventsResult.reason?.name !== 'AbortError') {
         console.error('Failed to fetch recent activity:', eventsResult.reason);
       }
