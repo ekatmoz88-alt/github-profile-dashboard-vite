@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import PortfolioShowcase from './PortfolioShowcase';
 
 const USERNAME = 'ekatmoz88-alt';
 
@@ -269,6 +270,8 @@ function App() {
               GitHub профиль ↗
             </a>
           </div>
+
+          <PortfolioShowcase />
 
           <section className="featured-projects">
             <h2 className="featured-projects-heading">Featured Projects</h2>
