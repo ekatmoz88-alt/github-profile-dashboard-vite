@@ -6,6 +6,7 @@ const PROJECTS = {
     {
       number: '01',
       title: 'API Documentation & Integration Analysis',
+      url: 'https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/',
       subtitle: 'Как детали обмениваются друг с другом',
       image: 'https://images.openai.com/static-rsc-4/Y3LWQd28UpmfNb0k3_DT-uE1f7Xa8sFzBIv8S2Jutndo_yOdnshrS7HY5V5Wsgx9HornqbFVewGXLRjgucfAqe5VOKyJIZc_NziZN5-oXg9MqSwLjeKIxlKaXxjGagKap50UmnHHxdZvax3MgqnWmM0HxsGDqctrNf6-QwOY_0ovln60ibhilucGfSZSqnWX?purpose=fullsize',
       alt: 'Два набора LEGO, соединённые для обмена деталями',
@@ -68,6 +69,7 @@ const PROJECTS = {
     {
       number: '01',
       title: 'API Documentation & Integration Analysis',
+      url: 'https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/',
       subtitle: 'How separate parts exchange information',
       image: 'https://images.openai.com/static-rsc-4/Y3LWQd28UpmfNb0k3_DT-uE1f7Xa8sFzBIv8S2Jutndo_yOdnshrS7HY5V5Wsgx9HornqbFVewGXLRjgucfAqe5VOKyJIZc_NziZN5-oXg9MqSwLjeKIxlKaXxjGagKap50UmnHHxdZvax3MgqnWmM0HxsGDqctrNf6-QwOY_0ovln60ibhilucGfSZSqnWX?purpose=fullsize',
       alt: 'Two LEGO sets connected to exchange parts',
