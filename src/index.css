@@ -260,3 +260,49 @@ h1, h2 { font-family: inherit; }
 @media (max-width: 980px) {
   .architecture-case-studies-card { grid-column: 1; }
 }
+
+
+/* Portfolio language controls and external profile links */
+.lego-language-switch {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+.lego-language-switch button {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.footer-links {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.footer-links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #fff;
+}
+.footer-links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .footer-links { flex-wrap: wrap; }
+}
