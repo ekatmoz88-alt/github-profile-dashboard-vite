@@ -400,6 +400,10 @@ function App() {
 
         <footer className="footer">
           <span>Data provided by the GitHub REST API</span>
+          <nav className="footer-links" aria-label="Profile links">
+            <a href="https://www.linkedin.com/in/ekatmoz88/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/ekatmoz88-alt" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </nav>
           <span>Public data · Refresh to update</span>
         </footer>
       </main>
