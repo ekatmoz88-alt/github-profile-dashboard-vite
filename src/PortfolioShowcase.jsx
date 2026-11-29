@@ -1,0 +1,207 @@
+import { useState } from 'react';
+import './PortfolioShowcase.css';
+
+const PROJECTS = {
+  ru: [
+    {
+      number: '01',
+      title: 'API Documentation & Integration Analysis',
+      subtitle: 'Как детали обмениваются друг с другом',
+      image: 'https://images.openai.com/static-rsc-4/Y3LWQd28UpmfNb0k3_DT-uE1f7Xa8sFzBIv8S2Jutndo_yOdnshrS7HY5V5Wsgx9HornqbFVewGXLRjgucfAqe5VOKyJIZc_NziZN5-oXg9MqSwLjeKIxlKaXxjGagKap50UmnHHxdZvax3MgqnWmM0HxsGDqctrNf6-QwOY_0ovln60ibhilucGfSZSqnWX?purpose=fullsize',
+      alt: 'Два набора LEGO, соединённые для обмена деталями',
+      intro: 'Два набора LEGO — машина и робот. Чтобы они работали вместе, нужно понять, как соединить их детали и организовать обмен.',
+      tasks: ['Описываю правила взаимодействия API.', 'Проверяю структуру запросов и ответов.', 'Работаю с данными PostgreSQL.', 'Описываю сценарии обмена информацией.'],
+      plain: 'Объясняю, как соединить две программы, чтобы они правильно обменивались данными.',
+    },
+    {
+      number: '02',
+      title: 'Oracle Global11',
+      subtitle: 'Как разобрать большой ящик LEGO',
+      image: 'https://images.openai.com/static-rsc-4/z1h0LEC8VwSHq1e_F5kSsiPmMEyqZwr9m25LOPhsTdsl0S8Oh5rHzv0r9xdSP0cLVJr4bFLmKKJzMw2mH6NTxsthig8Ipy3M7ATS_GwJjpC5SFLyC2Hkg9nAH5UDn2pUq8xB80ExIpKZiXL58tcaEuevb-7fDdj9j-mrjy0Z6Mbm4WdIHo6P_B7N6qMieOHe?purpose=fullsize',
+      alt: 'Отсортированные детали LEGO в органайзере',
+      intro: 'Большой набор деталей нужно разобрать и систематизировать: определить, какие элементы есть, для чего они нужны и как связаны.',
+      tasks: ['Изучаю структуру базы данных Oracle.', 'Описываю таблицы и связи между ними.', 'Составляю словарь данных.', 'Разбираю структуру данных для OLAP.'],
+      plain: 'Создаю каталог данных, по которому можно понять состав базы и связи между её элементами.',
+    },
+    {
+      number: '03',
+      title: 'Территория / Дескриптор / UMMS',
+      subtitle: 'Как устроен большой конструктор',
+      image: 'https://images.openai.com/static-rsc-4/RT_iGTLpGXGaf54zXVL4j8V0FzTZ2_wo81akRoo1JQpnl_2oXXDEDMqdQQ60IDi3TBjZjehY99o_MX9UYWyC42yTk7FjEeL5mOSmoz4dMlH6nclHiz8brJP5sSC1oxbWO7Ur3l07r5rq82sHBhxWQ8s7_y3Qfn75MpLh4V6Xdce-slYPoYXBV5nhvG67SIvh?purpose=fullsize',
+      alt: 'Город из LEGO с соединёнными зданиями и дорогами',
+      intro: 'Большой город LEGO состоит из зданий, дорог, станций и других элементов. Каждый отвечает за свою задачу, но все части должны работать вместе.',
+      tasks: ['Разбираю назначение модулей системы.', 'Изучаю связи между компонентами.', 'Исследую структуру базы данных.', 'Описываю взаимодействие частей системы.'],
+      plain: 'Показываю, из каких частей состоит система и как они связаны между собой.',
+    },
+    {
+      number: '04',
+      title: 'Дешифратор',
+      subtitle: 'Как разобраться в отдельном механизме',
+      image: 'https://images.openai.com/static-rsc-4/T8GAG4P37vzMnjnZMPbFZe7l-uWOOSeghj5gDZvZoHaDpoy_atrmu4Ubhn4is5Pcj0b_cs8sfsmiV0hUzsrPOL-QYxg53Nf8wi72H51JGu9snR7lZuuSA1IBB0BbawfBDxSBpzYCQe86p9wYacLKbKJIaOQqMX0EbjNwnJkfeQSmzPrWigIYZAwcNhmuT1Yf?purpose=fullsize',
+      alt: 'Сложный механизм, собранный из деталей LEGO',
+      intro: 'В большом конструкторе есть отдельный сложный механизм. Чтобы понять его работу, нужно изучить детали, их назначение и взаимодействие.',
+      tasks: ['Изучаю функции программы.', 'Разбираюсь, какие данные она использует.', 'Исследую взаимодействие её частей.', 'Готовлю техническую документацию.'],
+      plain: 'Восстанавливаю понимание устройства отдельного программного модуля и описываю его работу.',
+    },
+    {
+      number: '05',
+      title: 'Architecture Case Studies',
+      subtitle: 'Как изучать готовые конструкции',
+      image: 'https://images.openai.com/static-rsc-4/Pw_G-xf5qgKmMlm1jmOd9Okk9zOho-COByJ10_H2fUazNFq_S1smZUBzvdhcwN2WRtBMFT_wdRktnS7zVgfkMcbZnIsfPn3z086x6AVNWBVxKIjpuCjCNefHPJuDEohAuCW7kV2Yr2K8XgMFEh1KGQgiBSv_TF1MJtgzO_1h1D3ZewQWuXgg3PyMFGPSV0xM?purpose=fullsize',
+      alt: 'Несколько архитектурных моделей LEGO',
+      intro: 'Несколько готовых LEGO-моделей — дом, мост, автомобиль и башня. Каждую можно разобрать, чтобы понять её устройство и принципы сборки.',
+      tasks: ['Изучаю структуру программных систем.', 'Разбираю связи между компонентами.', 'Создаю архитектурные схемы.', 'Описываю принципы работы систем.'],
+      plain: 'Исследую архитектуру готовых систем и наглядно показываю, как они устроены.',
+    },
+    {
+      number: '06',
+      title: 'QuietGridLabs C4 Editor',
+      subtitle: 'Инструмент для сборки архитектурных схем',
+      image: 'https://images.openai.com/static-rsc-4/Y4Myy70jrKeJxswmkJiGZb4cx6_I8B8ML43hN5Jr2jm5zg847vEZXbx759hyc_-G6LOHo30FwZBmKMRMyvoSl_Sw5wa9BCWkuSjbDI90bfF2X31lw0vp9Ei6Jf7-Vr1HjKBjWvJPZS7wZf_Lx1sa_zYs01Zp2Q9m1FcP-DCMa9SR0OEw4aU31PAGNGXy1MZ?purpose=fullsize',
+      alt: 'План города LEGO из модулей и соединений',
+      intro: 'Сначала для LEGO-города создают план: размещают здания и прокладывают дороги. Для этого нужен удобный инструмент, который помогает расставлять блоки и соединять их.',
+      tasks: ['Разрабатываю редактор архитектурных схем.', 'Использую модель C4.', 'Добавляю элементы и связи между ними.', 'Делаю устройство программных систем наглядным.'],
+      plain: 'Создаю инструмент, с помощью которого архитектуру системы можно собрать из отдельных блоков.',
+    },
+  ],
+  en: [
+    {
+      number: '01',
+      title: 'API Documentation & Integration Analysis',
+      subtitle: 'How separate parts exchange information',
+      image: 'https://images.openai.com/static-rsc-4/Y3LWQd28UpmfNb0k3_DT-uE1f7Xa8sFzBIv8S2Jutndo_yOdnshrS7HY5V5Wsgx9HornqbFVewGXLRjgucfAqe5VOKyJIZc_NziZN5-oXg9MqSwLjeKIxlKaXxjGagKap50UmnHHxdZvax3MgqnWmM0HxsGDqctrNf6-QwOY_0ovln60ibhilucGfSZSqnWX?purpose=fullsize',
+      alt: 'Two LEGO sets connected to exchange parts',
+      intro: 'Imagine two LEGO sets: a car and a robot. To make them work together, you need to understand how their parts connect and how information is exchanged.',
+      tasks: ['Describe API interaction rules.', 'Review request and response structures.', 'Work with PostgreSQL data.', 'Document information-exchange scenarios.'],
+      plain: 'I explain how to connect two applications so they can exchange data correctly.',
+    },
+    {
+      number: '02',
+      title: 'Oracle Global11',
+      subtitle: 'Sorting out a large box of LEGO',
+      image: 'https://images.openai.com/static-rsc-4/z1h0LEC8VwSHq1e_F5kSsiPmMEyqZwr9m25LOPhsTdsl0S8Oh5rHzv0r9xdSP0cLVJr4bFLmKKJzMw2mH6NTxsthig8Ipy3M7ATS_GwJjpC5SFLyC2Hkg9nAH5UDn2pUq8xB80ExIpKZiXL58tcaEuevb-7fDdj9j-mrjy0Z6Mbm4WdIHo6P_B7N6qMieOHe?purpose=fullsize',
+      alt: 'LEGO bricks sorted in an organizer',
+      intro: 'A large collection of pieces needs to be sorted and organized: identify what is available, what each piece is for, and how the pieces relate.',
+      tasks: ['Explore the Oracle database structure.', 'Document tables and relationships.', 'Build a data dictionary.', 'Analyze data structures for OLAP.'],
+      plain: 'I create a data catalogue that explains what the database contains and how its elements are related.',
+    },
+    {
+      number: '03',
+      title: 'Territory / Descriptor / UMMS',
+      subtitle: 'Understanding a large connected system',
+      image: 'https://images.openai.com/static-rsc-4/RT_iGTLpGXGaf54zXVL4j8V0FzTZ2_wo81akRoo1JQpnl_2oXXDEDMqdQQ60IDi3TBjZjehY99o_MX9UYWyC42yTk7FjEeL5mOSmoz4dMlH6nclHiz8brJP5sSC1oxbWO7Ur3l07r5rq82sHBhxWQ8s7_y3Qfn75MpLh4V6Xdce-slYPoYXBV5nhvG67SIvh?purpose=fullsize',
+      alt: 'Connected LEGO city with buildings and roads',
+      intro: 'A LEGO city includes buildings, roads, stations and other elements. Each has its own purpose, but all parts must work together.',
+      tasks: ['Identify the purpose of each system module.', 'Study relationships between components.', 'Investigate the database structure.', 'Document interactions between system parts.'],
+      plain: 'I show what a system consists of and how its parts are connected.',
+    },
+    {
+      number: '04',
+      title: 'Deshifrator',
+      subtitle: 'Understanding one specific mechanism',
+      image: 'https://images.openai.com/static-rsc-4/T8GAG4P37vzMnjnZMPbFZe7l-uWOOSeghj5gDZvZoHaDpoy_atrmu4Ubhn4is5Pcj0b_cs8sfsmiV0hUzsrPOL-QYxg53Nf8wi72H51JGu9snR7lZuuSA1IBB0BbawfBDxSBpzYCQe86p9wYacLKbKJIaOQqMX0EbjNwnJkfeQSmzPrWigIYZAwcNhmuT1Yf?purpose=fullsize',
+      alt: 'Complex mechanism built from LEGO parts',
+      intro: 'A large LEGO build may contain a separate, complex mechanism. To understand how it works, you need to examine its parts, their purpose and how they interact.',
+      tasks: ['Study the application functionality.', 'Identify the data it uses.', 'Investigate interactions between its parts.', 'Prepare technical documentation.'],
+      plain: 'I reconstruct how a software module is structured and explain how it works.',
+    },
+    {
+      number: '05',
+      title: 'Architecture Case Studies',
+      subtitle: 'Studying completed structures',
+      image: 'https://images.openai.com/static-rsc-4/Pw_G-xf5qgKmMlm1jmOd9Okk9zOho-COByJ10_H2fUazNFq_S1smZUBzvdhcwN2WRtBMFT_wdRktnS7zVgfkMcbZnIsfPn3z086x6AVNWBVxKIjpuCjCNefHPJuDEohAuCW7kV2Yr2K8XgMFEh1KGQgiBSv_TF1MJtgzO_1h1D3ZewQWuXgg3PyMFGPSV0xM?purpose=fullsize',
+      alt: 'Several LEGO architecture models',
+      intro: 'Several completed LEGO models — a house, a bridge, a car and a tower. Each can be examined to understand its structure and design principles.',
+      tasks: ['Study software system structures.', 'Analyze relationships between components.', 'Create architecture diagrams.', 'Describe how systems work.'],
+      plain: 'I examine existing system architectures and show how they are structured.',
+    },
+    {
+      number: '06',
+      title: 'QuietGridLabs C4 Editor',
+      subtitle: 'A tool for building architecture diagrams',
+      image: 'https://images.openai.com/static-rsc-4/Y4Myy70jrKeJxswmkJiGZb4cx6_I8B8ML43hN5Jr2jm5zg847vEZXbx759hyc_-G6LOHo30FwZBmKMRMyvoSl_Sw5wa9BCWkuSjbDI90bfF2X31lw0vp9Ei6Jf7-Vr1HjKBjWvJPZS7wZf_Lx1sa_zYs01Zp2Q9m1FcP-DCMa9SR0OEw4aU31PAGNGXy1MZ?purpose=fullsize',
+      alt: 'LEGO city plan made of connected modules',
+      intro: 'A LEGO city starts with a plan: place buildings and connect them with roads. A dedicated tool makes it easier to position blocks and define connections.',
+      tasks: ['Develop an architecture-diagram editor.', 'Use the C4 model.', 'Add elements and relationships.', 'Make software architecture easier to understand visually.'],
+      plain: 'I build a tool that lets people assemble software architecture diagrams from individual blocks.',
+    },
+  ],
+};
+
+const COPY = {
+  ru: {
+    eyebrow: 'ПОРТФОЛИО · СИСТЕМНЫЙ АНАЛИЗ · ТЕХНИЧЕСКОЕ ПИСАТЕЛЬСТВО',
+    title: 'Изучаю системы. Объясняю, как они устроены.',
+    intro: 'Я анализирую программы, API, интеграции и базы данных. Разбираю связи между компонентами, восстанавливаю недостающую документацию и превращаю техническую информацию в понятные схемы и инструкции.',
+    section: 'Шесть проектов — один подход',
+    note: 'LEGO — визуальная метафора. Ниже описаны реальные задачи.',
+    tasks: 'Что я делаю в проекте',
+    plain: 'Простыми словами',
+    closingTitle: 'Что объединяет эти проекты',
+    closing: 'Найти элементы системы → понять назначение каждого → разобраться в связях → проверить логику работы → описать результат. Я изучаю устройство систем, анализирую их компоненты и связи, проверяю логику работы и создаю документацию, по которой другим специалистам проще понимать, поддерживать и развивать программное обеспечение.',
+  },
+  en: {
+    eyebrow: 'PORTFOLIO · SYSTEMS ANALYSIS · TECHNICAL WRITING',
+    title: 'I investigate systems and explain how they work.',
+    intro: 'I analyze software, APIs, integrations and databases. I examine component relationships, reconstruct missing documentation and turn technical information into clear diagrams and instructions.',
+    section: 'Six projects — one approach',
+    note: 'LEGO is a visual metaphor. The descriptions below reflect the actual project work.',
+    tasks: 'What I do in each project',
+    plain: 'In simple terms',
+    closingTitle: 'What connects these projects',
+    closing: 'Identify system elements → understand each element’s purpose → map relationships → verify behavior → document the result. I investigate how systems are built, analyze their components and connections, verify how they work and create documentation that helps other specialists understand, maintain and extend the software.',
+  },
+};
+
+export default function PortfolioShowcase() {
+  const [language, setLanguage] = useState('ru');
+  const copy = COPY[language];
+
+  return (
+    <section className="lego-portfolio" aria-labelledby="lego-portfolio-title">
+      <div className="lego-portfolio-heading">
+        <div>
+          <p className="lego-eyebrow">{copy.eyebrow}</p>
+          <h2 id="lego-portfolio-title">{copy.title}</h2>
+          <p className="lego-intro">{copy.intro}</p>
+        </div>
+        <div className="lego-language-switch" role="group" aria-label="Portfolio language">
+          <button type="button" className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => setLanguage('ru')}>Русский</button>
+          <button type="button" className={language === 'en' ? 'active' : ''} aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>English</button>
+        </div>
+      </div>
+
+      <div className="lego-section-title">
+        <h3>{copy.section}</h3>
+        <p>{copy.note}</p>
+      </div>
+
+      <div className="lego-project-grid">
+        {PROJECTS[language].map((project) => (
+          <article className="lego-project-card" key={project.number}>
+            <div className="lego-project-image">
+              <img src={project.image} alt={project.alt} loading="lazy" />
+              <span>{project.number}</span>
+            </div>
+            <div className="lego-project-content">
+              <h4>{project.title}</h4>
+              <h5>{project.subtitle}</h5>
+              <p className="lego-project-intro">{project.intro}</p>
+              <h6>{copy.tasks}</h6>
+              <ul>{project.tasks.map((task) => <li key={task}>{task}</li>)}</ul>
+              <div className="lego-plain">
+                <span>{copy.plain}</span>
+                <p>{project.plain}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="lego-closing">
+        <h3>{copy.closingTitle}</h3>
+        <p>{copy.closing}</p>
+      </div>
+    </section>
+  );
+}
