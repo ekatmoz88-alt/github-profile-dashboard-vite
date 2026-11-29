@@ -1,6 +1,9 @@
 # Technical Documentation Portfolio
 
-[English](README.md) | [Русский](README.ru.md)
+<p align="center">
+  <a href="README.md"><img src="https://img.shields.io/badge/ENGLISH-Read-243447?style=for-the-badge" alt="English version"></a>
+  <a href="README.ru.md"><img src="https://img.shields.io/badge/РУССКИЙ-Читать-9b5b3f?style=for-the-badge" alt="Русская версия"></a>
+</p>
 
 A public portfolio of technical investigation, architecture reconstruction and evidence-based documentation.
 
