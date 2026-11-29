@@ -17,6 +17,7 @@ const PROJECTS = {
     {
       number: '02',
       title: 'Oracle Global11',
+      url: 'https://ekatmoz88-alt.github.io/global11-demo-data-platform/',
       subtitle: 'Как разобрать большой ящик LEGO',
       image: 'https://images.openai.com/static-rsc-4/z1h0LEC8VwSHq1e_F5kSsiPmMEyqZwr9m25LOPhsTdsl0S8Oh5rHzv0r9xdSP0cLVJr4bFLmKKJzMw2mH6NTxsthig8Ipy3M7ATS_GwJjpC5SFLyC2Hkg9nAH5UDn2pUq8xB80ExIpKZiXL58tcaEuevb-7fDdj9j-mrjy0Z6Mbm4WdIHo6P_B7N6qMieOHe?purpose=fullsize',
       alt: 'Отсортированные детали LEGO в органайзере',
@@ -27,6 +28,7 @@ const PROJECTS = {
     {
       number: '03',
       title: 'Территория / Дескриптор / UMMS',
+      url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/',
       subtitle: 'Как устроен большой конструктор',
       image: 'https://images.openai.com/static-rsc-4/RT_iGTLpGXGaf54zXVL4j8V0FzTZ2_wo81akRoo1JQpnl_2oXXDEDMqdQQ60IDi3TBjZjehY99o_MX9UYWyC42yTk7FjEeL5mOSmoz4dMlH6nclHiz8brJP5sSC1oxbWO7Ur3l07r5rq82sHBhxWQ8s7_y3Qfn75MpLh4V6Xdce-slYPoYXBV5nhvG67SIvh?purpose=fullsize',
       alt: 'Город из LEGO с соединёнными зданиями и дорогами',
@@ -37,6 +39,7 @@ const PROJECTS = {
     {
       number: '04',
       title: 'Дешифратор',
+      url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/materials/deshifrator/',
       subtitle: 'Как разобраться в отдельном механизме',
       image: 'https://images.openai.com/static-rsc-4/T8GAG4P37vzMnjnZMPbFZe7l-uWOOSeghj5gDZvZoHaDpoy_atrmu4Ubhn4is5Pcj0b_cs8sfsmiV0hUzsrPOL-QYxg53Nf8wi72H51JGu9snR7lZuuSA1IBB0BbawfBDxSBpzYCQe86p9wYacLKbKJIaOQqMX0EbjNwnJkfeQSmzPrWigIYZAwcNhmuT1Yf?purpose=fullsize',
       alt: 'Сложный механизм, собранный из деталей LEGO',
@@ -47,6 +50,7 @@ const PROJECTS = {
     {
       number: '05',
       title: 'Architecture Case Studies',
+      url: 'https://github-profile-dashboard-vite.vercel.app/architecture-case-studies.html',
       subtitle: 'Как изучать готовые конструкции',
       image: 'https://images.openai.com/static-rsc-4/Pw_G-xf5qgKmMlm1jmOd9Okk9zOho-COByJ10_H2fUazNFq_S1smZUBzvdhcwN2WRtBMFT_wdRktnS7zVgfkMcbZnIsfPn3z086x6AVNWBVxKIjpuCjCNefHPJuDEohAuCW7kV2Yr2K8XgMFEh1KGQgiBSv_TF1MJtgzO_1h1D3ZewQWuXgg3PyMFGPSV0xM?purpose=fullsize',
       alt: 'Несколько архитектурных моделей LEGO',
@@ -57,6 +61,7 @@ const PROJECTS = {
     {
       number: '06',
       title: 'QuietGridLabs C4 Editor',
+      url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
       subtitle: 'Инструмент для сборки архитектурных схем',
       image: 'https://images.openai.com/static-rsc-4/Y4Myy70jrKeJxswmkJiGZb4cx6_I8B8ML43hN5Jr2jm5zg847vEZXbx759hyc_-G6LOHo30FwZBmKMRMyvoSl_Sw5wa9BCWkuSjbDI90bfF2X31lw0vp9Ei6Jf7-Vr1HjKBjWvJPZS7wZf_Lx1sa_zYs01Zp2Q9m1FcP-DCMa9SR0OEw4aU31PAGNGXy1MZ?purpose=fullsize',
       alt: 'План города LEGO из модулей и соединений',
@@ -80,6 +85,7 @@ const PROJECTS = {
     {
       number: '02',
       title: 'Oracle Global11',
+      url: 'https://ekatmoz88-alt.github.io/global11-demo-data-platform/',
       subtitle: 'Sorting out a large box of LEGO',
       image: 'https://images.openai.com/static-rsc-4/z1h0LEC8VwSHq1e_F5kSsiPmMEyqZwr9m25LOPhsTdsl0S8Oh5rHzv0r9xdSP0cLVJr4bFLmKKJzMw2mH6NTxsthig8Ipy3M7ATS_GwJjpC5SFLyC2Hkg9nAH5UDn2pUq8xB80ExIpKZiXL58tcaEuevb-7fDdj9j-mrjy0Z6Mbm4WdIHo6P_B7N6qMieOHe?purpose=fullsize',
       alt: 'LEGO bricks sorted in an organizer',
@@ -90,6 +96,7 @@ const PROJECTS = {
     {
       number: '03',
       title: 'Territory / Descriptor / UMMS',
+      url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/',
       subtitle: 'Understanding a large connected system',
       image: 'https://images.openai.com/static-rsc-4/RT_iGTLpGXGaf54zXVL4j8V0FzTZ2_wo81akRoo1JQpnl_2oXXDEDMqdQQ60IDi3TBjZjehY99o_MX9UYWyC42yTk7FjEeL5mOSmoz4dMlH6nclHiz8brJP5sSC1oxbWO7Ur3l07r5rq82sHBhxWQ8s7_y3Qfn75MpLh4V6Xdce-slYPoYXBV5nhvG67SIvh?purpose=fullsize',
       alt: 'Connected LEGO city with buildings and roads',
@@ -100,6 +107,7 @@ const PROJECTS = {
     {
       number: '04',
       title: 'Deshifrator',
+      url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/materials/deshifrator/',
       subtitle: 'Understanding one specific mechanism',
       image: 'https://images.openai.com/static-rsc-4/T8GAG4P37vzMnjnZMPbFZe7l-uWOOSeghj5gDZvZoHaDpoy_atrmu4Ubhn4is5Pcj0b_cs8sfsmiV0hUzsrPOL-QYxg53Nf8wi72H51JGu9snR7lZuuSA1IBB0BbawfBDxSBpzYCQe86p9wYacLKbKJIaOQqMX0EbjNwnJkfeQSmzPrWigIYZAwcNhmuT1Yf?purpose=fullsize',
       alt: 'Complex mechanism built from LEGO parts',
@@ -110,6 +118,7 @@ const PROJECTS = {
     {
       number: '05',
       title: 'Architecture Case Studies',
+      url: 'https://github-profile-dashboard-vite.vercel.app/architecture-case-studies.html',
       subtitle: 'Studying completed structures',
       image: 'https://images.openai.com/static-rsc-4/Pw_G-xf5qgKmMlm1jmOd9Okk9zOho-COByJ10_H2fUazNFq_S1smZUBzvdhcwN2WRtBMFT_wdRktnS7zVgfkMcbZnIsfPn3z086x6AVNWBVxKIjpuCjCNefHPJuDEohAuCW7kV2Yr2K8XgMFEh1KGQgiBSv_TF1MJtgzO_1h1D3ZewQWuXgg3PyMFGPSV0xM?purpose=fullsize',
       alt: 'Several LEGO architecture models',
@@ -120,6 +129,7 @@ const PROJECTS = {
     {
       number: '06',
       title: 'QuietGridLabs C4 Editor',
+      url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
       subtitle: 'A tool for building architecture diagrams',
       image: 'https://images.openai.com/static-rsc-4/Y4Myy70jrKeJxswmkJiGZb4cx6_I8B8ML43hN5Jr2jm5zg847vEZXbx759hyc_-G6LOHo30FwZBmKMRMyvoSl_Sw5wa9BCWkuSjbDI90bfF2X31lw0vp9Ei6Jf7-Vr1HjKBjWvJPZS7wZf_Lx1sa_zYs01Zp2Q9m1FcP-DCMa9SR0OEw4aU31PAGNGXy1MZ?purpose=fullsize',
       alt: 'LEGO city plan made of connected modules',
@@ -180,13 +190,30 @@ export default function PortfolioShowcase() {
 
       <div className="lego-project-grid">
         {PROJECTS[language].map((project) => (
-          <article className="lego-project-card" key={project.number}>
+          <article
+            className="lego-project-card"
+            key={project.number}
+            tabIndex={0}
+            role="link"
+            aria-label={`Open live project: ${project.title}`}
+            onClick={(event) => {
+              if (event.target.closest('a, button')) return;
+              window.open(project.url, '_blank', 'noopener,noreferrer');
+            }}
+            onKeyDown={(event) => {
+              if (event.target !== event.currentTarget) return;
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                window.open(project.url, '_blank', 'noopener,noreferrer');
+              }
+            }}
+          >
             <div className="lego-project-image">
               <img src={project.image} alt={project.alt} loading="lazy" />
               <span>{project.number}</span>
             </div>
             <div className="lego-project-content">
-              <h4>{project.title}</h4>
+              <h4><a href={project.url} target="_blank" rel="noopener noreferrer">{project.title} ↗</a></h4>
               <h5>{project.subtitle}</h5>
               <p className="lego-project-intro">{project.intro}</p>
               <h6>{copy.tasks}</h6>
@@ -195,6 +222,7 @@ export default function PortfolioShowcase() {
                 <span>{copy.plain}</span>
                 <p>{project.plain}</p>
               </div>
+              <a className="lego-project-link" href={project.url} target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'Открыть живой проект' : 'Open live project'} ↗</a>
             </div>
           </article>
         ))}
