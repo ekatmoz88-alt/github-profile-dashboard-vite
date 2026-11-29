@@ -284,6 +284,11 @@ export default function PortfolioShowcase() {
                 <p>{project.plain}</p>
               </div>
               <a className="lego-project-link" href={project.url} target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'Открыть живой проект' : 'Open live project'} ↗</a>
+              {project.repoUrl && (
+                <a className="lego-project-link" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                  {language === 'ru' ? 'Репозиторий GitHub' : 'GitHub repository'} ↗
+                </a>
+              )}
             </div>
           </article>
         ))}
