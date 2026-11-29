@@ -59,6 +59,18 @@ const PROJECTS = {
       plain: 'Исследую архитектуру готовых систем и наглядно показываю, как они устроены.',
     },
     {
+      number: '07',
+      title: 'Network Schedule Documentation',
+      url: 'https://ekatmoz88-alt.github.io/network-schedule-docs/',
+      repoUrl: 'https://github.com/ekatmoz88-alt/network-schedule-docs',
+      subtitle: 'Как пакеты проходят через сеть',
+      illustration: 'network',
+      alt: 'LEGO-сеть: узлы соединены каналами с центральным коммутатором, по каналам передаются пакеты',
+      intro: 'Сетевая модель объединяет узлы SpaceWire и Ethernet. Документация показывает, как пакеты проходят через коммутатор, как работает wormhole routing и при каких условиях возникают deadlock и конфликты временных слотов.',
+      tasks: ['Описываю топологию SpaceWire и Ethernet.', 'Разбираю передачу пакетов и wormhole routing.', 'Анализирую условия возникновения deadlock.', 'Проверяю распределение и конфликты временных слотов.'],
+      plain: 'Показываю, как узлы обмениваются пакетами через коммутатор и как расписание помогает избежать блокировок.',
+    },
+    {
       number: '06',
       title: 'QuietGridLabs C4 Editor',
       url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
@@ -127,6 +139,18 @@ const PROJECTS = {
       plain: 'I examine existing system architectures and show how they are structured.',
     },
     {
+      number: '07',
+      title: 'Network Schedule Documentation',
+      url: 'https://ekatmoz88-alt.github.io/network-schedule-docs/',
+      repoUrl: 'https://github.com/ekatmoz88-alt/network-schedule-docs',
+      subtitle: 'How packets move through a network',
+      illustration: 'network',
+      alt: 'LEGO network: nodes connected through channels to a central switch, with packets in transit',
+      intro: 'The network model combines SpaceWire and Ethernet nodes. The documentation explains packet paths through a switch, wormhole routing, deadlock conditions and time-slot conflicts.',
+      tasks: ['Document SpaceWire and Ethernet topology.', 'Explain packet transfer and wormhole routing.', 'Analyze conditions that can cause deadlock.', 'Review time-slot allocation and conflicts.'],
+      plain: 'I show how network nodes exchange packets through a switch and how scheduling helps prevent blocking.',
+    },
+    {
       number: '06',
       title: 'QuietGridLabs C4 Editor',
       url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
@@ -145,7 +169,7 @@ const COPY = {
     eyebrow: 'ПОРТФОЛИО · СИСТЕМНЫЙ АНАЛИЗ · ТЕХНИЧЕСКОЕ ПИСАТЕЛЬСТВО',
     title: 'Изучаю системы. Объясняю, как они устроены.',
     intro: 'Я анализирую программы, API, интеграции и базы данных. Разбираю связи между компонентами, восстанавливаю недостающую документацию и превращаю техническую информацию в понятные схемы и инструкции.',
-    section: 'Шесть проектов — один подход',
+    section: 'Семь проектов — один подход',
     note: 'LEGO — визуальная метафора. Ниже описаны реальные задачи.',
     tasks: 'Что я делаю в проекте',
     plain: 'Простыми словами',
@@ -156,7 +180,7 @@ const COPY = {
     eyebrow: 'PORTFOLIO · SYSTEMS ANALYSIS · TECHNICAL WRITING',
     title: 'I investigate systems and explain how they work.',
     intro: 'I analyze software, APIs, integrations and databases. I examine component relationships, reconstruct missing documentation and turn technical information into clear diagrams and instructions.',
-    section: 'Six projects — one approach',
+    section: 'Seven projects — one approach',
     note: 'LEGO is a visual metaphor. The descriptions below reflect the actual project work.',
     tasks: 'What I do in each project',
     plain: 'In simple terms',
@@ -209,7 +233,44 @@ export default function PortfolioShowcase() {
             }}
           >
             <div className="lego-project-image">
-              <img src={project.image} alt={project.alt} loading="lazy" />
+              {project.illustration === 'network' ? (
+                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
+                  <rect width="640" height="360" fill="#e9e3dc" />
+                  <defs><pattern id="network-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#c9c1b8" /></pattern></defs>
+                  <rect width="640" height="360" fill="url(#network-grid)" />
+                  <g fill="none" stroke="#647987" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M130 94 L286 164 L490 83 M130 265 L286 196 L490 265" />
+                    <path d="M130 94 L130 265 M490 83 L490 265" strokeWidth="5" strokeDasharray="9 10" opacity=".65" />
+                  </g>
+                  <g fill="#a45b3e" stroke="#8f4e35" strokeWidth="2">
+                    <rect x="213" y="126" width="30" height="13" rx="4" transform="rotate(24 228 132)" />
+                    <rect x="385" y="112" width="30" height="13" rx="4" transform="rotate(-22 400 118)" />
+                    <rect x="360" y="219" width="30" height="13" rx="4" transform="rotate(22 375 225)" />
+                  </g>
+                  <g>
+                    {[[78,55,'A'],[78,230,'B'],[458,44,'C'],[458,230,'D']].map(([x,y,n]) => (
+                      <g key={n} transform={`translate(${x} ${y})`}>
+                        <rect x="0" y="12" width="104" height="68" rx="9" fill="#fff" stroke="#c9bfb5" strokeWidth="2" />
+                        <rect x="10" y="0" width="22" height="16" rx="5" fill="#a45b3e" /><rect x="42" y="0" width="22" height="16" rx="5" fill="#a45b3e" /><rect x="74" y="0" width="22" height="16" rx="5" fill="#a45b3e" />
+                        <circle cx="52" cy="45" r="15" fill="#d9e3e7" stroke="#647987" strokeWidth="3" /><circle cx="52" cy="45" r="5" fill="#647987" />
+                        <text x="52" y="99" textAnchor="middle" fill="#596b78" fontSize="11" fontWeight="800">NODE {n}</text>
+                      </g>
+                    ))}
+                  </g>
+                  <g transform="translate(250 132)">
+                    <rect x="0" y="12" width="142" height="88" rx="12" fill="#202a35" stroke="#a45b3e" strokeWidth="4" />
+                    <rect x="12" y="0" width="27" height="17" rx="5" fill="#a45b3e" /><rect x="57" y="0" width="27" height="17" rx="5" fill="#a45b3e" /><rect x="102" y="0" width="27" height="17" rx="5" fill="#a45b3e" />
+                    <g fill="#e9e3dc"><rect x="18" y="37" width="14" height="14" rx="3" /><rect x="42" y="37" width="14" height="14" rx="3" /><rect x="66" y="37" width="14" height="14" rx="3" /><rect x="90" y="37" width="14" height="14" rx="3" /><rect x="114" y="37" width="14" height="14" rx="3" /></g>
+                    <text x="71" y="80" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="800" letterSpacing="1">SWITCH</text>
+                  </g>
+                  <g fill="#a45b3e" stroke="#fff" strokeWidth="2">
+                    <rect x="183" y="151" width="23" height="15" rx="3" /><rect x="420" y="165" width="23" height="15" rx="3" /><rect x="304" y="82" width="23" height="15" rx="3" />
+                  </g>
+                  <text x="320" y="31" textAnchor="middle" fill="#596b78" fontSize="11" fontWeight="800" letterSpacing="1">PACKET ROUTING · NETWORK SCHEDULE</text>
+                </svg>
+              ) : (
+                <img src={project.image} alt={project.alt} loading="lazy" />
+              )}
               <span>{project.number}</span>
             </div>
             <div className="lego-project-content">
