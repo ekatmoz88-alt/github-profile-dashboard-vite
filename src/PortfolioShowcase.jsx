@@ -66,7 +66,7 @@ const PROJECTS = {
       subtitle: 'Как пакеты проходят через сеть',
       illustration: 'network',
       alt: 'LEGO-сеть: узлы соединены каналами с центральным коммутатором, по каналам передаются пакеты',
-      intro: 'Сетевая модель объединяет узлы SpaceWire и Ethernet. Документация показывает, как пакеты проходят через коммутатор, как работает wormhole routing и при каких условиях возникают deadlock и конфликты временных слотов.',
+      intro: 'Представь четыре LEGO-модуля, соединённые дорожками. Каждый модуль — сетевой узел, центральная большая деталь — коммутатор, а маленькие плитки — пакеты данных. По дорожкам пакеты идут к нужному узлу. В проекте я описываю реальные правила этой передачи для SpaceWire и Ethernet: wormhole routing, расписание временных слотов и ситуации, в которых сеть может заблокироваться (deadlock).',
       tasks: ['Описываю топологию SpaceWire и Ethernet.', 'Разбираю передачу пакетов и wormhole routing.', 'Анализирую условия возникновения deadlock.', 'Проверяю распределение и конфликты временных слотов.'],
       plain: 'Показываю, как узлы обмениваются пакетами через коммутатор и как расписание помогает избежать блокировок.',
     },
@@ -146,7 +146,7 @@ const PROJECTS = {
       subtitle: 'How packets move through a network',
       illustration: 'network',
       alt: 'LEGO network: nodes connected through channels to a central switch, with packets in transit',
-      intro: 'The network model combines SpaceWire and Ethernet nodes. The documentation explains packet paths through a switch, wormhole routing, deadlock conditions and time-slot conflicts.',
+      intro: 'Imagine four LEGO modules joined by tracks. Each module is a network node, the large central brick is a switch, and the small tiles are data packets. Packets travel along the tracks to the right node. The project documents the real SpaceWire and Ethernet rules behind this model: wormhole routing, time-slot scheduling and the conditions that can block the network (deadlock).',
       tasks: ['Document SpaceWire and Ethernet topology.', 'Explain packet transfer and wormhole routing.', 'Analyze conditions that can cause deadlock.', 'Review time-slot allocation and conflicts.'],
       plain: 'I show how network nodes exchange packets through a switch and how scheduling helps prevent blocking.',
     },
@@ -235,38 +235,72 @@ export default function PortfolioShowcase() {
             <div className="lego-project-image">
               {project.illustration === 'network' ? (
                 <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
-                  <rect width="640" height="360" fill="#e9e3dc" />
-                  <defs><pattern id="network-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#c9c1b8" /></pattern></defs>
-                  <rect width="640" height="360" fill="url(#network-grid)" />
-                  <g fill="none" stroke="#647987" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M130 94 L286 164 L490 83 M130 265 L286 196 L490 265" />
-                    <path d="M130 94 L130 265 M490 83 L490 265" strokeWidth="5" strokeDasharray="9 10" opacity=".65" />
+                  <defs>
+                    <pattern id="lego-floor" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#eee8df"/><circle cx="14" cy="14" r="1.5" fill="#d7cec2"/></pattern>
+                    <linearGradient id="brick-red" x2="0" y2="1"><stop stopColor="#e46b4f"/><stop offset="1" stopColor="#b83e2d"/></linearGradient>
+                    <linearGradient id="brick-blue" x2="0" y2="1"><stop stopColor="#5a9fc1"/><stop offset="1" stopColor="#286783"/></linearGradient>
+                    <linearGradient id="brick-yellow" x2="0" y2="1"><stop stopColor="#f5ca55"/><stop offset="1" stopColor="#d99b24"/></linearGradient>
+                    <linearGradient id="brick-dark" x2="0" y2="1"><stop stopColor="#485968"/><stop offset="1" stopColor="#263744"/></linearGradient>
+                    <g id="stud"><ellipse cx="0" cy="0" rx="8" ry="4" fill="#fff" opacity=".28"/><path d="M-8 0v-4c0-2 3-4 8-4s8 2 8 4v4c0 2-3 4-8 4s-8-2-8-4Z" fill="currentColor" stroke="#000" strokeOpacity=".12"/></g>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#lego-floor)"/>
+                  <path d="M0 292 320 205 640 292v68H0Z" fill="#e1d8cc"/>
+                  <g fill="none" stroke="#8c9ca2" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M145 111 282 166 495 105M145 249 282 195 495 250"/>
                   </g>
-                  <g fill="#a45b3e" stroke="#8f4e35" strokeWidth="2">
-                    <rect x="213" y="126" width="30" height="13" rx="4" transform="rotate(24 228 132)" />
-                    <rect x="385" y="112" width="30" height="13" rx="4" transform="rotate(-22 400 118)" />
-                    <rect x="360" y="219" width="30" height="13" rx="4" transform="rotate(22 375 225)" />
+                  <g fill="none" stroke="#d7e4e6" strokeWidth="5" strokeLinecap="round" strokeDasharray="5 13">
+                    <path d="M145 111 282 166 495 105M145 249 282 195 495 250"/>
                   </g>
-                  <g>
-                    {[[78,55,'A'],[78,230,'B'],[458,44,'C'],[458,230,'D']].map(([x,y,n]) => (
-                      <g key={n} transform={`translate(${x} ${y})`}>
-                        <rect x="0" y="12" width="104" height="68" rx="9" fill="#fff" stroke="#c9bfb5" strokeWidth="2" />
-                        <rect x="10" y="0" width="22" height="16" rx="5" fill="#a45b3e" /><rect x="42" y="0" width="22" height="16" rx="5" fill="#a45b3e" /><rect x="74" y="0" width="22" height="16" rx="5" fill="#a45b3e" />
-                        <circle cx="52" cy="45" r="15" fill="#d9e3e7" stroke="#647987" strokeWidth="3" /><circle cx="52" cy="45" r="5" fill="#647987" />
-                        <text x="52" y="99" textAnchor="middle" fill="#596b78" fontSize="11" fontWeight="800">NODE {n}</text>
-                      </g>
-                    ))}
+                  <g transform="translate(78 69)">
+                    <path d="M0 22 17 10h100l17 12v72l-17 12H17L0 94Z" fill="#943c2e"/>
+                    <path d="M0 22 17 10h100l17 12-17 12H17Z" fill="url(#brick-red)"/>
+                    <path d="M0 22v72l17 12V34Z" fill="#a83c2e"/>
+                    <path d="M17 34h100v60H17Z" fill="url(#brick-red)"/>
+                    <g style={{color:"#f08a70"}}><use href="#stud" x="35" y="21"/><use href="#stud" x="70" y="21"/><use href="#stud" x="105" y="21"/></g>
+                    <rect x="34" y="51" width="66" height="28" rx="7" fill="#fff2e8" opacity=".95"/>
+                    <text x="67" y="69" textAnchor="middle" fill="#793c31" fontSize="12" fontWeight="900">NODE A</text>
                   </g>
-                  <g transform="translate(250 132)">
-                    <rect x="0" y="12" width="142" height="88" rx="12" fill="#202a35" stroke="#a45b3e" strokeWidth="4" />
-                    <rect x="12" y="0" width="27" height="17" rx="5" fill="#a45b3e" /><rect x="57" y="0" width="27" height="17" rx="5" fill="#a45b3e" /><rect x="102" y="0" width="27" height="17" rx="5" fill="#a45b3e" />
-                    <g fill="#e9e3dc"><rect x="18" y="37" width="14" height="14" rx="3" /><rect x="42" y="37" width="14" height="14" rx="3" /><rect x="66" y="37" width="14" height="14" rx="3" /><rect x="90" y="37" width="14" height="14" rx="3" /><rect x="114" y="37" width="14" height="14" rx="3" /></g>
-                    <text x="71" y="80" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="800" letterSpacing="1">SWITCH</text>
+                  <g transform="translate(78 215)">
+                    <path d="M0 22 17 10h100l17 12v72l-17 12H17L0 94Z" fill="#20566e"/>
+                    <path d="M0 22 17 10h100l17 12-17 12H17Z" fill="url(#brick-blue)"/>
+                    <path d="M0 22v72l17 12V34Z" fill="#286783"/>
+                    <path d="M17 34h100v60H17Z" fill="url(#brick-blue)"/>
+                    <g style={{color:"#8bc4dc"}}><use href="#stud" x="35" y="21"/><use href="#stud" x="70" y="21"/><use href="#stud" x="105" y="21"/></g>
+                    <rect x="34" y="51" width="66" height="28" rx="7" fill="#edf8fc"/>
+                    <text x="67" y="69" textAnchor="middle" fill="#24566b" fontSize="12" fontWeight="900">NODE B</text>
                   </g>
-                  <g fill="#a45b3e" stroke="#fff" strokeWidth="2">
-                    <rect x="183" y="151" width="23" height="15" rx="3" /><rect x="420" y="165" width="23" height="15" rx="3" /><rect x="304" y="82" width="23" height="15" rx="3" />
+                  <g transform="translate(447 63)">
+                    <path d="M0 22 17 10h100l17 12v72l-17 12H17L0 94Z" fill="#a8791d"/>
+                    <path d="M0 22 17 10h100l17 12-17 12H17Z" fill="url(#brick-yellow)"/>
+                    <path d="M0 22v72l17 12V34Z" fill="#bf8d24"/>
+                    <path d="M17 34h100v60H17Z" fill="url(#brick-yellow)"/>
+                    <g style={{color:"#ffe18a"}}><use href="#stud" x="35" y="21"/><use href="#stud" x="70" y="21"/><use href="#stud" x="105" y="21"/></g>
+                    <rect x="34" y="51" width="66" height="28" rx="7" fill="#fff9df"/>
+                    <text x="67" y="69" textAnchor="middle" fill="#76551c" fontSize="12" fontWeight="900">NODE C</text>
                   </g>
-                  <text x="320" y="31" textAnchor="middle" fill="#596b78" fontSize="11" fontWeight="800" letterSpacing="1">PACKET ROUTING · NETWORK SCHEDULE</text>
+                  <g transform="translate(447 215)">
+                    <path d="M0 22 17 10h100l17 12v72l-17 12H17L0 94Z" fill="#20566e"/>
+                    <path d="M0 22 17 10h100l17 12-17 12H17Z" fill="url(#brick-blue)"/>
+                    <path d="M0 22v72l17 12V34Z" fill="#286783"/>
+                    <path d="M17 34h100v60H17Z" fill="url(#brick-blue)"/>
+                    <g style={{color:"#8bc4dc"}}><use href="#stud" x="35" y="21"/><use href="#stud" x="70" y="21"/><use href="#stud" x="105" y="21"/></g>
+                    <rect x="34" y="51" width="66" height="28" rx="7" fill="#edf8fc"/>
+                    <text x="67" y="69" textAnchor="middle" fill="#24566b" fontSize="12" fontWeight="900">NODE D</text>
+                  </g>
+                  <g transform="translate(242 121)">
+                    <path d="M0 27 22 10h154l22 17v105l-22 17H22L0 132Z" fill="#1e303c"/>
+                    <path d="M0 27 22 10h154l22 17-22 17H22Z" fill="url(#brick-dark)"/>
+                    <path d="M0 27v105l22 17V44Z" fill="#263744"/>
+                    <path d="M22 44h154v88H22Z" fill="#344b5a"/>
+                    <g style={{color:"#8194a0"}}><use href="#stud" x="48" y="26"/><use href="#stud" x="92" y="26"/><use href="#stud" x="136" y="26"/><use href="#stud" x="48" y="63"/><use href="#stud" x="92" y="63"/><use href="#stud" x="136" y="63"/></g>
+                    <g fill="#e9f2f4"><rect x="35" y="83" width="13" height="13" rx="3"/><rect x="58" y="83" width="13" height="13" rx="3"/><rect x="81" y="83" width="13" height="13" rx="3"/><rect x="104" y="83" width="13" height="13" rx="3"/><rect x="127" y="83" width="13" height="13" rx="3"/></g>
+                    <text x="99" y="121" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="900" letterSpacing="2">SWITCH</text>
+                  </g>
+                  <g transform="translate(189 142) rotate(22)"><rect width="34" height="19" rx="4" fill="#e46b4f" stroke="#fff" strokeWidth="2"/><circle cx="9" cy="9" r="3" fill="#ffd7ca"/><circle cx="25" cy="9" r="3" fill="#ffd7ca"/></g>
+                  <g transform="translate(409 148) rotate(-17)"><rect width="34" height="19" rx="4" fill="#f2c34d" stroke="#fff" strokeWidth="2"/><circle cx="9" cy="9" r="3" fill="#fff1b7"/><circle cx="25" cy="9" r="3" fill="#fff1b7"/></g>
+                  <g transform="translate(306 80) rotate(-5)"><rect width="34" height="19" rx="4" fill="#5a9fc1" stroke="#fff" strokeWidth="2"/><circle cx="9" cy="9" r="3" fill="#d8f2ff"/><circle cx="25" cy="9" r="3" fill="#d8f2ff"/></g>
+                  <text x="320" y="28" textAnchor="middle" fill="#53636b" fontSize="11" fontWeight="900" letterSpacing="1.4">FOUR LEGO NODES · ONE NETWORK</text>
+                  <text x="320" y="342" textAnchor="middle" fill="#53636b" fontSize="10" fontWeight="800" letterSpacing="1">PACKETS TRAVEL ALONG CONNECTING BRICKS</text>
                 </svg>
               ) : (
                 <img src={project.image} alt={project.alt} loading="lazy" />
