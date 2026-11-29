@@ -277,7 +277,23 @@ function App() {
             <h2 className="featured-projects-heading">Featured Projects</h2>
             <div className="featured-project-grid">
               {visibleRepositories.map((repo) => (
-                <article className="repo-item" key={repo.id}>
+                <article
+                  className="repo-item"
+                  key={repo.id}
+                  tabIndex={0}
+                  onClick={(event) => {
+                    if (event.target.closest('a, button')) return;
+                    window.open(getProjectUrl(repo), '_blank', 'noopener,noreferrer');
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.target !== event.currentTarget) return;
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      window.open(getProjectUrl(repo), '_blank', 'noopener,noreferrer');
+                    }
+                  }}
+                  aria-label={`Open project website or repository: ${repo.name}`}
+                >
                   <div className="repo-main">
                     <a href={getProjectUrl(repo)} target="_blank" rel="noopener noreferrer">
                       {repo.name} ↗
