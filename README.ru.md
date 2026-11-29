@@ -1,6 +1,9 @@
 # GitHub Portfolio Dashboard
 
-[English](README.md) | [Русский](README.ru.md)
+<p align="center">
+  <a href="README.md"><img src="https://img.shields.io/badge/ENGLISH-Read-243447?style=for-the-badge" alt="English version"></a>
+  <a href="README.ru.md"><img src="https://img.shields.io/badge/РУССКИЙ-Читать-9b5b3f?style=for-the-badge" alt="Русская версия"></a>
+</p>
 
 **Публичный дашборд:** https://github-profile-dashboard-vite.vercel.app/  
 **GitHub Pages:** https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/  
