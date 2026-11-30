@@ -213,38 +213,40 @@ export default function PortfolioShowcase() {
             <div className="lego-project-image">
               {project.illustration === 'network' ? (
                 <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
-                  <rect width="640" height="360" fill="#e9e3dc" />
-                  <defs><pattern id="network-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#c9c1b8" /></pattern></defs>
-                  <rect width="640" height="360" fill="url(#network-grid)" />
-                  <g fill="none" stroke="#647987" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M130 94 L286 164 L490 83 M130 265 L286 196 L490 265" />
-                    <path d="M130 94 L130 265 M490 83 L490 265" strokeWidth="5" strokeDasharray="9 10" opacity=".65" />
+                  <defs>
+                    <pattern id="network-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#d5c9b9" /></pattern>
+                    <linearGradient id="lego-bg" x2="0" y2="1"><stop offset="0" stopColor="#fff5df"/><stop offset="1" stopColor="#ead9bd"/></linearGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#lego-bg)"/>
+                  <rect width="640" height="360" fill="url(#network-grid)"/>
+                  <path d="M125 105 L285 175 L510 105 M125 265 L285 205 L510 265" fill="none" stroke="#8d9da2" strokeWidth="15" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M125 105 L125 265 M510 105 L510 265" fill="none" stroke="#b7c4c5" strokeWidth="7" strokeDasharray="10 10"/>
+                  <g stroke="#7b332b" strokeWidth="2">
+                    <g transform="translate(65 67)">
+                      <rect x="0" y="20" width="120" height="72" rx="8" fill="#d83b32"/><rect x="10" y="4" width="24" height="20" rx="8" fill="#ef6256"/><rect x="48" y="4" width="24" height="20" rx="8" fill="#ef6256"/><rect x="86" y="4" width="24" height="20" rx="8" fill="#ef6256"/><text x="60" y="64" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">NODE A</text>
+                    </g>
+                    <g transform="translate(65 225)">
+                      <rect x="0" y="20" width="120" height="72" rx="8" fill="#1769aa"/><rect x="10" y="4" width="24" height="20" rx="8" fill="#398ac5"/><rect x="48" y="4" width="24" height="20" rx="8" fill="#398ac5"/><rect x="86" y="4" width="24" height="20" rx="8" fill="#398ac5"/><text x="60" y="64" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">NODE B</text>
+                    </g>
+                    <g transform="translate(455 67)">
+                      <rect x="0" y="20" width="120" height="72" rx="8" fill="#2d944b"/><rect x="10" y="4" width="24" height="20" rx="8" fill="#51b66b"/><rect x="48" y="4" width="24" height="20" rx="8" fill="#51b66b"/><rect x="86" y="4" width="24" height="20" rx="8" fill="#51b66b"/><text x="60" y="64" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">NODE C</text>
+                    </g>
+                    <g transform="translate(455 225)">
+                      <rect x="0" y="20" width="120" height="72" rx="8" fill="#e3a323"/><rect x="10" y="4" width="24" height="20" rx="8" fill="#f3c14d"/><rect x="48" y="4" width="24" height="20" rx="8" fill="#f3c14d"/><rect x="86" y="4" width="24" height="20" rx="8" fill="#f3c14d"/><text x="60" y="64" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">NODE D</text>
+                    </g>
                   </g>
-                  <g fill="#a45b3e" stroke="#8f4e35" strokeWidth="2">
-                    <rect x="213" y="126" width="30" height="13" rx="4" transform="rotate(24 228 132)" />
-                    <rect x="385" y="112" width="30" height="13" rx="4" transform="rotate(-22 400 118)" />
-                    <rect x="360" y="219" width="30" height="13" rx="4" transform="rotate(22 375 225)" />
+                  <g transform="translate(240 126)" stroke="#173d61" strokeWidth="3">
+                    <rect x="0" y="22" width="160" height="112" rx="12" fill="#174f7d"/>
+                    <rect x="12" y="2" width="30" height="25" rx="10" fill="#347fb0"/><rect x="65" y="2" width="30" height="25" rx="10" fill="#347fb0"/><rect x="118" y="2" width="30" height="25" rx="10" fill="#347fb0"/>
+                    <g fill="#f5d36e" stroke="none"><circle cx="30" cy="63" r="7"/><circle cx="55" cy="63" r="7"/><circle cx="80" cy="63" r="7"/><circle cx="105" cy="63" r="7"/><circle cx="130" cy="63" r="7"/></g>
+                    <text x="80" y="100" textAnchor="middle" fill="#fff" stroke="none" fontSize="17" fontWeight="900" letterSpacing="1">SWITCH</text>
                   </g>
-                  <g>
-                    {[[78,55,'A'],[78,230,'B'],[458,44,'C'],[458,230,'D']].map(([x,y,n]) => (
-                      <g key={n} transform={`translate(${x} ${y})`}>
-                        <rect x="0" y="12" width="104" height="68" rx="9" fill="#fff" stroke="#c9bfb5" strokeWidth="2" />
-                        <rect x="10" y="0" width="22" height="16" rx="5" fill="#a45b3e" /><rect x="42" y="0" width="22" height="16" rx="5" fill="#a45b3e" /><rect x="74" y="0" width="22" height="16" rx="5" fill="#a45b3e" />
-                        <circle cx="52" cy="45" r="15" fill="#d9e3e7" stroke="#647987" strokeWidth="3" /><circle cx="52" cy="45" r="5" fill="#647987" />
-                        <text x="52" y="99" textAnchor="middle" fill="#596b78" fontSize="11" fontWeight="800">NODE {n}</text>
-                      </g>
-                    ))}
+                  <g stroke="#fff" strokeWidth="2">
+                    <rect x="198" y="145" width="28" height="18" rx="4" fill="#efb52f"/><rect x="410" y="145" width="28" height="18" rx="4" fill="#efb52f"/><rect x="306" y="75" width="28" height="18" rx="4" fill="#efb52f"/>
+                    <circle cx="211" cy="143" r="5" fill="#ffe18b"/><circle cx="423" cy="143" r="5" fill="#ffe18b"/><circle cx="319" cy="73" r="5" fill="#ffe18b"/>
                   </g>
-                  <g transform="translate(250 132)">
-                    <rect x="0" y="12" width="142" height="88" rx="12" fill="#202a35" stroke="#a45b3e" strokeWidth="4" />
-                    <rect x="12" y="0" width="27" height="17" rx="5" fill="#a45b3e" /><rect x="57" y="0" width="27" height="17" rx="5" fill="#a45b3e" /><rect x="102" y="0" width="27" height="17" rx="5" fill="#a45b3e" />
-                    <g fill="#e9e3dc"><rect x="18" y="37" width="14" height="14" rx="3" /><rect x="42" y="37" width="14" height="14" rx="3" /><rect x="66" y="37" width="14" height="14" rx="3" /><rect x="90" y="37" width="14" height="14" rx="3" /><rect x="114" y="37" width="14" height="14" rx="3" /></g>
-                    <text x="71" y="80" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="800" letterSpacing="1">SWITCH</text>
-                  </g>
-                  <g fill="#a45b3e" stroke="#fff" strokeWidth="2">
-                    <rect x="183" y="151" width="23" height="15" rx="3" /><rect x="420" y="165" width="23" height="15" rx="3" /><rect x="304" y="82" width="23" height="15" rx="3" />
-                  </g>
-                  <text x="320" y="31" textAnchor="middle" fill="#596b78" fontSize="11" fontWeight="800" letterSpacing="1">PACKET ROUTING · NETWORK SCHEDULE</text>
+                  <rect x="145" y="15" width="350" height="28" rx="14" fill="#fff" opacity=".9"/>
+                  <text x="320" y="34" textAnchor="middle" fill="#304653" fontSize="12" fontWeight="900" letterSpacing="1">PACKET ROUTING · NETWORK SCHEDULE</text>
                 </svg>
               ) : (
                 <img src={project.image} alt={project.alt} loading="lazy" />
