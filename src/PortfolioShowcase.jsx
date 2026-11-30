@@ -70,6 +70,17 @@ const PROJECTS = {
       tasks: ['Разрабатываю редактор архитектурных схем.', 'Использую модель C4.', 'Добавляю элементы и связи между ними.', 'Делаю устройство программных систем наглядным.'],
       plain: 'Создаю инструмент, с помощью которого архитектуру системы можно собрать из отдельных блоков.',
     },
+    {
+      number: '08',
+      title: 'ICAO MRTD & ePassport Documentation',
+      url: 'https://ekatmoz88-alt.github.io/icao-mrtd-documentation/',
+      subtitle: 'Как персонализировать документ и проверить его подлинность',
+      image: '/images/icao-epassport-card.svg',
+      alt: 'Паспорт и идентификационная карта с чипом и машиносчитываемой зоной MRZ',
+      intro: 'Представь паспорт как собранный LEGO-набор: данные, защитные элементы, оборудование и программные модули должны работать согласованно. Документация показывает, как устроен комплекс персонализации пластиковых карт и документов с MRZ и как проверяется доверие к электронному паспорту.',
+      tasks: ['Описываю архитектуру комплекса персонализации пластиковых карт и документов с MRZ.', 'Разбираю взаимодействие интерфейса, очереди заданий, модулей персонализации и оборудования.', 'Документирую работу лазера YLPM, транспорта CIM 2000, принтеров Evolis/HDP600 и ABBYY Passport Reader SDK.', 'Объясняю ICAO PKD и цепочку доверия ePassport: CSCA, DSC, SOD и CRL.', 'Описываю Master Lists, Link Certificates и модель угроз.'],
+      plain: 'Показываю, как данные превращаются в персонализированный документ и как система проверяет электронный паспорт.',
+    },
   ],
   en: [
     {
@@ -138,6 +149,17 @@ const PROJECTS = {
       intro: 'A LEGO city starts with a plan: place buildings and connect them with roads. A dedicated tool makes it easier to position blocks and define connections.',
       tasks: ['Develop an architecture-diagram editor.', 'Use the C4 model.', 'Add elements and relationships.', 'Make software architecture easier to understand visually.'],
       plain: 'I build a tool that lets people assemble software architecture diagrams from individual blocks.',
+    },
+    {
+      number: '08',
+      title: 'ICAO MRTD & ePassport Documentation',
+      url: 'https://ekatmoz88-alt.github.io/icao-mrtd-documentation/',
+      subtitle: 'How a document is personalized and its authenticity verified',
+      image: '/images/icao-epassport-card.svg',
+      alt: 'Passport and identity card with a chip and machine-readable zone',
+      intro: 'Think of a passport as a LEGO set: data, security features, equipment and software modules must work together. This documentation explains the plastic-card and MRZ document personalization complex, as well as the trust model used to verify an electronic passport.',
+      tasks: ['Document the architecture of the plastic-card and MRZ document personalization complex.', 'Explain how the user interface, job queue, personalization modules and equipment interact.', 'Describe the YLPM laser, CIM 2000 transport, Evolis/HDP600 printers and ABBYY Passport Reader SDK.', 'Explain ICAO PKD and the ePassport trust chain: CSCA, DSC, SOD and CRLs.', 'Document Master Lists, Link Certificates and the threat model.'],
+      plain: 'I explain how data becomes a personalized document and how an electronic passport is verified.',
     },
   ],
 };
