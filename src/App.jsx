@@ -146,12 +146,16 @@ const LIVE_SITE_URLS = {
   'network-schedule-docs': 'https://ekatmoz88-alt.github.io/network-schedule-docs/',
 };
 
+const PROJECT_TITLES = {
+  'territory-descriptor-unified': 'ППО «Территория»',
+};
+
 const PROJECT_DESCRIPTIONS = {
   'api-docs-portfolio-v2': 'REST API and legacy SOAP/WSDL documentation with OpenAPI 3.1, Postman, Redoc and Docs-as-Code (EN/RU).',
   'global11-demo-data-platform': 'Oracle Global 11g relational data model, data dictionary, OLAP concepts and SQL analysis.',
   'network-schedule-docs': 'Evidence-based documentation of a network scheduling simulator: topology, packet transfer, time-slot scheduling and physical test-bench boundaries.',
   'embedded-tls-architecture-showcase': 'Архитектурный разбор криптографического стека (WolfSSL), протокола TLS 1.3, абстракции I/O Callbacks и профилей сборки CMake для встраиваемых систем.',
-  'territory-descriptor-unified': 'АРМ ППО «Территория» / АРМ «Дешифратор» — единая техническая документация (RU/EN).\n1. Архитектура системы — модули, контуры, интеграции.\n2. База данных — ERD, 24 прикладные таблицы.\n3. API и обмен данными — MRZ, файловый обмен.\n4. Верификация — матрица ТЗ–МИ–реализация.\n5. Реестр дефектов — BUG-01…BUG-07.\nДокументация: https://ekatmoz88-alt.github.io/territory-descriptor-unified/#/',
+  'territory-descriptor-unified': 'Единый проект ППО «Территория»: архитектура системы, модули «Дескриптор» и «Дешифратор», интеграции, Oracle data model, спецификации и результаты технического анализа (RU/EN).',
 };
 
 const PROJECT_TAGS = {
@@ -302,7 +306,7 @@ function App() {
                 >
                   <div className="repo-main">
                     <a href={getProjectUrl(repo)} target="_blank" rel="noopener noreferrer">
-                      {repo.name} ↗
+                      {PROJECT_TITLES[repo.name] || repo.name} ↗
                     </a>
                     <p>{getProjectDescription(repo)}</p>
                     {PROJECT_TAGS[repo.name]?.length > 0 && (
