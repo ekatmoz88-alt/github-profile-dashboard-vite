@@ -346,8 +346,8 @@ function App() {
                 aria-label="Open Source-Based System Architecture Case Studies, four repositories"
               >
                 <div className="repo-main">
-                  <span className="architecture-card-title">Source-Based System Architecture Case Studies (4 Repositories) ↗</span>
-                  <p>Four source-based architecture studies covering Reliable UDP, automotive infotainment services, embedded TLS and the Valhalla routing engine.</p>
+                  <span className="architecture-card-title">Architecture Case Studies ↗</span>
+                  <p>Four source-based architecture studies: Reliable UDP, automotive infotainment services, embedded TLS and the Valhalla routing engine.</p>
                   <div className="repo-meta">
                     <span>4 repositories</span>
                     <span>C4 · Sequence · Graph model · OpenAPI 3.1</span>
