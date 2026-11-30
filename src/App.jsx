@@ -155,7 +155,7 @@ const PROJECT_DESCRIPTIONS = {
   'global11-demo-data-platform': 'Oracle Global 11g relational data model, data dictionary, OLAP concepts and SQL analysis.',
   'network-schedule-docs': 'Evidence-based documentation of a network scheduling simulator: topology, packet transfer, time-slot scheduling and physical test-bench boundaries.',
   'embedded-tls-architecture-showcase': 'Архитектурный разбор криптографического стека (WolfSSL), протокола TLS 1.3, абстракции I/O Callbacks и профилей сборки CMake для встраиваемых систем.',
-  'territory-descriptor-unified': 'Большой LEGO-конструктор: изучаю назначение модулей ППО «Территория», связи между компонентами, структуру базы данных и взаимодействие частей системы. «Дешифратор» — один из механизмов внутри системы: разбираю его состав, назначение деталей и связи между ними.',
+  'territory-descriptor-unified': 'ППО «Территория» — как большой город из LEGO: в нём есть разные части, и каждая выполняет свою задачу. Я изучаю, для чего нужны модули системы, как они связаны, как устроена база данных и как части обмениваются информацией. «Дешифратор» — один из механизмов внутри этой системы. Я разбираю его устройство, детали и их взаимодействие. Простыми словами: показываю, из каких частей состоит система и как они работают вместе.',
 };
 
 const PROJECT_TAGS = {
