@@ -63,12 +63,12 @@ const PROJECTS = {
       number: '06',
       title: 'QuietGridLabs C4 Editor',
       url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
-      subtitle: 'Инструмент для сборки архитектурных схем',
-      image: 'https://images.openai.com/static-rsc-4/Y4Myy70jrKeJxswmkJiGZb4cx6_I8B8ML43hN5Jr2jm5zg847vEZXbx759hyc_-G6LOHo30FwZBmKMRMyvoSl_Sw5wa9BCWkuSjbDI90bfF2X31lw0vp9Ei6Jf7-Vr1HjKBjWvJPZS7wZf_Lx1sa_zYs01Zp2Q9m1FcP-DCMa9SR0OEw4aU31PAGNGXy1MZ?purpose=fullsize',
-      alt: 'План города LEGO из модулей и соединений',
-      intro: 'Сначала для LEGO-города создают план: размещают здания и прокладывают дороги. Для этого нужен удобный инструмент, который помогает расставлять блоки и соединять их.',
-      tasks: ['Разрабатываю редактор архитектурных схем.', 'Использую модель C4.', 'Добавляю элементы и связи между ними.', 'Делаю устройство программных систем наглядным.'],
-      plain: 'Создаю инструмент, с помощью которого архитектуру системы можно собрать из отдельных блоков.',
+      subtitle: 'Как утята помогают увидеть связи в системе',
+      illustration: 'ducks',
+      alt: 'Жёлтые LEGO-утята соединены линиями и стрелками, показывающими связи между элементами архитектуры',
+      intro: 'Представь, что каждый утёнок — отдельная часть системы. У каждого своя задача, но все они связаны: один передаёт информацию другому, а вместе они выполняют общую работу.',
+      tasks: ['Размещаю элементы архитектуры как отдельные блоки.', 'Показываю связи и направления взаимодействия.', 'Использую уровни C4 для разных видов схем.', 'Делаю сложную структуру понятной с первого взгляда.'],
+      plain: 'Показываю, какие части есть в системе, за что они отвечают и как взаимодействуют друг с другом.',
     },
   ],
   en: [
@@ -132,12 +132,12 @@ const PROJECTS = {
       number: '06',
       title: 'QuietGridLabs C4 Editor',
       url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
-      subtitle: 'A tool for building architecture diagrams',
-      image: 'https://images.openai.com/static-rsc-4/Y4Myy70jrKeJxswmkJiGZb4cx6_I8B8ML43hN5Jr2jm5zg847vEZXbx759hyc_-G6LOHo30FwZBmKMRMyvoSl_Sw5wa9BCWkuSjbDI90bfF2X31lw0vp9Ei6Jf7-Vr1HjKBjWvJPZS7wZf_Lx1sa_zYs01Zp2Q9m1FcP-DCMa9SR0OEw4aU31PAGNGXy1MZ?purpose=fullsize',
-      alt: 'LEGO city plan made of connected modules',
-      intro: 'A LEGO city starts with a plan: place buildings and connect them with roads. A dedicated tool makes it easier to position blocks and define connections.',
-      tasks: ['Develop an architecture-diagram editor.', 'Use the C4 model.', 'Add elements and relationships.', 'Make software architecture easier to understand visually.'],
-      plain: 'I build a tool that lets people assemble software architecture diagrams from individual blocks.',
+      subtitle: 'Ducklings make system relationships easy to see',
+      illustration: 'ducks',
+      alt: 'Yellow LEGO ducklings connected by lines and arrows that show architecture relationships',
+      intro: 'Imagine each duckling as one part of a system. Each has its own job, but they are connected: one passes information to another, and together they do a bigger job.',
+      tasks: ['Place architecture elements as separate building blocks.', 'Show relationships and directions of interaction.', 'Use C4 levels for different diagram views.', 'Make complex structures easy to understand at a glance.'],
+      plain: 'I show which parts make up a system, what each part does and how they work together.',
     },
   ],
 };
@@ -211,7 +211,64 @@ export default function PortfolioShowcase() {
             }}
           >
             <div className="lego-project-image">
-              {project.illustration === 'network' ? (
+              {project.illustration === 'ducks' ? (
+                <svg className="lego-ducks-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
+                  <defs>
+                    <linearGradient id="duck-sky" x2="0" y2="1"><stop offset="0" stopColor="#fff8dc"/><stop offset="1" stopColor="#dff1ed"/></linearGradient>
+                    <filter id="duck-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="4" floodColor="#425b52" floodOpacity=".18"/></filter>
+                    <marker id="duck-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#527b83" strokeWidth="1.5"/></marker>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#duck-sky)"/>
+                  <path d="M0 286 Q150 258 300 286 T640 280 V360 H0Z" fill="#b9dfce"/>
+                  <path d="M0 310 Q170 285 330 310 T640 302" fill="none" stroke="#8fc7b3" strokeWidth="3"/>
+                  <g fill="none" stroke="#527b83" strokeWidth="4" strokeDasharray="7 7" markerEnd="url(#duck-arrow)">
+                    <path d="M170 125 Q245 48 300 118"/>
+                    <path d="M350 120 Q430 60 485 128"/>
+                    <path d="M470 175 Q420 250 350 230"/>
+                    <path d="M290 232 Q205 270 145 190"/>
+                    <path d="M170 150 Q300 185 470 150" strokeDasharray="3 8" opacity=".65"/>
+                  </g>
+                  <g filter="url(#duck-shadow)">
+                    <g transform="translate(82 94)">
+                      <rect x="10" y="58" width="112" height="68" rx="22" fill="#f7c928" stroke="#c99513" strokeWidth="3"/>
+                      <rect x="23" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/><rect x="83" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/>
+                      <ellipse cx="70" cy="57" rx="43" ry="38" fill="#ffda3e" stroke="#c99513" strokeWidth="3"/>
+                      <circle cx="56" cy="51" r="4" fill="#3c423b"/><circle cx="84" cy="51" r="4" fill="#3c423b"/>
+                      <path d="M65 65 L95 70 L65 78 Q58 72 65 65Z" fill="#f28b28" stroke="#bd641d" strokeWidth="2"/>
+                      <text x="70" y="150" textAnchor="middle" fill="#45635b" fontSize="12" fontWeight="900">SERVICE A</text>
+                    </g>
+                    <g transform="translate(255 55)">
+                      <rect x="10" y="58" width="112" height="68" rx="22" fill="#f7c928" stroke="#c99513" strokeWidth="3"/>
+                      <rect x="23" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/><rect x="83" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/>
+                      <ellipse cx="70" cy="57" rx="43" ry="38" fill="#ffda3e" stroke="#c99513" strokeWidth="3"/>
+                      <circle cx="56" cy="51" r="4" fill="#3c423b"/><circle cx="84" cy="51" r="4" fill="#3c423b"/>
+                      <path d="M65 65 L95 70 L65 78 Q58 72 65 65Z" fill="#f28b28" stroke="#bd641d" strokeWidth="2"/>
+                      <text x="70" y="150" textAnchor="middle" fill="#45635b" fontSize="12" fontWeight="900">SERVICE B</text>
+                    </g>
+                    <g transform="translate(435 100)">
+                      <rect x="10" y="58" width="112" height="68" rx="22" fill="#f7c928" stroke="#c99513" strokeWidth="3"/>
+                      <rect x="23" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/><rect x="83" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/>
+                      <ellipse cx="70" cy="57" rx="43" ry="38" fill="#ffda3e" stroke="#c99513" strokeWidth="3"/>
+                      <circle cx="56" cy="51" r="4" fill="#3c423b"/><circle cx="84" cy="51" r="4" fill="#3c423b"/>
+                      <path d="M65 65 L95 70 L65 78 Q58 72 65 65Z" fill="#f28b28" stroke="#bd641d" strokeWidth="2"/>
+                      <text x="70" y="150" textAnchor="middle" fill="#45635b" fontSize="12" fontWeight="900">DATABASE</text>
+                    </g>
+                    <g transform="translate(255 205) scale(.82)">
+                      <rect x="10" y="58" width="112" height="68" rx="22" fill="#f7c928" stroke="#c99513" strokeWidth="3"/>
+                      <rect x="23" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/><rect x="83" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/>
+                      <ellipse cx="70" cy="57" rx="43" ry="38" fill="#ffda3e" stroke="#c99513" strokeWidth="3"/>
+                      <circle cx="56" cy="51" r="4" fill="#3c423b"/><circle cx="84" cy="51" r="4" fill="#3c423b"/>
+                      <path d="M65 65 L95 70 L65 78 Q58 72 65 65Z" fill="#f28b28" stroke="#bd641d" strokeWidth="2"/>
+                      <text x="70" y="150" textAnchor="middle" fill="#45635b" fontSize="12" fontWeight="900">API GATEWAY</text>
+                    </g>
+                  </g>
+                  <g fontSize="11" fontWeight="800" fill="#45635b">
+                    <rect x="235" y="12" width="170" height="26" rx="13" fill="#fff" opacity=".9"/>
+                    <text x="320" y="29" textAnchor="middle">C4 · CONNECTED COMPONENTS</text>
+                    <text x="320" y="346" textAnchor="middle" fill="#527b83">REQUESTS · DATA · RELATIONSHIPS</text>
+                  </g>
+                </svg>
+              ) : project.illustration === 'network' ? (
                 <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
                   <defs>
                     <pattern id="network-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#d5c9b9" /></pattern>
