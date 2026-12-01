@@ -146,6 +146,14 @@ const LIVE_SITE_URLS = {
   'network-schedule-docs': 'https://ekatmoz88-alt.github.io/network-schedule-docs/',
 };
 
+const PROJECT_LINKS = {
+  'icao-mrtd-documentation': {
+    documentation: 'https://ekatmoz88-alt.github.io/icao-mrtd-documentation/',
+    repository: 'https://github.com/ekatmoz88-alt/icao-mrtd-documentation',
+    ci: 'https://github.com/ekatmoz88-alt/icao-mrtd-documentation/actions',
+  },
+};
+
 const PROJECT_TITLES = {
   'territory-descriptor-unified': 'ППО «Территория»',
 };
@@ -332,6 +340,13 @@ function App() {
                         </a>
                       )}
                     </div>
+                    {PROJECT_LINKS[repo.name] && (
+                      <div className="featured-project-actions" aria-label="Project resources">
+                        <a className="featured-project-link" href={PROJECT_LINKS[repo.name].documentation} target="_blank" rel="noopener noreferrer">Documentation ↗</a>
+                        <a className="featured-project-secondary" href={PROJECT_LINKS[repo.name].repository} target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+                        <a className="featured-project-secondary" href={PROJECT_LINKS[repo.name].ci} target="_blank" rel="noopener noreferrer">GitHub Actions CI ↗</a>
+                      </div>
+                    )}
                   </div>
                   <span className={repo.private ? 'visibility private' : 'visibility'}>
                     {repo.private ? 'Private' : 'Public'}
