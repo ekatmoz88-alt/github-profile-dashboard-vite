@@ -92,3 +92,65 @@
 .featured-project-grid > article.repo-item {
   flex: 0 0 auto;
 }
+
+/* ППО Территория — панель с техническим отчётом */
+.featured-project-panel {
+  grid-row: auto / span 3;
+  min-height: 340px;
+}
+
+.featured-project-panel .repo-main p {
+  color: #6b6b6b;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 8px 0 12px;
+  overflow: visible;
+  display: block;
+  -webkit-line-clamp: unset;
+  text-overflow: unset;
+}
+
+.featured-project-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.featured-project-link {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #C74634;
+  border-radius: 6px;
+  color: #C74634;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  background: #FFF5F0;
+  width: fit-content;
+}
+
+.featured-project-link:hover {
+  background: #FFE2DF;
+  border-color: #B53A2C;
+  color: #161513;
+}
+
+.featured-project-secondary {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 1px solid #E5E2DF;
+  border-radius: 6px;
+  color: #6b6b6b;
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  width: fit-content;
+}
+
+.featured-project-secondary:hover {
+  border-color: #C74634;
+  color: #C74634;
+  background: #FFF5F0;
+}
