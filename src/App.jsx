@@ -157,6 +157,23 @@ const PROJECT_TAGS = {
   'embedded-tls-architecture-showcase': ['C', 'Embedded TLS', 'Security / Crypto', 'C4 / Mermaid', 'CMake'],
 };
 
+const PROJECT_TITLES = {
+  'quietgridlabs-c4-editor': 'C4 Editor',
+  'adp201p4-hardware-spec': 'ADP201P4 Hardware Specification',
+  'api-docs-portfolio-v2': 'API Documentation Portfolio v2',
+  'cobalt-ui-navigation-docs': 'Cobalt UI Navigation Docs',
+  'fintech-docs-demo': 'Fintech Docs Demo',
+  'global11-demo-data-platform': 'Global 11 Demo Data Platform',
+  'territory-descriptor-unified': 'Territory Descriptor (Unified)',
+  'technical-writing-workflows': 'Technical Writing Workflows',
+  'ss-tmk-specification': 'SS-TMK Specification',
+  'sois-onboard-interface-architecture': 'SOIS Onboard Interface Architecture',
+  'viwi-vsm-architecture': 'VIWI VSM Architecture',
+  'technical-writing-portfolio': 'Technical Writing Portfolio',
+  'dbstationary-architecture-docs': 'DBStationary Architecture Docs',
+  'network-schedule-docs': 'Network Schedule Docs',
+};
+
 // Static project records keep the portfolio useful when GitHub API is unavailable.
 const STATIC_REPOSITORIES = REPOSITORY_ORDER.map((name) => ({
   id: `static-${name}`,
