@@ -7,8 +7,9 @@ const PROJECTS = {
       number: '01',
       title: 'API Documentation & Integration Analysis',
       url: 'https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/',
+      repoUrl: 'https://://github.comapi-docs-portfolio-v2',
       subtitle: 'Как детали обмениваются друг с другом',
-      image: 'https://images.openai.com/static-rsc-4/Y3LWQd28UpmfNb0k3_DT-uE1f7Xa8sFzBIv8S2Jutndo_yOdnshrS7HY5V5Wsgx9HornqbFVewGXLRjgucfAqe5VOKyJIZc_NziZN5-oXg9MqSwLjeKIxlKaXxjGagKap50UmnHHxdZvax3MgqnWmM0HxsGDqctrNf6-QwOY_0ovln60ibhilucGfSZSqnWX?purpose=fullsize',
+      illustration: 'api-exchange',
       alt: 'Два набора LEGO, соединённые для обмена деталями',
       intro: 'Два набора LEGO — машина и робот. Чтобы они работали вместе, нужно понять, как соединить их детали и организовать обмен.',
       tasks: ['Описываю правила взаимодействия API.', 'Проверяю структуру запросов и ответов.', 'Работаю с данными PostgreSQL.', 'Описываю сценарии обмена информацией.'],
@@ -18,8 +19,9 @@ const PROJECTS = {
       number: '02',
       title: 'Oracle Global11',
       url: 'https://ekatmoz88-alt.github.io/global11-demo-data-platform/',
+      repoUrl: 'https://://github.comglobal11-demo-data-platform',
       subtitle: 'Как разобрать большой ящик LEGO',
-      image: 'https://images.openai.com/static-rsc-4/z1h0LEC8VwSHq1e_F5kSsiPmMEyqZwr9m25LOPhsTdsl0S8Oh5rHzv0r9xdSP0cLVJr4bFLmKKJzMw2mH6NTxsthig8Ipy3M7ATS_GwJjpC5SFLyC2Hkg9nAH5UDn2pUq8xB80ExIpKZiXL58tcaEuevb-7fDdj9j-mrjy0Z6Mbm4WdIHo6P_B7N6qMieOHe?purpose=fullsize',
+      illustration: 'data-organizer',
       alt: 'Отсортированные детали LEGO в органайзере',
       intro: 'Большой набор деталей нужно разобрать и систематизировать: определить, какие элементы есть, для чего они нужны и как связаны.',
       tasks: ['Изучаю структуру базы данных Oracle.', 'Описываю таблицы и связи между ними.', 'Составляю словарь данных.', 'Разбираю структуру данных для OLAP.'],
@@ -27,21 +29,22 @@ const PROJECTS = {
     },
     {
       number: '03',
-      title: 'ППО «Территория»',
+      title: 'ППО «Территория» и АРМ «Дешифратор»',
       url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/',
-      subtitle: 'Как устроена большая система',
-      image: 'https://images.openai.com/static-rsc-4/RT_iGTLpGXGaf54zXVL4j8V0FzTZ2_wo81akRoo1JQpnl_2oXXDEDMqdQQ60IDi3TBjZjehY99o_MX9UYWyC42yTk7FjEeL5mOSmoz4dMlH6nclHiz8brJP5sSC1oxbWO7Ur3l07r5rq82sHBhxWQ8s7_y3Qfn75MpLh4V6Xdce-slYPoYXBV5nhvG67SIvh?purpose=fullsize',
+      repoUrl: 'https://://github.comterritory-descriptor-unified',
+      subtitle: 'How a multi-subsystem platform is structured',
+      illustration: 'territory-city',
       alt: 'Город из LEGO с соединёнными зданиями и дорогами',
-      intro: 'Большой город LEGO состоит из зданий, дорог, станций и других элементов. Так же устроено ППО «Территория»: его модули выполняют разные задачи, но связаны между собой. «Дешифратор» — один из таких модулей.',
-      tasks: ['Разбираю назначение модулей системы.', 'Изучаю связи между компонентами.', 'Исследую структуру базы данных.', 'Описываю взаимодействие частей системы.', 'Отдельно разбираю устройство «Дешифратора»: его функции, данные и взаимодействие внутренних частей.'],
-      plain: 'Показываю, из каких частей состоит ППО «Территория», как они связаны и как работает модуль «Дешифратор».',
+      intro: 'Большой город LEGO состоит из зданий, дорог, станций и других элементов. Так же устроено ППО «Территория»: его модули выполняют разные задачи, но связаны между собой. контур ППО «Территория» и АРМ «Дешифратор» объединяет ведомственную систему и автономное рабочее место, которые решают разные задачи и обмениваются данными по строгим правилам.',
+      tasks: ['Define subsystem responsibilities and runtime boundaries.', 'Analyze component relationships and exchange formats.', 'Investigate database structures and table dictionaries.', 'Document system interactions and SOAP interfaces.', 'Separately analyze ARM Deshifrator: its features, local storage, and dossier workflows.'],
+      plain: 'I show how the PPO Territory contour is structured, how its parts interact, and how the standalone ARM Deshifrator works.',
     },
     {
       number: '04',
       title: 'Architecture Case Studies',
       url: 'https://github-profile-dashboard-vite.vercel.app/architecture-case-studies.html',
       subtitle: 'Как изучать готовые конструкции',
-      image: 'https://images.openai.com/static-rsc-4/Pw_G-xf5qgKmMlm1jmOd9Okk9zOho-COByJ10_H2fUazNFq_S1smZUBzvdhcwN2WRtBMFT_wdRktnS7zVgfkMcbZnIsfPn3z086x6AVNWBVxKIjpuCjCNefHPJuDEohAuCW7kV2Yr2K8XgMFEh1KGQgiBSv_TF1MJtgzO_1h1D3ZewQWuXgg3PyMFGPSV0xM?purpose=fullsize',
+      illustration: 'architecture-models',
       alt: 'Несколько архитектурных моделей LEGO',
       intro: 'Несколько готовых LEGO-моделей — дом, мост, автомобиль и башня. Каждую можно разобрать, чтобы понять её устройство и принципы сборки.',
       tasks: ['Изучаю структуру программных систем.', 'Разбираю связи между компонентами.', 'Создаю архитектурные схемы.', 'Описываю принципы работы систем.'],
@@ -63,6 +66,7 @@ const PROJECTS = {
       number: '06',
       title: 'QuietGridLabs C4 Editor',
       url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
+      repoUrl: 'https://://github.comquietgridlabs-c4-editor',
       subtitle: 'Как утята помогают увидеть связи в системе',
       illustration: 'ducks',
       alt: 'Жёлтые LEGO-утята соединены линиями и стрелками, показывающими связи между элементами архитектуры',
@@ -76,8 +80,9 @@ const PROJECTS = {
       number: '01',
       title: 'API Documentation & Integration Analysis',
       url: 'https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/',
+      repoUrl: 'https://://github.comapi-docs-portfolio-v2',
       subtitle: 'How separate parts exchange information',
-      image: 'https://images.openai.com/static-rsc-4/Y3LWQd28UpmfNb0k3_DT-uE1f7Xa8sFzBIv8S2Jutndo_yOdnshrS7HY5V5Wsgx9HornqbFVewGXLRjgucfAqe5VOKyJIZc_NziZN5-oXg9MqSwLjeKIxlKaXxjGagKap50UmnHHxdZvax3MgqnWmM0HxsGDqctrNf6-QwOY_0ovln60ibhilucGfSZSqnWX?purpose=fullsize',
+      illustration: 'api-exchange',
       alt: 'Two LEGO sets connected to exchange parts',
       intro: 'Imagine two LEGO sets: a car and a robot. To make them work together, you need to understand how their parts connect and how information is exchanged.',
       tasks: ['Describe API interaction rules.', 'Review request and response structures.', 'Work with PostgreSQL data.', 'Document information-exchange scenarios.'],
@@ -87,8 +92,9 @@ const PROJECTS = {
       number: '02',
       title: 'Oracle Global11',
       url: 'https://ekatmoz88-alt.github.io/global11-demo-data-platform/',
+      repoUrl: 'https://://github.comglobal11-demo-data-platform',
       subtitle: 'Sorting out a large box of LEGO',
-      image: 'https://images.openai.com/static-rsc-4/z1h0LEC8VwSHq1e_F5kSsiPmMEyqZwr9m25LOPhsTdsl0S8Oh5rHzv0r9xdSP0cLVJr4bFLmKKJzMw2mH6NTxsthig8Ipy3M7ATS_GwJjpC5SFLyC2Hkg9nAH5UDn2pUq8xB80ExIpKZiXL58tcaEuevb-7fDdj9j-mrjy0Z6Mbm4WdIHo6P_B7N6qMieOHe?purpose=fullsize',
+      illustration: 'data-organizer',
       alt: 'LEGO bricks sorted in an organizer',
       intro: 'A large collection of pieces needs to be sorted and organized: identify what is available, what each piece is for, and how the pieces relate.',
       tasks: ['Explore the Oracle database structure.', 'Document tables and relationships.', 'Build a data dictionary.', 'Analyze data structures for OLAP.'],
@@ -96,21 +102,22 @@ const PROJECTS = {
     },
     {
       number: '03',
-      title: 'ППО «Территория»',
+      title: 'PPO Territory & ARM Deshifrator',
       url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/',
+      repoUrl: 'https://://github.comterritory-descriptor-unified',
       subtitle: 'Как устроена большая система',
-      image: 'https://images.openai.com/static-rsc-4/RT_iGTLpGXGaf54zXVL4j8V0FzTZ2_wo81akRoo1JQpnl_2oXXDEDMqdQQ60IDi3TBjZjehY99o_MX9UYWyC42yTk7FjEeL5mOSmoz4dMlH6nclHiz8brJP5sSC1oxbWO7Ur3l07r5rq82sHBhxWQ8s7_y3Qfn75MpLh4V6Xdce-slYPoYXBV5nhvG67SIvh?purpose=fullsize',
+      illustration: 'territory-city',
       alt: 'Connected LEGO city with buildings and roads',
-      intro: 'Большой город LEGO состоит из зданий, дорог, станций и других элементов. Так же устроено ППО «Территория»: его модули выполняют разные задачи, но связаны между собой. «Дешифратор» — один из таких модулей.',
-      tasks: ['Разбираю назначение модулей системы.', 'Изучаю связи между компонентами.', 'Исследую структуру базы данных.', 'Описываю взаимодействие частей системы.', 'Отдельно разбираю устройство «Дешифратора»: его функции, данные и взаимодействие внутренних частей.'],
-      plain: 'Показываю, из каких частей состоит ППО «Территория», как они связаны и как работает модуль «Дешифратор».',
+      intro: 'A large LEGO city consists of buildings, roads, stations, and connected districts. The PPO Territory and ARM Deshifrator contour works the same way: the enterprise system and the standalone workstation serve distinct roles while exchanging data under strict rules.',
+      tasks: ['Define subsystem responsibilities and runtime boundaries.', 'Analyze component relationships and exchange formats.', 'Investigate database structures and table dictionaries.', 'Document system interactions and SOAP interfaces.', 'Separately analyze ARM Deshifrator: its features, local storage, and dossier workflows.'],
+      plain: 'I show how the PPO Territory contour is structured, how its parts interact, and how the standalone ARM Deshifrator works.',
     },
     {
       number: '04',
       title: 'Architecture Case Studies',
       url: 'https://github-profile-dashboard-vite.vercel.app/architecture-case-studies.html',
       subtitle: 'Studying completed structures',
-      image: 'https://images.openai.com/static-rsc-4/Pw_G-xf5qgKmMlm1jmOd9Okk9zOho-COByJ10_H2fUazNFq_S1smZUBzvdhcwN2WRtBMFT_wdRktnS7zVgfkMcbZnIsfPn3z086x6AVNWBVxKIjpuCjCNefHPJuDEohAuCW7kV2Yr2K8XgMFEh1KGQgiBSv_TF1MJtgzO_1h1D3ZewQWuXgg3PyMFGPSV0xM?purpose=fullsize',
+      illustration: 'architecture-models',
       alt: 'Several LEGO architecture models',
       intro: 'Several completed LEGO models — a house, a bridge, a car and a tower. Each can be examined to understand its structure and design principles.',
       tasks: ['Study software system structures.', 'Analyze relationships between components.', 'Create architecture diagrams.', 'Describe how systems work.'],
@@ -132,6 +139,7 @@ const PROJECTS = {
       number: '06',
       title: 'QuietGridLabs C4 Editor',
       url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
+      repoUrl: 'https://://github.comquietgridlabs-c4-editor',
       subtitle: 'Ducklings make system relationships easy to see',
       illustration: 'ducks',
       alt: 'Yellow LEGO ducklings connected by lines and arrows that show architecture relationships',
@@ -304,6 +312,63 @@ export default function PortfolioShowcase() {
                   </g>
                   <rect x="145" y="15" width="350" height="28" rx="14" fill="#fff" opacity=".9"/>
                   <text x="320" y="34" textAnchor="middle" fill="#304653" fontSize="12" fontWeight="900" letterSpacing="1">PACKET ROUTING · NETWORK SCHEDULE</text>
+                </svg>
+              ) : project.illustration === 'api-exchange' ? (
+                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
+                  <rect width="640" height="360" fill="#e8f1f8"/>
+                  <path d="M225 165 L415 165" stroke="#455a64" strokeWidth="10" strokeDasharray="10 8"/>
+                  <path d="M415 215 L225 215" stroke="#2e7d32" strokeWidth="10" strokeDasharray="10 8"/>
+                  <g transform="translate(65 110)" stroke="#1b3a57" strokeWidth="2">
+                    <rect x="0" y="22" width="160" height="115" rx="10" fill="#1976d2"/>
+                    <rect x="14" y="4" width="32" height="22" rx="8" fill="#42a5f5"/><rect x="114" y="4" width="32" height="22" rx="8" fill="#42a5f5"/>
+                    <text x="80" y="75" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">CLIENT / API</text>
+                    <text x="80" y="102" textAnchor="middle" fill="#bbdefb" stroke="none" fontSize="12" fontWeight="800">OPENAPI 3.1</text>
+                  </g>
+                  <g transform="translate(415 110)" stroke="#4a2c0a" strokeWidth="2">
+                    <rect x="0" y="22" width="160" height="115" rx="10" fill="#ef6c00"/>
+                    <rect x="14" y="4" width="32" height="22" rx="8" fill="#ffa726"/><rect x="114" y="4" width="32" height="22" rx="8" fill="#ffa726"/>
+                    <text x="80" y="75" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">SERVICE / DB</text>
+                    <text x="80" y="102" textAnchor="middle" fill="#ffe0b2" stroke="none" fontSize="12" fontWeight="800">JSON · XML</text>
+                  </g>
+                  <text x="320" y="34" textAnchor="middle" fill="#263238" fontSize="12" fontWeight="900">REST &amp; SOAP API CONTRACTS</text>
+                </svg>
+              ) : project.illustration === 'data-organizer' ? (
+                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
+                  <rect width="640" height="360" fill="#f7efe0"/>
+                  <rect x="85" y="65" width="470" height="245" rx="14" fill="#5d4037" stroke="#3e2723" strokeWidth="3"/>
+                  <rect x="105" y="85" width="135" height="95" rx="8" fill="#d32f2f"/><text x="172" y="135" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">DIMENSIONS</text>
+                  <rect x="252" y="85" width="135" height="95" rx="8" fill="#1976d2"/><text x="320" y="135" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">FACTS</text>
+                  <rect x="400" y="85" width="135" height="95" rx="8" fill="#388e3c"/><text x="467" y="135" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">DMRS</text>
+                  <rect x="105" y="195" width="208" height="95" rx="8" fill="#f9a825"/><text x="209" y="245" textAnchor="middle" fill="#3e2723" fontSize="14" fontWeight="900">DATA DICTIONARY</text>
+                  <rect x="327" y="195" width="208" height="95" rx="8" fill="#7b1fa2"/><text x="431" y="245" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">OLAP CUBE_1111</text>
+                  <text x="320" y="34" textAnchor="middle" fill="#3e2723" fontSize="12" fontWeight="900">ORACLE GLOBAL11 · DATA CATALOG</text>
+                </svg>
+              ) : project.illustration === 'territory-city' ? (
+                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
+                  <rect width="640" height="360" fill="#e2f1e9"/>
+                  <rect x="0" y="255" width="640" height="105" fill="#78909c"/>
+                  <path d="M250 175 L390 175" stroke="#37474f" strokeWidth="8" strokeDasharray="8 6"/>
+                  <g transform="translate(65 80)" stroke="#1b4332" strokeWidth="2">
+                    <rect x="0" y="24" width="185" height="155" rx="10" fill="#2d6a4f"/>
+                    <text x="92" y="95" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">ППО «ТЕРРИТОРИЯ»</text>
+                    <text x="92" y="120" textAnchor="middle" fill="#d8f3dc" stroke="none" fontSize="11" fontWeight="800">ORACLE · CORE_* · SOAP</text>
+                  </g>
+                  <g transform="translate(390 105)" stroke="#1a237e" strokeWidth="2">
+                    <rect x="0" y="24" width="185" height="130" rx="10" fill="#283593"/>
+                    <text x="92" y="88" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">АРМ «ДЕШИФРАТОР»</text>
+                    <text x="92" y="112" textAnchor="middle" fill="#c5cae9" stroke="none" fontSize="11" fontWeight="800">WPF · SQLITE · MRZ</text>
+                  </g>
+                  <text x="320" y="34" textAnchor="middle" fill="#1b4332" fontSize="12" fontWeight="900">ENTERPRISE CONTOUR &amp; WORKSTATION</text>
+                </svg>
+              ) : project.illustration === 'architecture-models' ? (
+                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
+                  <rect width="640" height="360" fill="#eceef2"/>
+                  <rect x="40" y="275" width="560" height="16" rx="8" fill="#b0bec5"/>
+                  <rect x="65" y="153" width="115" height="122" rx="8" fill="#e53935"/><text x="122" y="218" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">RUDP</text>
+                  <rect x="198" y="123" width="115" height="152" rx="8" fill="#1e88e5"/><text x="255" y="205" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="900">INFOTAINMENT</text>
+                  <rect x="331" y="143" width="115" height="132" rx="8" fill="#43a047"/><text x="388" y="212" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">WOLFSSL</text>
+                  <rect x="464" y="113" width="115" height="162" rx="8" fill="#fb8c00"/><text x="521" y="198" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">VALHALLA</text>
+                  <text x="320" y="34" textAnchor="middle" fill="#263238" fontSize="12" fontWeight="900">C4 ARCHITECTURE CASE STUDIES</text>
                 </svg>
               ) : (
                 <img src={project.image} alt={project.alt} loading="lazy" />

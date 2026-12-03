@@ -75,6 +75,14 @@
 - удалён дубль `docs/anon-data-model-arn.md`;
 - оставлен канонический `docs/technical/anon-data-model-arn.md`, на который уже ссылается `docs/technical/README.md`.
 
+
+### Network Schedule Documentation
+
+**Канонический репозиторий:** [network-schedule-docs](https://git://hub.com/network-schedule-docs)  
+**Публикация:** [Network Schedule Documentation](https://ekatmoz88-alt.github.io/network-schedule-docs/)
+
+Самостоятельный проект документации модели сети (SpaceWire/Ethernet, wormhole routing, временные слоты) с явным разделением программной модели и физического испытательного стенда.
+
 ## 2. Точные копии и похожие материалы — разные случаи
 
 - Точное совпадение проверялось по Git blob SHA: одинаковый SHA означает идентичное содержимое файла.
