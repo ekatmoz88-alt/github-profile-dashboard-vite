@@ -1,64 +1,64 @@
 # GitHub Portfolio Dashboard
 
-[English](README.md) | [Русский](README.ru.md)
+<p align="center">
+  <a href="README.md"><img src="https://img.shields.io/badge/ENGLISH-Read-243447?style=for-the-badge" alt="English version"></a>
+  <a href="README.ru.md"><img src="https://img.shields.io/badge/РУССКИЙ-Читать-9b5b3f?style=for-the-badge" alt="Русская версия"></a>
+</p>
 
 **Публичный дашборд:** https://github-profile-dashboard-vite.vercel.app/  
 **GitHub Pages:** https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/  
 **Двуязычный реестр и аудит:** https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/portfolio-audit.html
 
+> Исследую сложные программные системы, восстанавливаю их архитектуру и превращаю технические источники в структурированную, достоверную и поддерживаемую документацию.
+
+Портфолио показывает не только готовые инструкции, но и инженерно-аналитическую работу: исследование исходного кода и технических материалов, определение границ систем, реконструкцию архитектуры, моделирование данных и интерфейсов, подготовку спецификаций и контроль качества документации. Профессиональная роль — **Technical Writer с инженерно-аналитической специализацией**, а не системный архитектор или разработчик.
+
+## Доказательная основа резюме и дашборда
+
+Для резюме и карточек дашборда действует [принцип «Доказательства + текст одновременно»](docs/documentation/resume-and-dashboard-evidence-policy.md): каждое существенное утверждение связывается с подтверждающим артефактом, получает evidence marker и не выходит за пределы того, что действительно доказывает источник. Метрики и достижения без проверяемых оснований не добавляются. Перед публикацией проводится проверка ПДн и секретов.
+
+[Реестр канонических проектов и устранённых дублей](docs/portfolio-consolidation-index.md): основные документы, объединённые группы проектов, очищенные репозитории и границы доказательств.
+
 ## Назначение
 
 Дашборд показывает отобранные кейсы технического письма и динамический список публичных репозиториев GitHub-аккаунта. Каждый кейс сохраняет границы исходного проекта и ведёт к соответствующей документации или репозиторию.
 
-## Подсчёт проектов и репозиториев
+## Главная витрина (6 основных карточек)
 
-- **8 избранных карточек** — отобранные портфельные кейсы, а не полный список репозиториев.
-- **24 публичных репозитория** — динамический индекс GitHub API.
-- **2 приватных репозитория** — не отображаются в публичном индексе.
-- Встроенный обзор C# / SQLite — компонентный анализ в направлении Deshifrator, а не отдельный репозиторий.
+В компоненте витрины (`src/PortfolioShowcase.jsx`) представлены **6 курируемых карточек** с двуязычным (RU/EN) описанием и прямыми ссылками на живую документацию и репозитории:
 
-Реестр фиксирует срез инвентаризации, языки документации, границы проектов, теги и несоответствия метаданных. Список публичных репозиториев в самом дашборде загружается динамически.
+1. **[API Documentation & Integration Analysis](https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/)** ([репозиторий](https://://github.com/api-docs-portfolio-v2)) — REST API reference (OpenAPI 3.1), контракты Supabase Edge Function, модели данных PostgreSQL и проверки Docs-as-Code.
+2. **[Oracle Global11 — Data Model & OLAP Architecture](https://ekatmoz88-alt.github.io/global11-demo-data-platform/)** ([репозиторий](https://://github.com/global11-demo-data-platform)) — документация реляционной схемы, словарь данных, размерное проектирование в SQL Developer Data Modeler, спецификация `Cube_1111` и каталог метаданных DMRS.
+3. **[ППО «Территория» и АРМ «Дешифратор»](https://ekatmoz88-alt.github.io/territory-descriptor-unified/)** ([репозиторий](https://://github.com/territory-descriptor-unified)) — единый документационный хаб с сохранением границ систем и контуров исполнения: ППО «Территория» (структуры БД Oracle, анализ SOAP и интеграций) и автономный АРМ «Дешифратор» (спецификация рабочего места, обзор SQLite data-access, фрагменты C#). См. [Интерактивный архитектурный каталог EN/RU](https://ekatmoz88-alt.github.io/territory-descriptor-unified/materials/architecture/architecture.html).
+4. **[Architecture Case Studies](https://github-profile-dashboard-vite.vercel.app/architecture-case-studies.html)** — четыре кейса анализа архитектуры и протоколов по исходному коду (`RUDP Emulator`, `Infotainment Services`, `Embedded TLS / WolfSSL`, `Valhalla Routing Engine`) со статусами сборок GitHub Actions CI.
+5. **[Network Schedule & Technical Documentation](https://ekatmoz88-alt.github.io/network-schedule-docs/)** ([репозиторий](https://://github.com/network-schedule-docs)) — доказательная документация модели сети (топология SpaceWire/Ethernet, передача пакетов, wormhole routing, анализ deadlock и границы моделирования временных слотов).
+6. **[QuietGridLabs C4 Editor](https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/)** ([репозиторий](https://://github.com/quietgridlabs-c4-editor)) — интерактивный редактор C4-диаграмм для моделирования компонентов, связей и уровней архитектуры.
 
-## Избранные направления
+## Дополнительные независимые репозитории и кейсы
 
-- [ППО «Территория» и связанная документация ПО](https://github.com/ekatmoz88-alt/territory-descriptor-unified) — единый навигационный репозиторий с сохранением границ отдельных систем. [Архитектурный каталог EN/RU](https://ekatmoz88-alt.github.io/territory-descriptor-unified/materials/architecture/architecture.html) · [Контекст системы и границы — RU](https://github.com/ekatmoz88-alt/territory-descriptor-unified/blob/main/materials/architecture/system-context-and-scope.ru.md) · [System context and scope — EN](https://github.com/ekatmoz88-alt/territory-descriptor-unified/blob/main/materials/architecture/system-context-and-scope.en.md).
-- [Oracle Global11 — Data Model & OLAP Architecture](https://github.com/ekatmoz88-alt/global11-demo-data-platform) — историческая среда Oracle Global 11g, развёрнутая и эксплуатировавшаяся на офисном сервере. Документация охватывает подготовку и изменения реляционной схемы, размерное проектирование в Oracle SQL Developer Data Modeler, ролевые временные измерения, level-based и ragged hierarchies, использование измерений в кубах, меры, метаданные DMRS и процесс экспорта в Oracle Analytic Workspace. [Опубликованная документация](https://ekatmoz88-alt.github.io/global11-demo-data-platform/) · [История Data Modeler design](https://ekatmoz88-alt.github.io/global11-demo-data-platform/GLOBAL11-DATA-MODELER-DESIGN.ru.html) · [Спецификация Cube_1111](https://ekatmoz88-alt.github.io/global11-demo-data-platform/CUBE-1111-FINAL-SPECIFICATION.html).
-- [Orders API Documentation](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2) — REST API reference, OpenAPI 3.1 и Docs-as-Code validation.
-- [VIWI / VSM — Sanitized Architecture Documentation](https://ekatmoz88-alt.github.io/viwi-vsm-architecture/) — документация архитектурных концепций service mapping, валидации и генерации кода; публичная версия очищена от ограниченных проектных сведений.
-- Enterprise system architecture и документация нескольких независимых систем.
-- C++ UI component documentation.
-- Fintech workflows и security documentation.
-- Docs-as-Code и автоматизация QA.
-- Hardware documentation.
+- **[Technical Writing Portfolio](https://ekatmoz88-alt.github.io/technical-writing-portfolio/)** ([репозиторий](https://://github.com/technical-writing-portfolio)) — независимый образец контракта REST API и [обзор Enterprise Technical Documentation](https://ekatmoz88-alt.github.io/technical-writing-portfolio/enterprise-documentation/).
+- **[Technical Writing Workflows](https://ekatmoz88-alt.github.io/technical-writing-workflows/)** — автоматизированные проверки OpenAPI, Markdown и качества ссылок.
+- **[SOIS Onboard Interface Architecture](https://ekatmoz88-alt.github.io/sois-onboard-interface-architecture/)** — демонстрационное исследование бортовых интерфейсных сервисов CCSDS SOIS.
+- **[VIWI / VSM — Sanitized Architecture Documentation](https://ekatmoz88-alt.github.io/viwi-vsm-architecture/)** — обезличенная документация архитектурных концепций service mapping, валидации и генерации кода.
+- **[Cobalt UI Navigation](https://://github.com/cobalt-ui-navigation-docs)** — документация C++ UI-компонентов по исходному коду.
+- **[Fintech Operations Documentation](https://ekatmoz88-alt.github.io/fintech-docs-demo/)** — обезличенная эксплуатационная документация операторской консоли крипто-онрампа.
+- **[SS-TMK — Technical Monitoring System](https://ekatmoz88-alt.github.io/ss-tmk-specification/)** — спецификация системы мониторинга и XML/WSDL-интерфейса; граница MCP-шлюза сохранена отдельно.
+- **[ADP201P4 Hardware Documentation](https://ekatmoz88-alt.github.io/adp201p4-hardware-spec/)** — документация архитектуры и интерфейсов аппаратного модуля обработки сигналов.
+- **[High-Security Work Patent — System Architecture](https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/docs/high-security-patent-architecture.html)** — аналитический кейс предлагаемого пилотного проекта защищённой идентификационной карты.
 
-## Технологии
+## Логика работы дашборда
 
-React 18 · Vite 6 · JavaScript · GitHub REST API · GitHub Actions · GitHub Pages · Vercel.
+- Информация профиля и активность репозиториев загружаются из GitHub REST API.
+- Описания и ссылки 6 главных карточек поддерживаются в `src/PortfolioShowcase.jsx`.
+- Индекс репозиториев скрывает незавершённые черновики и выведенные из оборота дубли.
+- Обзор C# / SQLite (`DbStationary`) относится к контуру АРМ «Дешифратор» и не смешивается с БД Oracle ППО «Территория» и платформой Global11.
 
-## Запуск локально
+## Технологический стек
 
-Требования: Node.js 24 и npm.
-
-```bash
-npm ci
-npm run dev
-npm run build
-npm run preview
-```
-
-## Избранная архитектурная документация
-
-- [Обмен данными и администрирование — RU](https://github.com/ekatmoz88-alt/territory-descriptor-unified/blob/main/materials/architecture/data-exchange-and-administration.ru.md)
-- [Data exchange and administration — EN](https://github.com/ekatmoz88-alt/territory-descriptor-unified/blob/main/materials/architecture/data-exchange-and-administration.en.md)
-
-## Границы и доказательность
-
-Дашборд — индекс портфолио, а не заявление о том, что автор разработал все перечисленные системы. Описания различают документационные кейсы, анализ исходного кода, демонстрационные модели и исторические системы. Общая навигация не означает общую исполняемую архитектуру. Факты развёртывания системы не следует трактовать как доказательство развёртывания Oracle Analytic Workspace runtime.
+- React 18, Vite 6, JavaScript
+- GitHub REST API, GitHub Actions
+- Vercel и GitHub Pages
 
 ## Теги
 
 `portfolio-dashboard` · `react` · `vite` · `github-api` · `technical-writing` · `repository-audit` · `en-ru`
-
-## Карта Enterprise Documentation
-
-В карточке Enterprise Systems Architecture добавлена ссылка на сводный [обзор Enterprise Technical Documentation](https://ekatmoz88-alt.github.io/technical-writing-portfolio/enterprise-documentation/) с модулем диаграмм C4, UML Sequence и BPMN 2.0. В обзоре отдельно отмечены подтверждённые исходниками материалы, демонстрационные модели и аналитические реконструкции.
