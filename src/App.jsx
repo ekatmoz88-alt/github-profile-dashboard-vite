@@ -143,17 +143,7 @@ const LIVE_SITE_URLS = {
   'network-schedule-docs': 'https://ekatmoz88-alt.github.io/network-schedule-docs/',
 };
 
-const PROJECT_LINKS = {
-  'icao-mrtd-documentation': {
-    documentation: 'https://ekatmoz88-alt.github.io/icao-mrtd-documentation/',
-    repository: 'https://github.com/ekatmoz88-alt/icao-mrtd-documentation',
-    ci: 'https://github.com/ekatmoz88-alt/icao-mrtd-documentation/actions',
-  },
-};
-
-const PROJECT_TITLES = {
-  'territory-descriptor-unified': 'PPO Territory & ARM Deshifrator',
-};
+const PROJECT_LINKS = {};
 
 const PROJECT_DESCRIPTIONS = {
   'api-docs-portfolio-v2': 'REST API and legacy SOAP/WSDL documentation with OpenAPI 3.1, Postman, Redoc and Docs-as-Code (EN/RU).',
