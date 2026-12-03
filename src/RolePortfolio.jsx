@@ -11,7 +11,7 @@ const PROJECTS = {
     { title: 'Architecture Case Studies', subtitle: 'Архитектура по исходному коду', url: 'https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/architecture-case-studies.html', description: 'Разбор RUDP, Infotainment, WolfSSL и Valhalla по исходному коду C/C++ с представлением структуры в схемах C4 и Sequence.', tags: ['C/C++', 'C4', 'Sequence'] },
   ],
   'tw-sa': [
-    { title: 'VIWI / VSM', subtitle: 'Правила перевода интерфейсов и проверки качества', url: 'https://ekatmoz88-alt.github.io/viwi-vsm-architecture/', description: 'Правила перевода интерфейсов и несколько проверок перед сборкой. Документация помогает понять требования к переводу и проверить качество результата.', tags: ['Localization', 'Quality Gates', 'Build validation'] },
+    { title: 'VIWI / VSM', subtitle: { ru: 'Логическая архитектура компонентов и потоки трансформации данных', en: 'Logical component architecture and data transformation flows' }, url: 'https://ekatmoz88-alt.github.io/viwi-vsm-architecture/', description: { ru: 'Описание логической архитектуры компонентов и связей между ними. Показаны потоки преобразования данных, а также правила проверки качества спецификаций и согласованности описаний.', en: 'Documents the logical architecture of components and their relationships. Describes data transformation flows and the rules used to check specification quality and consistency.' }, tags: ['Component architecture', 'Data flows', 'Specification QA'] },
     { title: 'API Docs V2', subtitle: 'REST / SOAP и документация разработчика', url: 'https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/', description: 'OpenAPI 3.1, REST, SOAP/WSDL, Supabase Edge Functions и PostgreSQL. Документация API и автоматические проверки в CI/CD.', tags: ['OpenAPI 3.1', 'REST', 'SOAP/WSDL', 'CI/CD'] },
     { title: 'ППО «Территория»', subtitle: 'Системный анализ и пять архитектурных представлений', url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/', description: 'Описание архитектуры комплекса, пяти представлений системы, модели БД на 24 таблицы PostgreSQL, SOAP-интеграций и SQLite.', tags: ['System analysis', 'PostgreSQL', 'SOAP', 'SQLite'] },
     { title: 'Oracle Global11', subtitle: 'Модель данных и OLAP', url: 'https://ekatmoz88-alt.github.io/global11-demo-data-platform/', description: 'Анализ Oracle 11g, работа с Oracle DMRS, описание OLAP-моделей и словаря данных.', tags: ['Oracle 11g', 'OLAP', 'DMRS', 'Data Dictionary'] },
@@ -58,7 +58,7 @@ export default function RolePortfolio({ role }) {
         <div className="role-project-grid">
           {projects.map((project, index) => <article className="role-project-card" key={project.title}>
             <span className="role-project-number">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{project.title}</h3><h4>{project.subtitle}</h4><p>{project.description}</p>
+            <h3>{project.title}</h3><h4>{typeof project.subtitle === 'string' ? project.subtitle : project.subtitle[language]}</h4><p>{typeof project.description === 'string' ? project.description : project.description[language]}</p>
             <ul className="role-tags">{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
             <a href={project.url} target="_blank" rel="noopener noreferrer">{copy.open} ↗</a>
           </article>)}
