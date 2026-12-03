@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import PortfolioShowcase from './PortfolioShowcase';
 import RolePortfolio from './RolePortfolio';
-
 const USERNAME = 'ekatmoz88-alt';
-
 const HIDDEN_REPOSITORIES = new Set([
   'adp201p4-hardware-spec-editable',
   'api-docs-portfolio',
@@ -299,7 +298,14 @@ function App() {
         - (order.get(b.name) ?? Number.MAX_SAFE_INTEGER));
   }, [repositories]);
 
-  if (selectedRole === 'ai-qa' || selectedRole === 'tw-sa') return <RolePortfolio role={selectedRole} />;
+  if (selectedRole === 'ai-qa' || selectedRole === 'tw-sa') {
+    return (
+      <>
+        <RolePortfolio role={selectedRole} />
+        <SpeedInsights />
+      </>
+    );
+  }
 
   return (
     <div className="app-shell">
@@ -504,6 +510,7 @@ function App() {
           <span>Public data · Refresh to update</span>
         </footer>
       </main>
+      <SpeedInsights />
     </div>
   );
 }
