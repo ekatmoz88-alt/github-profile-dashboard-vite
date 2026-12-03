@@ -306,3 +306,9 @@ h1, h2 { font-family: inherit; }
 @media (max-width: 720px) {
   .footer-links { flex-wrap: wrap; }
 }
+
+/* Direct links to role-specific portfolio tracks. */
+.track-switch { display: flex; flex-wrap: wrap; gap: 6px; }
+.track-switch a { padding: 7px 9px; border: 1px solid #625a54; border-radius: 6px; color: #f4efeb; font-size: 11px; white-space: nowrap; }
+.track-switch a:hover { border-color: #e7a18d; color: #fff; }
+@media (max-width: 720px) { .topbar { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; } .topbar-right { flex-wrap: wrap; } }
