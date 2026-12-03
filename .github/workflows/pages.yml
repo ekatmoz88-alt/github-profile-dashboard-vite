@@ -1,7 +1,7 @@
 name: Build and deploy Vite dashboard
 on:
   push:
-    branches: [main]
+    branches: [main, docs-update]
     paths:
       - "src/**"
       - "docs/**"
@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -78,6 +78,7 @@ jobs:
           path: dist
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
