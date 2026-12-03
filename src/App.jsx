@@ -147,7 +147,7 @@ const LIVE_SITE_URLS = {
 };
 
 const PROJECT_TITLES = {
-  'territory-descriptor-unified': 'ППО «Территория»',
+  'territory-descriptor-unified': 'PPO Territory & ARM Deshifrator',
 };
 
 const PROJECT_DESCRIPTIONS = {
@@ -155,7 +155,7 @@ const PROJECT_DESCRIPTIONS = {
   'global11-demo-data-platform': 'Oracle Global 11g relational data model, data dictionary, OLAP concepts and SQL analysis.',
   'network-schedule-docs': 'Evidence-based documentation of a network scheduling simulator: topology, packet transfer, time-slot scheduling and physical test-bench boundaries.',
   'embedded-tls-architecture-showcase': 'Архитектурный разбор криптографического стека (WolfSSL), протокола TLS 1.3, абстракции I/O Callbacks и профилей сборки CMake для встраиваемых систем.',
-  'territory-descriptor-unified': 'ППО «Территория» — как большой город из LEGO: в нём есть разные части, и каждая выполняет свою задачу. Я изучаю, для чего нужны модули системы, как они связаны, как устроена база данных и как части обмениваются информацией. «Дешифратор» — один из механизмов внутри этой системы. Я разбираю его устройство, детали и их взаимодействие. Простыми словами: показываю, из каких частей состоит система и как они работают вместе.',
+  'territory-descriptor-unified': 'Unified documentation hub preserving system and runtime boundaries across PPO Territory (Oracle CORE_* data structures, SOAP/integration analysis) and standalone ARM Deshifrator (workstation specification, SQLite data-access review, C# source fragments).',
 };
 
 const PROJECT_TAGS = {
