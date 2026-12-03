@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import PortfolioShowcase from './PortfolioShowcase';
+import RolePortfolio from './RolePortfolio';
 
 const USERNAME = 'ekatmoz88-alt';
 
@@ -266,6 +267,8 @@ function App() {
         - (order.get(b.name) ?? Number.MAX_SAFE_INTEGER));
   }, [repositories]);
 
+  if (selectedRole === 'ai-qa' || selectedRole === 'tw-sa') return <RolePortfolio role={selectedRole} />;
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -273,6 +276,10 @@ function App() {
           <span>Portfolio</span>
         </div>
         <div className="topbar-right">
+          <nav className="track-switch" aria-label="Выбор портфолио">
+            <a href={`${import.meta.env.BASE_URL}?role=ai-qa`}>AI QA</a>
+            <a href={`${import.meta.env.BASE_URL}?role=tw-sa`}>Технический писатель</a>
+          </nav>
           <button className="refresh-button" onClick={() => window.location.reload()}>Обновить</button>
         </div>
       </header>
