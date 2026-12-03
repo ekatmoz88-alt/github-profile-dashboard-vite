@@ -37,7 +37,6 @@ const FEATURED_REPOSITORIES = new Set([
   'sois-onboard-interface-architecture',
   'viwi-vsm-architecture',
   'technical-writing-portfolio',
-  'icao-mrtd-documentation',
   'dbstationary-architecture-docs',
   'network-schedule-docs',
 ]);
@@ -55,7 +54,6 @@ const REPOSITORY_ORDER = [
   'sois-onboard-interface-architecture',
   'viwi-vsm-architecture',
   'technical-writing-portfolio',
-  'icao-mrtd-documentation',
   'dbstationary-architecture-docs',
   'network-schedule-docs',
 ];
@@ -142,7 +140,6 @@ const LIVE_SITE_URLS = {
   'sois-onboard-interface-architecture': 'https://ekatmoz88-alt.github.io/sois-onboard-interface-architecture/',
   'viwi-vsm-architecture': 'https://ekatmoz88-alt.github.io/viwi-vsm-architecture/',
   'technical-writing-portfolio': 'https://ekatmoz88-alt.github.io/technical-writing-portfolio/',
-  'icao-mrtd-documentation': 'https://ekatmoz88-alt.github.io/icao-mrtd-documentation/',
   'network-schedule-docs': 'https://ekatmoz88-alt.github.io/network-schedule-docs/',
 };
 
