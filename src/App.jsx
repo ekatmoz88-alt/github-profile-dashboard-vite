@@ -171,18 +171,36 @@ const PROJECT_TAGS = {
   'embedded-tls-architecture-showcase': ['C', 'Embedded TLS', 'Security / Crypto', 'C4 / Mermaid', 'CMake'],
 };
 
+// Static project records keep the portfolio useful when GitHub API is unavailable.
+const STATIC_REPOSITORIES = REPOSITORY_ORDER.map((name) => ({
+  id: `static-${name}`,
+  name,
+  description: PROJECT_DESCRIPTIONS[name] || 'Project details are available in the linked documentation and repository.',
+  html_url: `https://github.com/${USERNAME}/${name}`,
+  customLiveUrl: LIVE_SITE_URLS[name] || null,
+  language: null,
+  stargazers_count: null,
+  forks_count: null,
+  updated_at: null,
+  private: null,
+  isStaticFallback: true,
+}));
+
 function getProjectDescription(repo) {
-  return PROJECT_DESCRIPTIONS[repo.name] || repo.description || 'Description is not set in GitHub repository metadata.';
+  return PROJECT_DESCRIPTIONS[repo.name] || repo.description || 'Project details are available in the linked documentation and repository.';
 }
 
 function getProjectUrl(repo) {
   return repo.customLiveUrl || repo.html_url;
 }
 
+const selectedRole = new URLSearchParams(window.location.search).get('role');
+
 function App() {
-  const [repositories, setRepositories] = useState([]);
+  const [repositories, setRepositories] = useState(STATIC_REPOSITORIES);
   const [events, setEvents] = useState([]);
   const [languages, setLanguages] = useState([]);
+  const [dataStatus, setDataStatus] = useState('loading');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -214,7 +232,19 @@ function App() {
             private: repo.private,
           }));
 
-        setRepositories(featured);
+        if (featured.length) {
+          const staticByName = new Map(STATIC_REPOSITORIES.map((repo) => [repo.name, repo]));
+          setRepositories(featured.map((repo) => ({
+            ...staticByName.get(repo.name),
+            ...repo,
+            description: PROJECT_DESCRIPTIONS[repo.name] || repo.description || staticByName.get(repo.name)?.description,
+            isStaticFallback: false,
+          })));
+          setDataStatus('live');
+        } else {
+          setRepositories(STATIC_REPOSITORIES);
+          setDataStatus('fallback');
+        }
 
         const languageCounts = repos
           .filter((repo) => !HIDDEN_REPOSITORIES.has(repo.name))
@@ -239,6 +269,8 @@ function App() {
 
         setLanguages(languagesArray);
       } else if (reposResult.reason?.name !== 'AbortError') {
+        setRepositories(STATIC_REPOSITORIES);
+        setDataStatus('fallback');
         console.error('Failed to fetch repositories:', reposResult.reason);
       }
 
@@ -299,7 +331,12 @@ function App() {
           <PortfolioShowcase />
 
           <section className="featured-projects">
-            <h2 className="featured-projects-heading">Featured Projects</h2>
+            <div className="featured-heading-row">
+              <h2 className="featured-projects-heading">Featured Projects</h2>
+              <span className={`data-status ${dataStatus}`} role="status" aria-live="polite">
+                {dataStatus === 'live' ? 'Live GitHub data' : dataStatus === 'loading' ? 'Loading live data · static projects are ready' : 'Static projects · live data unavailable'}
+              </span>
+            </div>
             <div className="featured-project-grid">
               {visibleRepositories.map((repo) => (
                 <article
@@ -338,9 +375,11 @@ function App() {
                           <span className="language-name">{repo.language}</span>
                         </>
                       )}
-                      <span>★ {formatNumber(repo.stargazers_count)}</span>
-                      <span>⑂ {formatNumber(repo.forks_count)}</span>
-                      <span>Updated {timeAgo(repo.updated_at)}</span>
+                      {!repo.isStaticFallback && <>
+                        <span>★ {formatNumber(repo.stargazers_count)}</span>
+                        <span>⑂ {formatNumber(repo.forks_count)}</span>
+                        <span>Updated {timeAgo(repo.updated_at)}</span>
+                      </>}
                       {repo.customLiveUrl && (
                         <a className="repo-website" href={getProjectUrl(repo)} target="_blank" rel="noopener noreferrer">
                           Live site ↗
@@ -355,9 +394,11 @@ function App() {
                       </div>
                     )}
                   </div>
-                  <span className={repo.private ? 'visibility private' : 'visibility'}>
-                    {repo.private ? 'Private' : 'Public'}
-                  </span>
+                  {!repo.isStaticFallback && (
+                    <span className={repo.private ? 'visibility private' : 'visibility'}>
+                      {repo.private ? 'Private' : 'Public'}
+                    </span>
+                  )}
                 </article>
               ))}
               <a
