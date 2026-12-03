@@ -40,9 +40,9 @@ jobs:
           from pathlib import Path
           import sys
 
-          page = Path("public/architecture-case-studies.html")
+          page = Path("architecture-case-studies.html")
           if not page.is_file():
-              sys.exit("ERROR: public/architecture-case-studies.html is missing")
+              sys.exit("ERROR: architecture-case-studies.html is missing")
 
           content = page.read_text(encoding="utf-8")
           repositories = [
