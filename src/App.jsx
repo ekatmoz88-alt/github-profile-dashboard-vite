@@ -298,7 +298,14 @@ function App() {
         - (order.get(b.name) ?? Number.MAX_SAFE_INTEGER));
   }, [repositories]);
 
-  if (selectedRole === 'ai-qa' || selectedRole === 'tw-sa') return <RolePortfolio role={selectedRole} />;
+  if (selectedRole === 'ai-qa' || selectedRole === 'tw-sa') {
+    return (
+      <>
+        <RolePortfolio role={selectedRole} />
+        <SpeedInsights />
+      </>
+    );
+  }
 
   return (
     <div className="app-shell">
