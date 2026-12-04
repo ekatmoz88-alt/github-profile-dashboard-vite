@@ -74,6 +74,17 @@ const PROJECTS = {
       tasks: ['Размещаю элементы архитектуры как отдельные блоки.', 'Показываю связи и направления взаимодействия.', 'Использую уровни C4 для разных видов схем.', 'Делаю сложную структуру понятной с первого взгляда.'],
       plain: 'Показываю, какие части есть в системе, за что они отвечают и как взаимодействуют друг с другом.',
     },
+    {
+      number: '07',
+      title: 'Создание инструментов нового поколения с помощью агентной архитектуры и разработки на основе ИИ',
+      subtitle: 'Как собрать команду LEGO-роботов, которая умеет работать вместе',
+      illustration: 'agent-workbench',
+      alt: 'LEGO-блоки Planner, Tools, Memory и Verify соединены с центральным AI Agent',
+      intro: 'Представь мастерскую LEGO: один робот понимает задачу, другие помогают искать детали, собирать конструкцию и проверять результат. Агентная архитектура строит похожую команду ИИ-помощников, где у каждого есть своя роль и инструменты.',
+      tasks: ['Проектирую архитектуру ИИ-агентов и распределение ролей.', 'Продумываю взаимодействие агента с инструментами и внешними сервисами.', 'Описываю передачу контекста, состояния и структурированных результатов.', 'Закладываю проверки: агент должен подтвердить, что задача выполнена, а не просто сообщить об успехе.'],
+      plain: 'Проектирую инструменты, в которых ИИ не просто отвечает на вопросы, а выполняет шаги задачи, использует инструменты и проверяет результат.',
+      status: 'Концепция · в разработке',
+    },
   ],
   en: [
     {
@@ -147,6 +158,17 @@ const PROJECTS = {
       tasks: ['Place architecture elements as separate building blocks.', 'Show relationships and directions of interaction.', 'Use C4 levels for different diagram views.', 'Make complex structures easy to understand at a glance.'],
       plain: 'I show which parts make up a system, what each part does and how they work together.',
     },
+    {
+      number: '07',
+      title: 'Building Next-Generation Tools with Agentic Architecture and AI-Driven Development',
+      subtitle: 'How to build a LEGO team of robots that work together',
+      illustration: 'agent-workbench',
+      alt: 'LEGO blocks labelled Planner, Tools, Memory and Verify connected to a central AI Agent',
+      intro: 'Imagine a LEGO workshop: one robot understands the task while others find parts, assemble the structure and check the result. Agentic architecture uses a similar team of AI helpers, each with a defined role and tools.',
+      tasks: ['Design AI-agent architecture and role distribution.', 'Plan how agents interact with tools and external services.', 'Describe context, state and structured-result handoffs.', 'Build in verification so an agent must prove the task is complete instead of merely claiming success.'],
+      plain: 'I design tools where AI does more than answer questions: it performs task steps, uses tools and verifies the result.',
+      status: 'Concept · in development',
+    },
   ],
 };
 
@@ -155,7 +177,7 @@ const COPY = {
     eyebrow: 'ПОРТФОЛИО · СИСТЕМНЫЙ АНАЛИЗ · ТЕХНИЧЕСКОЕ ПИСАТЕЛЬСТВО',
     title: 'Изучаю системы. Объясняю, как они устроены.',
     intro: 'Я анализирую программы, API, интеграции и базы данных. Разбираю связи между компонентами, восстанавливаю недостающую документацию и превращаю техническую информацию в понятные схемы и инструкции.',
-    section: 'Шесть проектов — один подход',
+    section: 'Семь проектов — один подход',
     note: 'LEGO — визуальная метафора. Ниже описаны реальные задачи.',
     tasks: 'Что я делаю в проекте',
     plain: 'Простыми словами',
@@ -166,7 +188,7 @@ const COPY = {
     eyebrow: 'PORTFOLIO · SYSTEMS ANALYSIS · TECHNICAL WRITING',
     title: 'I investigate systems and explain how they work.',
     intro: 'I analyze software, APIs, integrations and databases. I examine component relationships, reconstruct missing documentation and turn technical information into clear diagrams and instructions.',
-    section: 'Six projects — one approach',
+    section: 'Seven projects — one approach',
     note: 'LEGO is a visual metaphor. The descriptions below reflect the actual project work.',
     tasks: 'What I do in each project',
     plain: 'In simple terms',
@@ -201,17 +223,17 @@ export default function PortfolioShowcase() {
       <div className="lego-project-grid">
         {PROJECTS[language].map((project) => (
           <article
-            className="lego-project-card"
+            className={project.url ? 'lego-project-card' : 'lego-project-card is-concept'}
             key={project.number}
-            tabIndex={0}
-            role="link"
-            aria-label={`Open live project: ${project.title}`}
+            tabIndex={project.url ? 0 : -1}
+            role={project.url ? 'link' : undefined}
+            aria-label={project.url ? `Open live project: ${project.title}` : project.title}
             onClick={(event) => {
-              if (event.target.closest('a, button')) return;
+              if (!project.url || event.target.closest('a, button')) return;
               window.open(project.url, '_blank', 'noopener,noreferrer');
             }}
             onKeyDown={(event) => {
-              if (event.target !== event.currentTarget) return;
+              if (!project.url || event.target !== event.currentTarget) return;
               if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
                 window.open(project.url, '_blank', 'noopener,noreferrer');
@@ -219,7 +241,22 @@ export default function PortfolioShowcase() {
             }}
           >
             <div className="lego-project-image">
-              {project.illustration === 'ducks' ? (
+              {project.illustration === 'agent-workbench' ? (
+                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
+                  <rect width="640" height="360" fill="#eaf0fb"/>
+                  <path d="M320 135 L320 185 M155 185 L485 185 M155 185 L155 225 M320 185 L320 225 M485 185 L485 225" fill="none" stroke="#455a78" strokeWidth="8" strokeLinecap="round"/>
+                  <g stroke="#243b63" strokeWidth="3">
+                    <rect x="220" y="35" width="200" height="92" rx="12" fill="#263f75"/>
+                    <rect x="238" y="20" width="38" height="20" rx="8" fill="#4d72b8"/><rect x="364" y="20" width="38" height="20" rx="8" fill="#4d72b8"/>
+                    <circle cx="280" cy="72" r="8" fill="#f7d66b" stroke="none"/><circle cx="320" cy="72" r="8" fill="#f7d66b" stroke="none"/><circle cx="360" cy="72" r="8" fill="#f7d66b" stroke="none"/>
+                    <text x="320" y="108" textAnchor="middle" fill="#fff" stroke="none" fontSize="18" fontWeight="900">AI AGENT</text>
+                    <g transform="translate(55 225)"><rect width="200" height="100" rx="10" fill="#e2a52c"/><rect x="15" y="-13" width="35" height="18" rx="7" fill="#f2c65a"/><rect x="150" y="-13" width="35" height="18" rx="7" fill="#f2c65a"/><text x="100" y="58" textAnchor="middle" fill="#382b12" stroke="none" fontSize="18" fontWeight="900">PLANNER</text></g>
+                    <g transform="translate(220 225)"><rect width="200" height="100" rx="10" fill="#268b73"/><rect x="15" y="-13" width="35" height="18" rx="7" fill="#54b69d"/><rect x="150" y="-13" width="35" height="18" rx="7" fill="#54b69d"/><text x="100" y="58" textAnchor="middle" fill="#fff" stroke="none" fontSize="18" fontWeight="900">TOOLS</text></g>
+                    <g transform="translate(385 225)"><rect width="200" height="100" rx="10" fill="#8a56a8"/><rect x="15" y="-13" width="35" height="18" rx="7" fill="#b184c9"/><rect x="150" y="-13" width="35" height="18" rx="7" fill="#b184c9"/><text x="100" y="58" textAnchor="middle" fill="#fff" stroke="none" fontSize="18" fontWeight="900">VERIFY + MEMORY</text></g>
+                  </g>
+                  <text x="320" y="345" textAnchor="middle" fill="#34445f" fontSize="12" fontWeight="900" letterSpacing="1">AGENTIC WORKFLOW · PLAN · ACT · VERIFY</text>
+                </svg>
+              ) : project.illustration === 'ducks' ? (
                 <svg className="lego-ducks-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
                   <defs>
                     <linearGradient id="duck-sky" x2="0" y2="1"><stop offset="0" stopColor="#fff8dc"/><stop offset="1" stopColor="#dff1ed"/></linearGradient>
@@ -376,7 +413,7 @@ export default function PortfolioShowcase() {
               <span>{project.number}</span>
             </div>
             <div className="lego-project-content">
-              <h4><a href={project.url} target="_blank" rel="noopener noreferrer">{project.title} ↗</a></h4>
+              <h4>{project.url ? <a href={project.url} target="_blank" rel="noopener noreferrer">{project.title} ↗</a> : project.title}</h4>
               <h5>{project.subtitle}</h5>
               <p className="lego-project-intro">{project.intro}</p>
               <h6>{copy.tasks}</h6>
@@ -385,7 +422,11 @@ export default function PortfolioShowcase() {
                 <span>{copy.plain}</span>
                 <p>{project.plain}</p>
               </div>
-              <a className="lego-project-link" href={project.url} target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'Открыть живой проект' : 'Open live project'} ↗</a>
+              {project.url ? (
+                <a className="lego-project-link" href={project.url} target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'Открыть живой проект' : 'Open live project'} ↗</a>
+              ) : (
+                <span className="lego-project-link lego-project-status">{project.status}</span>
+              )}
               {project.repoUrl && (
                 <a className="lego-project-link" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
                   {language === 'ru' ? 'Репозиторий GitHub' : 'GitHub repository'} ↗
