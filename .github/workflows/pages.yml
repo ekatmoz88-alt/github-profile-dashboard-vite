@@ -1,12 +1,14 @@
 name: Build and deploy Vite dashboard
 on:
   push:
-    branches: [main, docs-update]
+    branches: [main, docs-update, fix/dashboard-portfolio-links]
     paths:
       - "src/**"
       - "docs/**"
       - "public/**"
       - "index.html"
+      - "architecture-case-studies.html"
+      - "scripts/**"
       - "package.json"
       - "package-lock.json"
       - ".spectral.yaml"
@@ -34,6 +36,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Validate portfolio links and project facts
+        run: npm run check:portfolio
       - name: Validate architecture case studies page
         run: |
           python3 - <<'PY'
