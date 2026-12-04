@@ -429,30 +429,22 @@ function App() {
                 </div>
                 <span className="visibility">Architecture</span>
               </a>
-              <a
-                className="repo-item featured-project-panel"
-                href="https://github.com/ekatmoz88-alt/github-profile-dashboard-vite"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="ППО Территория — программный комплекс для оптико-криминалистической экспертизы документов"
-              >
+              <article className="repo-item featured-project-panel" aria-label="ППО Территория и АРМ Дешифратор">
                 <div className="repo-main">
-                  <span className="architecture-card-title">ППО Территория ↗</span>
-                  <p>Программный комплекс для автоматизированной оптико-криминалистической экспертизы документов, обработки изображений и работы с электронными досье. Построен на платформе .NET Framework с использованием WPF и состоит из двух автономных модулей — стационарного и мобильного. Стационарный модуль включает головное WPF-приложение, общий UI-компонент с TWAIN-сканером, ядро системы (Archive, Document, Page, FontSearch), библиотеку визуальных компонентов (AltOCR), математическое ядро Researcher, провайдер доступа к данным (CaseProvider) и локальный сервис эталонов шрифтов IFontCodeBase. Мобильный модуль — автономное WPF-приложение с SOAP-клиентом веб-сервиса, локальной БД SQLite и адресным справочником с интеграцией ФИАС Elasticsearch. Пакетный обмен делами реализован через экспорт/импорт в SQLite (CaseModel / CaseGUID), мультиспектральная экспертиза — конвейером криминалистических проверок.</p>
+                  <a className="architecture-card-title" href="https://ekatmoz88-alt.github.io/territory-descriptor-unified/" target="_blank" rel="noopener noreferrer">ППО «Территория» и АРМ «Дешифратор» ↗</a>
+                  <p>ППО «Территория»: анализ структур данных Oracle (CORE_*) и SOAP-взаимодействий. АРМ «Дешифратор»: автономное WPF-приложение с локальной базой SQLite и собственными сценариями работы с электронными досье.</p>
                   <div className="repo-meta">
                     <span>.NET Framework · WPF</span>
-                    <span>SOAP · Elasticsearch / ФИАС</span>
-                    <span>SQLite · Multispectral Examination</span>
-                    <span className="repo-website">Технический отчёт ↗</span>
+                    <span>Oracle CORE_* · SOAP</span>
+                    <span>SQLite · Electronic dossiers</span>
                   </div>
                   <div className="featured-project-actions">
-                    <a className="featured-project-link" href="docs/FINAL_RESEARCH_REPORT.pdf" target="_blank" rel="noopener noreferrer">Полный технический отчёт (PDF) ↗</a>
-                    <a className="featured-project-secondary" href="docs/FINAL_RESEARCH_REPORT.docx" target="_blank" rel="noopener noreferrer">Отчёт (DOCX) ↗</a>
-                    <a className="featured-project-secondary" href="docs/FINAL_RESEARCH_REPORT.md" target="_blank" rel="noopener noreferrer">Отчёт (Markdown) ↗</a>
+                    <a className="featured-project-link" href="https://ekatmoz88-alt.github.io/territory-descriptor-unified/" target="_blank" rel="noopener noreferrer">Открыть документацию проекта ↗</a>
+                    <a className="featured-project-secondary" href="https://github.com/ekatmoz88-alt/territory-descriptor-unified" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
                   </div>
                 </div>
-                <span className="visibility">Forensic Examination</span>
-              </a>
+                <span className="visibility">System documentation</span>
+              </article>
               {!visibleRepositories.length && <p className="empty-state">No repositories match that search.</p>}
             </div>
           </section>
