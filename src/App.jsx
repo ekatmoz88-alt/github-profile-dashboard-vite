@@ -33,11 +33,11 @@ const FEATURED_REPOSITORIES = new Set([
   'global11-demo-data-platform',
   'territory-descriptor-unified',
   'technical-writing-workflows',
+  'agentic-ai-workbench',
   'ss-tmk-specification',
   'sois-onboard-interface-architecture',
   'viwi-vsm-architecture',
   'technical-writing-portfolio',
-  'dbstationary-architecture-docs',
   'network-schedule-docs',
 ]);
 
@@ -143,12 +143,11 @@ const LIVE_SITE_URLS = {
   'network-schedule-docs': 'https://ekatmoz88-alt.github.io/network-schedule-docs/',
 };
 
-const PROJECT_LINKS = {};
-
 const PROJECT_DESCRIPTIONS = {
   'api-docs-portfolio-v2': 'REST API and legacy SOAP/WSDL documentation with OpenAPI 3.1, Postman, Redoc and Docs-as-Code (EN/RU).',
   'global11-demo-data-platform': 'Oracle Global 11g relational data model, data dictionary, OLAP concepts and SQL analysis.',
   'network-schedule-docs': 'Evidence-based documentation of a network scheduling simulator: topology, packet transfer, time-slot scheduling and physical test-bench boundaries.',
+  'agentic-ai-workbench': 'Multi-agent orchestration platform with five specialist agents, deterministic demo mode, local Ollama and remote LLM modes, plus a repeatable evaluation suite.'
   'embedded-tls-architecture-showcase': 'Архитектурный разбор криптографического стека (WolfSSL), протокола TLS 1.3, абстракции I/O Callbacks и профилей сборки CMake для встраиваемых систем.',
   'territory-descriptor-unified': 'Unified documentation hub preserving system and runtime boundaries across PPO Territory (Oracle CORE_* data structures, SOAP/integration analysis) and standalone ARM Deshifrator (workstation specification, SQLite data-access review, C# source fragments).',
 };
@@ -166,11 +165,11 @@ const PROJECT_TITLES = {
   'global11-demo-data-platform': 'Global 11 Demo Data Platform',
   'territory-descriptor-unified': 'Territory Descriptor (Unified)',
   'technical-writing-workflows': 'Technical Writing Workflows',
+  'agentic-ai-workbench': 'Agentic AI Workbench',
   'ss-tmk-specification': 'SS-TMK Specification',
   'sois-onboard-interface-architecture': 'SOIS Onboard Interface Architecture',
   'viwi-vsm-architecture': 'VIWI VSM Architecture',
   'technical-writing-portfolio': 'Technical Writing Portfolio',
-  'dbstationary-architecture-docs': 'DBStationary Architecture Docs',
   'network-schedule-docs': 'Network Schedule Docs',
 };
 
@@ -392,17 +391,14 @@ function App() {
                       </>}
                       {repo.customLiveUrl && (
                         <a className="repo-website" href={getProjectUrl(repo)} target="_blank" rel="noopener noreferrer">
-                          Live site ↗
+                          Documentation site ↗
                         </a>
                       )}
+                      <a className="repo-github" href={repo.html_url} target="_blank" rel="noopener noreferrer">
+                        GitHub repository ↗
+                      </a>
                     </div>
-                    {PROJECT_LINKS[repo.name] && (
-                      <div className="featured-project-actions" aria-label="Project resources">
-                        <a className="featured-project-link" href={PROJECT_LINKS[repo.name].documentation} target="_blank" rel="noopener noreferrer">Documentation ↗</a>
-                        <a className="featured-project-secondary" href={PROJECT_LINKS[repo.name].repository} target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
-                        <a className="featured-project-secondary" href={PROJECT_LINKS[repo.name].ci} target="_blank" rel="noopener noreferrer">GitHub Actions CI ↗</a>
-                      </div>
-                    )}
+
                   </div>
                   {!repo.isStaticFallback && (
                     <span className={repo.private ? 'visibility private' : 'visibility'}>
