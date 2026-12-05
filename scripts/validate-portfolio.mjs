@@ -15,12 +15,12 @@ const check = (condition, message) => {
 check(!/https:\/\/:\/\//.test(showcase), 'Malformed GitHub URL remains in PortfolioShowcase.jsx');
 
 check(
-  (showcase.match(/Создание инструментов нового поколения с помощью агентной архитектуры и разработки на основе ИИ/g) || []).length === 1,
-  'Russian agentic AI showcase card is missing or duplicated',
+  (showcase.match(/Agentic AI Workbench/g) || []).length === 2,
+  'Agentic AI Workbench showcase cards are missing or duplicated',
 );
 check(
-  (showcase.match(/Building Next-Generation Tools with Agentic Architecture and AI-Driven Development/g) || []).length === 1,
-  'English agentic AI showcase card is missing or duplicated',
+  showcase.includes("repoUrl: 'https://github.com/ekatmoz88-alt/agentic-ai-workbench'"),
+  'Agentic AI Workbench repository link is missing',
 );
 check(showcase.includes("status: 'Прототип реализован · в разработке'"), 'Russian agentic AI card must reflect the implemented prototype status');
 check(showcase.includes("status: 'Prototype implemented · in development'"), 'English agentic AI card must reflect the implemented prototype status');
