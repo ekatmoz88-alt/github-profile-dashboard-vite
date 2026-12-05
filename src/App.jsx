@@ -54,7 +54,6 @@ const REPOSITORY_ORDER = [
   'sois-onboard-interface-architecture',
   'viwi-vsm-architecture',
   'technical-writing-portfolio',
-  'dbstationary-architecture-docs',
   'network-schedule-docs',
 ];
 
