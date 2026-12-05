@@ -27,9 +27,9 @@ The dashboard presents selected documentation case studies across API documentat
 
 Related materials may be grouped under one project contour where they belong together. The documentation preserves the boundaries between systems, applications, subsystems and components; a shared project portfolio does not imply one runtime or deployment.
 
-## Featured showcase (6 curated cards)
+## Featured showcase (7 curated cards)
 
-The main showcase (`src/PortfolioShowcase.jsx`) presents **6 curated project cards** with bilingual (EN/RU) descriptions and links to both live documentation and source repositories:
+The main showcase (`src/PortfolioShowcase.jsx`) presents **7 curated project cards** with bilingual (EN/RU) descriptions and links to both live documentation and source repositories:
 
 1. **[API Documentation & Integration Analysis](https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/)** ([repository](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2)) — REST API reference (OpenAPI 3.1), Supabase Edge Function contracts, PostgreSQL data models, and Docs-as-Code validation.
 2. **[Oracle Global11 — Data Model & OLAP Architecture](https://ekatmoz88-alt.github.io/global11-demo-data-platform/)** ([repository](https://github.com/ekatmoz88-alt/global11-demo-data-platform)) — relational schema documentation, data dictionary, SQL Developer Data Modeler dimensional design, `Cube_1111` specification, and DMRS metadata catalogue.
