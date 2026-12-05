@@ -22,8 +22,8 @@ check(
   (showcase.match(/Building Next-Generation Tools with Agentic Architecture and AI-Driven Development/g) || []).length === 1,
   'English agentic AI showcase card is missing or duplicated',
 );
-check(showcase.includes("status: 'Концепция · в разработке'"), 'Agentic AI card must be clearly marked as a concept in development');
-check(showcase.includes("status: 'Concept · in development'"), 'English agentic AI card must be clearly marked as a concept in development');
+check(showcase.includes("status: 'Прототип реализован · в разработке'"), 'Russian agentic AI card must reflect the implemented prototype status');
+check(showcase.includes("status: 'Prototype implemented · in development'"), 'English agentic AI card must reflect the implemented prototype status');
 
 const repositoryUrls = [...showcase.matchAll(/repoUrl:\s*'([^']+)'/g)].map((match) => match[1]);
 check(repositoryUrls.length > 0, 'No repository links were found in the showcase');
@@ -51,6 +51,9 @@ for (const value of liveUrls) {
   }
 }
 
+check(!app.includes('dbstationary-architecture-docs'), 'Dashboard still lists the unavailable DBStationary repository');
+check(app.includes('agentic-ai-workbench'), 'Dashboard is missing the Agentic AI Workbench repository');
+check(app.includes('GitHub repository ↗'), 'Featured project cards are missing explicit GitHub repository links');
 check(!app.includes('FINAL_RESEARCH_REPORT'), 'Dashboard still links to missing FINAL_RESEARCH_REPORT files');
 check(
   app.includes('https://ekatmoz88-alt.github.io/territory-descriptor-unified/'),
