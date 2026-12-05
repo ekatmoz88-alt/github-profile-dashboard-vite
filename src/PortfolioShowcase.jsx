@@ -42,7 +42,7 @@ const PROJECTS = {
     {
       number: '04',
       title: 'Architecture Case Studies',
-      url: 'https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/architecture-case-studies.html',
+      url: './architecture-case-studies.html',
       subtitle: 'Как изучать готовые конструкции',
       illustration: 'architecture-models',
       alt: 'Несколько архитектурных моделей LEGO',
@@ -127,7 +127,7 @@ const PROJECTS = {
     {
       number: '04',
       title: 'Architecture Case Studies',
-      url: 'https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/architecture-case-studies.html',
+      url: './architecture-case-studies.html',
       subtitle: 'Studying completed structures',
       illustration: 'architecture-models',
       alt: 'Several LEGO architecture models',
