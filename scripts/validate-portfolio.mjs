@@ -15,7 +15,7 @@ const check = (condition, message) => {
 check(!/https:\/\/:\/\//.test(showcase), 'Malformed GitHub URL remains in PortfolioShowcase.jsx');
 
 check(
-  (showcase.match(/Agentic AI Workbench/g) || []).length === 2,
+  (showcase.match(/title: 'Agentic AI Workbench'/g) || []).length === 2,
   'Agentic AI Workbench showcase cards are missing or duplicated',
 );
 check(
