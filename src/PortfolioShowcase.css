@@ -55,3 +55,7 @@
   .lego-portfolio-heading { flex-direction: column; gap: 16px; }
   .lego-section-title { align-items: flex-start; flex-direction: column; gap: 4px; }
 }
+
+.lego-project-card.is-concept { cursor: default; }
+.lego-project-card.is-concept:hover { border-color: #e5e0da; box-shadow: none; }
+.lego-project-status { color: #64748b; cursor: default; }

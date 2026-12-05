@@ -14,6 +14,17 @@ const check = (condition, message) => {
 
 check(!/https:\/\/:\/\//.test(showcase), 'Malformed GitHub URL remains in PortfolioShowcase.jsx');
 
+check(
+  (showcase.match(/Создание инструментов нового поколения с помощью агентной архитектуры и разработки на основе ИИ/g) || []).length === 1,
+  'Russian agentic AI showcase card is missing or duplicated',
+);
+check(
+  (showcase.match(/Building Next-Generation Tools with Agentic Architecture and AI-Driven Development/g) || []).length === 1,
+  'English agentic AI showcase card is missing or duplicated',
+);
+check(showcase.includes("status: 'Концепция · в разработке'"), 'Agentic AI card must be clearly marked as a concept in development');
+check(showcase.includes("status: 'Concept · in development'"), 'English agentic AI card must be clearly marked as a concept in development');
+
 const repositoryUrls = [...showcase.matchAll(/repoUrl:\s*'([^']+)'/g)].map((match) => match[1]);
 check(repositoryUrls.length > 0, 'No repository links were found in the showcase');
 for (const value of repositoryUrls) {
