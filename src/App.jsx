@@ -50,6 +50,7 @@ const REPOSITORY_ORDER = [
   'global11-demo-data-platform',
   'territory-descriptor-unified',
   'technical-writing-workflows',
+  'agentic-ai-workbench',
   'ss-tmk-specification',
   'sois-onboard-interface-architecture',
   'viwi-vsm-architecture',
@@ -146,7 +147,7 @@ const PROJECT_DESCRIPTIONS = {
   'api-docs-portfolio-v2': 'REST API and legacy SOAP/WSDL documentation with OpenAPI 3.1, Postman, Redoc and Docs-as-Code (EN/RU).',
   'global11-demo-data-platform': 'Oracle Global 11g relational data model, data dictionary, OLAP concepts and SQL analysis.',
   'network-schedule-docs': 'Evidence-based documentation of a network scheduling simulator: topology, packet transfer, time-slot scheduling and physical test-bench boundaries.',
-  'agentic-ai-workbench': 'Multi-agent orchestration platform with five specialist agents, deterministic demo mode, local Ollama and remote LLM modes, plus a repeatable evaluation suite.'
+  'agentic-ai-workbench': 'Multi-agent orchestration platform with five specialist agents, deterministic demo mode, local Ollama and remote LLM modes, plus a repeatable evaluation suite.',
   'embedded-tls-architecture-showcase': 'Архитектурный разбор криптографического стека (WolfSSL), протокола TLS 1.3, абстракции I/O Callbacks и профилей сборки CMake для встраиваемых систем.',
   'territory-descriptor-unified': 'Unified documentation hub preserving system and runtime boundaries across PPO Territory (Oracle CORE_* data structures, SOAP/integration analysis) and standalone ARM Deshifrator (workstation specification, SQLite data-access review, C# source fragments).',
 };
@@ -424,22 +425,6 @@ function App() {
                 </div>
                 <span className="visibility">Architecture</span>
               </a>
-              <article className="repo-item featured-project-panel" aria-label="ППО Территория и АРМ Дешифратор">
-                <div className="repo-main">
-                  <a className="architecture-card-title" href="https://ekatmoz88-alt.github.io/territory-descriptor-unified/" target="_blank" rel="noopener noreferrer">ППО «Территория» и АРМ «Дешифратор» ↗</a>
-                  <p>ППО «Территория»: анализ структур данных Oracle (CORE_*) и SOAP-взаимодействий. АРМ «Дешифратор»: автономное WPF-приложение с локальной базой SQLite и собственными сценариями работы с электронными досье.</p>
-                  <div className="repo-meta">
-                    <span>.NET Framework · WPF</span>
-                    <span>Oracle CORE_* · SOAP</span>
-                    <span>SQLite · Electronic dossiers</span>
-                  </div>
-                  <div className="featured-project-actions">
-                    <a className="featured-project-link" href="https://ekatmoz88-alt.github.io/territory-descriptor-unified/" target="_blank" rel="noopener noreferrer">Открыть документацию проекта ↗</a>
-                    <a className="featured-project-secondary" href="https://github.com/ekatmoz88-alt/territory-descriptor-unified" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
-                  </div>
-                </div>
-                <span className="visibility">System documentation</span>
-              </article>
               {!visibleRepositories.length && <p className="empty-state">No repositories match that search.</p>}
             </div>
           </section>
