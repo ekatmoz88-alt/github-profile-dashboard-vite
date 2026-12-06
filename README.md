@@ -86,6 +86,14 @@ npm run preview
 
 The live dashboard is deployed to Vercel at the domain root: https://github-profile-dashboard-vite.vercel.app/. The repository also includes a GitHub Actions workflow that builds and deploys the Vite application to GitHub Pages (https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/). The other portfolio projects keep their own independent GitHub Pages sites.
 
+## Testing scope across portfolio projects
+
+Testing claims are limited to environments and artefacts that are publicly available and authorized for use.
+
+For closed enterprise systems and historical project environments (including PPO Territory / ARM Deshifrator, the original Global11 environment, and enterprise SOAP/UMMS integrations), runtime and end-to-end testing of the original systems is not performed because the environments are closed or unavailable for authorized access. Public portfolio work is limited to reviewing permitted source fragments, specifications, schemas, SQL, generated proxies, diagrams, and documentation. Local compilation, static checks, sample schemas, or mock endpoints are reported only as those specific checks; they do not prove that the original closed system was tested.
+
+This restriction does not apply indiscriminately to independently developed public demo products or separately deployed sample services. For example, QuietGridLabs C4 Editor and the sample Orders API have their own public test/build scope. Their checks must be described separately and must not be presented as tests of unrelated closed enterprise systems.
+
 ## Evidence and scope
 
 All featured cards refer to real projects and workstreams; system projects were deployed in their respective server environments. The dashboard identifies the author's documentation, analysis and source-review contribution without implying authorship of the underlying software where that was not the role. Historical deployment facts are retained; public descriptions are anonymized where required, and technical findings are tied to project materials and inspected source evidence.
