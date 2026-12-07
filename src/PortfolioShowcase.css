@@ -59,3 +59,27 @@
 .lego-project-card.is-concept { cursor: default; }
 .lego-project-card.is-concept:hover { border-color: #e5e0da; box-shadow: none; }
 .lego-project-status { color: #64748b; cursor: default; }
+
+
+/* Planned action cards use a distinct LEGO-kit treatment. */
+.lego-project-card.is-action {
+  border: 2px dashed #c58a27;
+  background: #fffaf0;
+}
+.lego-project-card.is-action:hover {
+  border-color: #c58a27;
+  box-shadow: 0 5px 18px #9a6b1a1a;
+}
+.lego-project-card.is-action .lego-project-image {
+  background: #e8f0fb;
+}
+.lego-project-card.is-action .lego-project-image > span {
+  color: #fff;
+  background: #b87918;
+}
+.lego-project-card.is-action .lego-project-content h5 {
+  color: #9a6818;
+}
+.lego-project-card.is-action .lego-plain {
+  background: #f7eedc;
+}
