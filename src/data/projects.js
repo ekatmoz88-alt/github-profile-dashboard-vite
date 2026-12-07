@@ -36,13 +36,15 @@ export const projects = [
     },
     solution: {
       ru: 'Пять архитектурных представлений: As-Specified, Logical Architecture, As-Built, Verification и Data Model; анализ PostgreSQL и SQLite.',
-      en: 'Five architecture views: As-Specified, Logical Architecture, As-Built, Verification and Data Model; PostgreSQL and SQLite analysis.',
+      en: 'Five architecture views: As-Specified, Logical Architecture, As-Built, Verification and Data Model. The reconstructed PostgreSQL logical model contains 24 application tables; SQLite analysis and governance limitations are documented separately.',
     },
     artifacts: [
       artifact('architecture', 'System context and boundaries', `https://github.com/${owner}/territory-descriptor-unified/blob/main/architecture/context-and-boundaries.md`),
       artifact('architecture', 'Component maps', `https://github.com/${owner}/territory-descriptor-unified/blob/main/architecture/component-maps.md`),
       artifact('architecture', 'As-Built architecture review', `https://github.com/${owner}/territory-descriptor-unified/blob/main/as-built/docs/architecture.md`),
-      artifact('database', 'Reconstructed ER model', `https://github.com/${owner}/territory-descriptor-unified/blob/main/data-model/reconstructed-erd.md`),
+      artifact('database', 'Reconstructed ER model — 24 tables', `https://github.com/${owner}/territory-descriptor-unified/blob/main/data-model/reconstructed-erd.md`),
+      artifact('checks', 'Verification matrix', `https://github.com/${owner}/territory-descriptor-unified/blob/main/verification/verification-matrix.md`),
+      artifact('checks', 'Governance and evidence limitations', `https://github.com/${owner}/territory-descriptor-unified/blob/main/README.md`),
       artifact('database', 'Data model and migrations', `https://github.com/${owner}/territory-descriptor-unified/tree/main/data-model/db`),
     ],
     stack: ['System Analysis', 'C4 / Mermaid', 'PostgreSQL', 'SQLite', 'Data Model', 'Verification'],
