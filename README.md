@@ -1,18 +1,16 @@
 # Engineering Portfolio Dashboard
 
-Interactive, bilingual engineering portfolio for two professional tracks:
+A single, bilingual engineering portfolio covering technical documentation, systems analysis, architecture and AI quality engineering.
 
-- `/?role=ai-qa` — AI QA / AI Quality Engineering.
-- `/?role=tw-sa` — Technical Writer / Systems Analyst.
-
-The selected track and language are updated with the History API without a full page reload. Project facts are maintained in `src/data/projects.js`; project cards link to repositories, published documentation and concrete artifacts.
+The portfolio has one unified project catalogue. Language is switched with the History API without a full page reload. Project facts are maintained in `src/data/projects.js`; project cards link to repositories, published documentation and concrete artifacts.
 
 ## Features
 
-- Role and RU/EN language switchers.
+- Unified professional profile and project catalogue.
+- RU/EN language switcher.
 - Artifact filters for APIs, architecture, data and quality checks.
 - Project detail dialog with evidence links.
-- Static project registry fallback; no runtime GitHub API dependency.
+- Static project registry; no runtime GitHub API dependency.
 - Relative Vite base path for GitHub Pages subpath hosting.
 
 ## Development
@@ -30,7 +28,6 @@ Project descriptions use public repository artifacts only. Client names, private
 
 ## Deployment
 
-GitHub Pages is built from the repository root with Vite. The production URLs are:
+GitHub Pages is built from the repository root with Vite:
 
-- https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/?role=ai-qa
-- https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/?role=tw-sa
+- https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/
