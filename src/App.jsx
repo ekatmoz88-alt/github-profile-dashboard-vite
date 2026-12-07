@@ -2,29 +2,26 @@ import { useEffect, useMemo, useState } from 'react';
 import { artifactFilters, projects } from './data/projects';
 
 const COPY = {
-  'ai-qa': {
-    ru: { label: 'AI QA / Архитектор ИИ', title: 'Архитектор планов ИИ / AI QA Engineer', intro: 'Проектирование машиночитаемых спецификаций, контекстных границ As-Built и As-Specified, детерминированных Quality Gates и проверок безопасности LLM и AI-агентов.', section: 'Инженерные кейсы', resume: 'Резюме AI QA на hh.ru' },
-    en: { label: 'AI QA / AI Architect', title: 'AI QA Engineer / AI Plan Architect', intro: 'Machine-readable specifications, As-Built vs As-Specified context boundaries, deterministic Quality Gates, and safety checks for LLMs and AI agents.', section: 'Engineering cases', resume: 'AI QA resume on hh.ru' },
+  ru: {
+    title: 'Техническая документация · Системный анализ · AI QA',
+    intro: 'Проектирую и проверяю API-контракты, техническую документацию и архитектурные модели. Анализирую существующие системы, описываю данные и интеграции, проверяю согласованность спецификаций с реализацией и качество ответов ИИ.',
+    section: 'Проекты и инженерные артефакты',
   },
-  'tw-sa': {
-    ru: { label: 'Техпис / Системный аналитик', title: 'Технический писатель / Системный аналитик', intro: 'REST/SOAP API, реверс-инжиниринг по исходному коду, моделирование баз данных, Docs-as-Code и технические спецификации по ГОСТ 19 / ГОСТ 34.', section: 'Проекты и артефакты', resume: 'Резюме технического писателя на hh.ru' },
-    en: { label: 'Technical Writer / Systems Analyst', title: 'Technical Writer / Systems Analyst', intro: 'REST/SOAP APIs, source-based reverse engineering, database modeling, Docs-as-Code, and technical specifications aligned with GOST 19 / GOST 34.', section: 'Projects and artifacts', resume: 'Technical Writer resume on hh.ru' },
+  en: {
+    title: 'Technical Documentation · Systems Analysis · AI QA',
+    intro: 'I design and validate API contracts, technical documentation and architecture models. I analyze existing systems, describe data and integrations, and verify consistency between specifications, implementation and AI-generated answers.',
+    section: 'Projects and engineering artifacts',
   },
-};
-const RESUME_URLS = {
-  'ai-qa': '',
-  'tw-sa': 'https://hh.ru/resume/b404087cff0bb47eaa0039ed1f4e4b7a437337',
 };
 
-function readLocation() {
-  const params = new URLSearchParams(window.location.search);
-  return { role: params.get('role') === 'ai-qa' ? 'ai-qa' : 'tw-sa', language: params.get('lang') === 'en' ? 'en' : 'ru' };
+function readLanguage() {
+  return new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'ru';
 }
-function updateLocation(role, language) {
+function updateLocation(language) {
   const params = new URLSearchParams(window.location.search);
-  params.set('role', role);
+  params.delete('role');
   params.set('lang', language);
-  window.history.pushState({ role, language }, '', `${window.location.pathname}?${params.toString()}${window.location.hash}`);
+  window.history.pushState({ language }, '', `${window.location.pathname}?${params.toString()}${window.location.hash}`);
 }
 function ProjectCard({ project, language, onDetails }) {
   return <article className="project-card">
@@ -66,39 +63,36 @@ function ProjectDialog({ project, language, onClose }) {
   </div>;
 }
 export default function App() {
-  const initial = readLocation();
-  const [role, setRole] = useState(initial.role);
-  const [language, setLanguage] = useState(initial.language);
+  const [language, setLanguage] = useState(readLanguage);
   const [filter, setFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
-  const copy = COPY[role][language];
+  const copy = COPY[language];
 
   useEffect(() => {
-    const onPopState = () => { const next = readLocation(); setRole(next.role); setLanguage(next.language); };
+    const onPopState = () => setLanguage(readLanguage());
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const visibleProjects = useMemo(() => projects.filter((project) =>
-    project.roles.includes(role) && (filter === 'all' || project.category.includes(filter))
-  ), [role, filter]);
+    filter === 'all' || project.category.includes(filter)
+  ), [filter]);
 
-  function selectRole(nextRole) {
-    setRole(nextRole); updateLocation(nextRole, language); setFilter('all'); setSelectedProject(null);
-  }
   function selectLanguage(nextLanguage) {
-    setLanguage(nextLanguage); updateLocation(role, nextLanguage);
+    setLanguage(nextLanguage);
+    updateLocation(nextLanguage);
   }
   function resetHome(event) {
-    event.preventDefault(); setRole('tw-sa'); setLanguage('ru'); updateLocation('tw-sa', 'ru'); setFilter('all'); setSelectedProject(null);
+    event.preventDefault();
+    setLanguage('ru');
+    updateLocation('ru');
+    setFilter('all');
+    setSelectedProject(null);
   }
 
   return <div className="app-shell">
     <header className="topbar">
-      <a className="brand" href="?role=tw-sa&lang=ru" onClick={resetHome}>KM <span>Engineering Portfolio</span></a>
-      <nav className="track-switch" aria-label="Portfolio track">
-        {['ai-qa', 'tw-sa'].map((item) => <button key={item} type="button" className={role === item ? 'active' : ''} aria-pressed={role === item} onClick={() => selectRole(item)}>{COPY[item][language].label}</button>)}
-      </nav>
+      <a className="brand" href="?lang=ru" onClick={resetHome}>KM <span>Engineering Portfolio</span></a>
       <div className="language-switch" aria-label="Language">
         {['ru', 'en'].map((item) => <button key={item} type="button" className={language === item ? 'active' : ''} aria-pressed={language === item} onClick={() => selectLanguage(item)}>{item.toUpperCase()}</button>)}
       </div>
@@ -109,8 +103,7 @@ export default function App() {
         <h1>{copy.title}</h1>
         <p className="hero-intro">{copy.intro}</p>
         <div className="hero-actions">
-          {RESUME_URLS[role] ? <a className="button button-primary" href={RESUME_URLS[role]} target="_blank" rel="noreferrer">{copy.resume} ↗</a> : <span className="resume-pending">{language === 'ru' ? 'Ссылка на это резюме будет добавлена' : 'Resume link will be added'}</span>}
-          <a className="button button-secondary" href="https://github.com/ekatmoz88-alt" target="_blank" rel="noreferrer">GitHub Profile ↗</a>
+          <a className="button button-primary" href="https://github.com/ekatmoz88-alt" target="_blank" rel="noreferrer">GitHub Profile ↗</a>
         </div>
       </section>
       <section className="projects-section">
