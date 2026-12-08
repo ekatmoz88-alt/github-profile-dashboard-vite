@@ -86,6 +86,19 @@ const PROJECTS = {
       tasks: ['Разобрала 9 операций SOAP-клиента по generated proxy.', 'Подтвердила отдельную операцию getCountryDictionary и тип dictionary.', 'Сгруппировала поля-маркеры, не выдавая их за самостоятельные справочники.', 'Проверила компиляцию и создание .NET 8 клиента с локальным тестовым endpoint; реальный вызов UMMS не подтверждён.'],
       plain: 'Показываю, какие SOAP-команды найдены, что они возвращают и какие части контракта пока нельзя подтвердить.',
     },
+    {
+      number: '08',
+      title: 'Film Optics Analyzer',
+      url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
+      repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
+      urlLabel: 'Открыть релиз v1.0.0',
+      subtitle: 'Расчёт оптики многослойных тонких плёнок',
+      illustration: 'optics',
+      alt: 'Свет проходит через несколько тонких оптических слоёв',
+      intro: 'Python-приложение для расчёта оптических характеристик многослойных тонкоплёночных структур. Проект включает обработку файлов FilmMgr и настольное графическое приложение.',
+      tasks: ['Читаю и разбираю файлы FilmMgr в формате .dan.', 'Рассчитываю спектральные коэффициенты отражения R, пропускания T и поглощения A.', 'Использую контрольный пример для регрессионного сравнения результатов.', 'Публикую Python-дистрибутивы и отдельные сборки GUI для Linux и Windows.'],
+      plain: 'Программа рассчитывает, как свет отражается, проходит через тонкие слои и поглощается ими.',
+    },
   ],
   en: [
     {
@@ -171,6 +184,19 @@ const PROJECTS = {
       tasks: ['Reviewed 9 SOAP operations in the generated proxy.', 'Confirmed the getCountryDictionary operation and dictionary type.', 'Separated model fields from independently confirmed dictionaries.', 'Verified .NET 8 client compilation and creation with a local test endpoint; a live UMMS call remains unverified.'],
       plain: 'I explain which SOAP operations were found, what their contracts show and what still lacks evidence.',
     },
+    {
+      number: '08',
+      title: 'Film Optics Analyzer',
+      url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
+      repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
+      urlLabel: 'Open v1.0.0 release',
+      subtitle: 'Optical analysis of multilayer thin films',
+      illustration: 'optics',
+      alt: 'Light passing through several thin optical layers',
+      intro: 'A Python application for calculating the optical properties of multilayer thin-film structures. The project includes FilmMgr file support and a desktop graphical application.',
+      tasks: ['Parse FilmMgr .dan project files.', 'Calculate spectral reflectance R, transmittance T and absorption A.', 'Use a reference case for regression comparison.', 'Publish Python distributions and standalone GUI builds for Linux and Windows.'],
+      plain: 'The application calculates how light is reflected, transmitted and absorbed by thin layers.',
+    },
   ],
 };
 
@@ -179,7 +205,7 @@ const COPY = {
     eyebrow: 'ПОРТФОЛИО · СИСТЕМНЫЙ АНАЛИЗ · ТЕХНИЧЕСКОЕ ПИСАТЕЛЬСТВО',
     title: 'Изучаю системы. Объясняю, как они устроены.',
     intro: 'Я анализирую программы, API, интеграции и базы данных. Разбираю связи между компонентами, восстанавливаю недостающую документацию и превращаю техническую информацию в понятные схемы и инструкции.',
-    section: 'Семь проектов — один подход',
+    section: 'Восемь проектов — один подход',
     note: 'LEGO — визуальная метафора. Ниже описаны реальные задачи.',
     tasks: 'Что я делаю в проекте',
     plain: 'Простыми словами',
@@ -190,7 +216,7 @@ const COPY = {
     eyebrow: 'PORTFOLIO · SYSTEMS ANALYSIS · TECHNICAL WRITING',
     title: 'I investigate systems and explain how they work.',
     intro: 'I analyze software, APIs, integrations and databases. I examine component relationships, reconstruct missing documentation and turn technical information into clear diagrams and instructions.',
-    section: 'Seven projects — one approach',
+    section: 'Eight projects — one approach',
     note: 'LEGO is a visual metaphor. The descriptions below reflect the actual project work.',
     tasks: 'What I do in each project',
     plain: 'In simple terms',
@@ -229,7 +255,7 @@ export default function PortfolioShowcase() {
             key={project.number}
             tabIndex={0}
             role="link"
-            aria-label={`Open live project: ${project.title}`}
+            aria-label={`Open project resource: ${project.title}`}
             onClick={(event) => {
               if (event.target.closest('a, button')) return;
               window.open(project.url, '_blank', 'noopener,noreferrer');
@@ -337,6 +363,29 @@ export default function PortfolioShowcase() {
                   <rect x="145" y="15" width="350" height="28" rx="14" fill="#fff" opacity=".9"/>
                   <text x="320" y="34" textAnchor="middle" fill="#304653" fontSize="12" fontWeight="900" letterSpacing="1">PACKET ROUTING · NETWORK SCHEDULE</text>
                 </svg>
+              ) : project.illustration === 'optics' ? (
+                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
+                  <rect width="640" height="360" fill="#edf4f7"/>
+                  <path d="M55 180 L210 180" stroke="#e6a52e" strokeWidth="9" strokeLinecap="round"/>
+                  <path d="M430 180 L585 180" stroke="#e6a52e" strokeWidth="9" strokeLinecap="round"/>
+                  <path d="M210 180 L125 95" stroke="#d58a26" strokeWidth="5" fill="none"/>
+                  <g stroke="#34495e" strokeWidth="2">
+                    <rect x="210" y="95" width="38" height="170" rx="4" fill="#8ecae6"/>
+                    <rect x="248" y="95" width="38" height="170" rx="4" fill="#b7d7a8"/>
+                    <rect x="286" y="95" width="38" height="170" rx="4" fill="#e9c46a"/>
+                    <rect x="324" y="95" width="38" height="170" rx="4" fill="#b7d7a8"/>
+                    <rect x="362" y="95" width="38" height="170" rx="4" fill="#8ecae6"/>
+                  </g>
+                  <path d="M210 180 L400 180" stroke="#e6a52e" strokeWidth="6" fill="none"/>
+                  <path d="M210 180 L125 95" stroke="#d58a26" strokeWidth="5" fill="none"/>
+                  <path d="M400 180 L485 115" stroke="#2a9d8f" strokeWidth="5" fill="none"/>
+                  <g fill="#34495e" fontSize="13" fontWeight="800">
+                    <text x="320" y="55" textAnchor="middle">MULTILAYER THIN FILM</text>
+                    <text x="105" y="78" textAnchor="middle">REFLECTION</text>
+                    <text x="520" y="100" textAnchor="middle">TRANSMISSION</text>
+                    <text x="320" y="300" textAnchor="middle">R(λ) · T(λ) · A(λ)</text>
+                  </g>
+                </svg>
               ) : project.illustration === 'api-exchange' ? (
                 <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
                   <rect width="640" height="360" fill="#e8f1f8"/>
@@ -409,7 +458,7 @@ export default function PortfolioShowcase() {
                 <span>{copy.plain}</span>
                 <p>{project.plain}</p>
               </div>
-              <a className="lego-project-link" href={project.url} target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'Открыть живой проект' : 'Open live project'} ↗</a>
+              <a className="lego-project-link" href={project.url} target="_blank" rel="noopener noreferrer">{project.urlLabel || (language === 'ru' ? 'Открыть живой проект' : 'Open live project')} ↗</a>
               {project.repoUrl && (
                 <a className="lego-project-link" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
                   {language === 'ru' ? 'Репозиторий GitHub' : 'GitHub repository'} ↗

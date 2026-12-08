@@ -13,6 +13,19 @@ const check = (condition, message) => {
 };
 
 check(!/https:\/\/:\/\//.test(showcase), 'Malformed GitHub URL remains in PortfolioShowcase.jsx');
+check(
+  (showcase.match(/title: 'Film Optics Analyzer'/g) || []).length === 2,
+  'Film Optics Analyzer must have both RU and EN showcase cards',
+);
+check(
+  (showcase.match(/releases\/tag\/v1\.0\.0/g) || []).length === 2,
+  'Film Optics Analyzer release link must exist in both language versions',
+);
+check(
+  showcase.includes("section: 'Восемь проектов — один подход'") &&
+  showcase.includes("section: 'Eight projects — one approach'"),
+  'Showcase project counts must be updated in both languages',
+);
 
 const repositoryUrls = [...showcase.matchAll(/repoUrl:\s*'([^']+)'/g)].map((match) => match[1]);
 check(repositoryUrls.length > 0, 'No repository links were found in the showcase');
