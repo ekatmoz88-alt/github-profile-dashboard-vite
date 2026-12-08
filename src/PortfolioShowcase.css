@@ -83,3 +83,7 @@
 .lego-project-card.is-action .lego-plain {
   background: #f7eedc;
 }
+
+.lego-project-link + .lego-project-link {
+  margin-left: 14px;
+}

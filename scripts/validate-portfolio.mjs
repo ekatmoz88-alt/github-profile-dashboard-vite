@@ -22,8 +22,8 @@ check(
   'Film Optics Analyzer release link must exist in both language versions',
 );
 check(
-  showcase.includes("section: '9 проектов + 1 ACTION-задача'") &&
-  showcase.includes("section: '9 projects + 1 ACTION task'"),
+  showcase.includes("section: '9 проектов — один подход'") &&
+  showcase.includes("section: '9 projects — one approach'"),
   'Showcase project counts must be updated in both languages',
 );
 
