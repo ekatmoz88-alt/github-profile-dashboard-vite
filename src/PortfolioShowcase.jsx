@@ -42,7 +42,7 @@ const PROJECTS = {
     {
       number: '04',
       title: 'Architecture Case Studies',
-      url: 'https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/architecture-case-studies.html',
+      url: './architecture-case-studies.html',
       subtitle: 'Как изучать готовые конструкции',
       illustration: 'architecture-models',
       alt: 'Несколько архитектурных моделей LEGO',
@@ -88,6 +88,31 @@ const PROJECTS = {
     },
     {
       number: '08',
+      title: 'Agentic AI Workbench',
+      repoUrl: 'https://github.com/ekatmoz88-alt/agentic-ai-workbench',
+      subtitle: 'Как собрать команду LEGO-роботов, которая умеет работать вместе',
+      illustration: 'agent-workbench',
+      alt: 'LEGO-блоки Analyst, Architect, Developer, Technical Writer и QA соединены в команду AI-агентов',
+      intro: 'В мастерской LEGO каждый робот отвечает за свою часть работы. В Agentic AI Workbench пять специализированных агентов последовательно анализируют задачу, проектируют решение, готовят план реализации, документацию и проверку.',
+      tasks: ['Реализованы пять специализированных агентов: Analyst, Architect, Developer, Technical Writer и QA.', 'Поддерживаются детерминированный demo-режим, локальная модель Ollama и удалённый LLM API.', 'Типизированные результаты передаются между этапами рабочего процесса.', 'AI Evaluation Lab проверяет ответы на тестовых задачах; автоматическая оценка не заменяет ручную проверку.'],
+      plain: 'Это работающий прототип команды ИИ-агентов. Он выполняет этапы задачи по очереди и проверяет подготовленные результаты.',
+      status: 'Прототип реализован · в разработке',
+    },
+    {
+      number: '09',
+      title: 'Film Optics Analyzer · RefractiveIndex.INFO',
+      repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
+      subtitle: 'Собираем оптическое покрытие из LEGO-слоёв',
+      illustration: 'optical-coating',
+      alt: 'Цветные LEGO-слои тонкоплёночного оптического покрытия на подложке',
+      intro: 'Новый этап проекта: подключить научную базу оптических материалов и научиться рассчитывать, как свет отражается и проходит через многослойное покрытие.',
+      tasks: ['Загрузить базу RefractiveIndex.INFO.', 'Преобразовать YAML-данные в модель программы.', 'Сохранить авторов, источники и диапазоны длин волн.', 'Добавить поиск и выбор материала в GUI.', 'Рассчитать спектры отражения и пропускания покрытия.'],
+      plain: 'Каждый LEGO-слой — это материал с собственными оптическими свойствами. Программа соберёт слои и рассчитает, как они работают вместе.',
+      status: 'ACTION · запланировано на следующий этап',
+      action: true,
+    },
+    {
+      number: '10',
       title: 'Film Optics Analyzer',
       url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
       repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
@@ -98,7 +123,7 @@ const PROJECTS = {
       intro: 'Python-приложение для расчёта оптических характеристик многослойных тонкоплёночных структур. Проект включает обработку файлов FilmMgr и настольное графическое приложение.',
       tasks: ['Читаю и разбираю файлы FilmMgr в формате .dan.', 'Рассчитываю спектральные коэффициенты отражения R, пропускания T и поглощения A.', 'Использую контрольный пример для регрессионного сравнения результатов.', 'Публикую Python-дистрибутивы и отдельные сборки GUI для Linux и Windows.'],
       plain: 'Программа рассчитывает, как свет отражается, проходит через тонкие слои и поглощается ими.',
-    },
+    }
   ],
   en: [
     {
@@ -140,7 +165,7 @@ const PROJECTS = {
     {
       number: '04',
       title: 'Architecture Case Studies',
-      url: 'https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/architecture-case-studies.html',
+      url: './architecture-case-studies.html',
       subtitle: 'Studying completed structures',
       illustration: 'architecture-models',
       alt: 'Several LEGO architecture models',
@@ -186,6 +211,31 @@ const PROJECTS = {
     },
     {
       number: '08',
+      title: 'Agentic AI Workbench',
+      repoUrl: 'https://github.com/ekatmoz88-alt/agentic-ai-workbench',
+      subtitle: 'How to build a LEGO team of robots that work together',
+      illustration: 'agent-workbench',
+      alt: 'LEGO blocks representing Analyst, Architect, Developer, Technical Writer and QA agents',
+      intro: 'In a LEGO workshop, each robot handles one part of the job. Agentic AI Workbench coordinates five specialist agents that analyze a task, design a solution, prepare an implementation plan, write documentation and review the result.',
+      tasks: ['Implements five specialist agents: Analyst, Architect, Developer, Technical Writer and QA.', 'Supports deterministic demo, local Ollama and remote LLM API modes.', 'Passes typed workflow artifacts between agent stages.', 'Includes an AI Evaluation Lab; automated scores are an initial screen, not a replacement for human review.'],
+      plain: 'This is a working multi-agent prototype. It runs task stages in sequence and reviews the prepared outputs.',
+      status: 'Prototype implemented · in development',
+    },
+    {
+      number: '09',
+      title: 'Film Optics Analyzer · RefractiveIndex.INFO',
+      repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
+      subtitle: 'Build an optical coating from LEGO layers',
+      illustration: 'optical-coating',
+      alt: 'Colorful LEGO layers of a thin-film optical coating on a substrate',
+      intro: 'Next project stage: connect a scientific optical-materials database and calculate how light reflects from and passes through a multilayer coating.',
+      tasks: ['Load the RefractiveIndex.INFO database.', 'Convert YAML data into the application model.', 'Preserve authors, references and wavelength ranges.', 'Add material search and selection to the GUI.', 'Calculate coating reflectance and transmittance spectra.'],
+      plain: 'Each LEGO layer represents a material with its own optical properties. The program combines the layers and calculates how they work together.',
+      status: 'ACTION · planned for the next development stage',
+      action: true,
+    },
+    {
+      number: '10',
       title: 'Film Optics Analyzer',
       url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
       repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
@@ -196,7 +246,7 @@ const PROJECTS = {
       intro: 'A Python application for calculating the optical properties of multilayer thin-film structures. The project includes FilmMgr file support and a desktop graphical application.',
       tasks: ['Parse FilmMgr .dan project files.', 'Calculate spectral reflectance R, transmittance T and absorption A.', 'Use a reference case for regression comparison.', 'Publish Python distributions and standalone GUI builds for Linux and Windows.'],
       plain: 'The application calculates how light is reflected, transmitted and absorbed by thin layers.',
-    },
+    }
   ],
 };
 
@@ -205,7 +255,8 @@ const COPY = {
     eyebrow: 'ПОРТФОЛИО · СИСТЕМНЫЙ АНАЛИЗ · ТЕХНИЧЕСКОЕ ПИСАТЕЛЬСТВО',
     title: 'Изучаю системы. Объясняю, как они устроены.',
     intro: 'Я анализирую программы, API, интеграции и базы данных. Разбираю связи между компонентами, восстанавливаю недостающую документацию и превращаю техническую информацию в понятные схемы и инструкции.',
-    section: 'Восемь проектов — один подход',
+    section: '9 проектов + 1 ACTION-задача',
+
     note: 'LEGO — визуальная метафора. Ниже описаны реальные задачи.',
     tasks: 'Что я делаю в проекте',
     plain: 'Простыми словами',
@@ -216,7 +267,8 @@ const COPY = {
     eyebrow: 'PORTFOLIO · SYSTEMS ANALYSIS · TECHNICAL WRITING',
     title: 'I investigate systems and explain how they work.',
     intro: 'I analyze software, APIs, integrations and databases. I examine component relationships, reconstruct missing documentation and turn technical information into clear diagrams and instructions.',
-    section: 'Eight projects — one approach',
+    section: '9 projects + 1 ACTION task',
+
     note: 'LEGO is a visual metaphor. The descriptions below reflect the actual project work.',
     tasks: 'What I do in each project',
     plain: 'In simple terms',
@@ -251,17 +303,18 @@ export default function PortfolioShowcase() {
       <div className="lego-project-grid">
         {PROJECTS[language].map((project) => (
           <article
-            className="lego-project-card"
+            className={project.action ? 'lego-project-card is-action' : project.url ? 'lego-project-card' : 'lego-project-card is-concept'}
             key={project.number}
-            tabIndex={0}
-            role="link"
-            aria-label={`Open project resource: ${project.title}`}
+            tabIndex={project.url ? 0 : -1}
+            role={project.url ? 'link' : undefined}
+            aria-label={project.url ? `Open live project: ${project.title}` : project.title}
+
             onClick={(event) => {
-              if (event.target.closest('a, button')) return;
+              if (!project.url || event.target.closest('a, button')) return;
               window.open(project.url, '_blank', 'noopener,noreferrer');
             }}
             onKeyDown={(event) => {
-              if (event.target !== event.currentTarget) return;
+              if (!project.url || event.target !== event.currentTarget) return;
               if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
                 window.open(project.url, '_blank', 'noopener,noreferrer');
@@ -269,7 +322,56 @@ export default function PortfolioShowcase() {
             }}
           >
             <div className="lego-project-image">
-              {project.illustration === 'ducks' ? (
+              {project.illustration === 'optical-coating' ? (
+                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
+                  <defs>
+                    <pattern id="optical-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#d5c9b9" /></pattern>
+                    <linearGradient id="optical-bg" x2="0" y2="1"><stop offset="0" stopColor="#f4f8ff"/><stop offset="1" stopColor="#dce8f4"/></linearGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#optical-bg)"/>
+                  <rect width="640" height="360" fill="url(#optical-grid)"/>
+                  <path d="M75 85 L210 155" stroke="#f4b942" strokeWidth="9" strokeLinecap="round"/>
+                  <path d="M75 85 L210 155" stroke="#fff1b8" strokeWidth="3" strokeLinecap="round"/>
+                  <path d="M210 155 L330 155 L430 95" fill="none" stroke="#e6a23c" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M210 155 L330 155 L430 95" fill="none" stroke="#fff2c6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <g stroke="#35465c" strokeWidth="2">
+                    <rect x="95" y="235" width="450" height="58" rx="8" fill="#526b83"/>
+                    <rect x="125" y="208" width="390" height="27" rx="5" fill="#e0a52e"/>
+                    <rect x="155" y="180" width="330" height="28" rx="5" fill="#2f9b83"/>
+                    <rect x="185" y="151" width="270" height="29" rx="5" fill="#3978c6"/>
+                    <g fill="#f7d36b" stroke="#9d7421">
+                      <circle cx="150" cy="208" r="7"/><circle cx="195" cy="208" r="7"/><circle cx="240" cy="208" r="7"/><circle cx="285" cy="208" r="7"/><circle cx="330" cy="208" r="7"/><circle cx="375" cy="208" r="7"/><circle cx="420" cy="208" r="7"/><circle cx="465" cy="208" r="7"/>
+                    </g>
+                    <g fill="#65c6ae" stroke="#267b69">
+                      <circle cx="185" cy="180" r="7"/><circle cx="230" cy="180" r="7"/><circle cx="275" cy="180" r="7"/><circle cx="320" cy="180" r="7"/><circle cx="365" cy="180" r="7"/><circle cx="410" cy="180" r="7"/>
+                    </g>
+                    <g fill="#8bb8f0" stroke="#3268a8">
+                      <circle cx="215" cy="151" r="7"/><circle cx="260" cy="151" r="7"/><circle cx="305" cy="151" r="7"/><circle cx="350" cy="151" r="7"/><circle cx="395" cy="151" r="7"/>
+                    </g>
+                  </g>
+                  <g fill="#26394d" fontSize="13" fontWeight="900">
+                    <text x="320" y="324" textAnchor="middle">SUBSTRATE · LAYER 1 · LAYER 2 · LAYER 3</text>
+                    <text x="320" y="35" textAnchor="middle" letterSpacing="1">THIN-FILM OPTICAL COATING</text>
+                  </g>
+                  <path d="M450 95 L490 65" stroke="#e6a23c" strokeWidth="3" strokeDasharray="6 5"/>
+                  <path d="M490 65 L510 67 L500 83" fill="none" stroke="#e6a23c" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ) : project.illustration === 'agent-workbench' ? (
+                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
+                  <rect width="640" height="360" fill="#eaf0fb"/>
+                  <path d="M320 135 L320 185 M155 185 L485 185 M155 185 L155 225 M320 185 L320 225 M485 185 L485 225" fill="none" stroke="#455a78" strokeWidth="8" strokeLinecap="round"/>
+                  <g stroke="#243b63" strokeWidth="3">
+                    <rect x="220" y="35" width="200" height="92" rx="12" fill="#263f75"/>
+                    <rect x="238" y="20" width="38" height="20" rx="8" fill="#4d72b8"/><rect x="364" y="20" width="38" height="20" rx="8" fill="#4d72b8"/>
+                    <circle cx="280" cy="72" r="8" fill="#f7d66b" stroke="none"/><circle cx="320" cy="72" r="8" fill="#f7d66b" stroke="none"/><circle cx="360" cy="72" r="8" fill="#f7d66b" stroke="none"/>
+                    <text x="320" y="108" textAnchor="middle" fill="#fff" stroke="none" fontSize="18" fontWeight="900">AI AGENT</text>
+                    <g transform="translate(55 225)"><rect width="200" height="100" rx="10" fill="#e2a52c"/><rect x="15" y="-13" width="35" height="18" rx="7" fill="#f2c65a"/><rect x="150" y="-13" width="35" height="18" rx="7" fill="#f2c65a"/><text x="100" y="58" textAnchor="middle" fill="#382b12" stroke="none" fontSize="18" fontWeight="900">PLANNER</text></g>
+                    <g transform="translate(220 225)"><rect width="200" height="100" rx="10" fill="#268b73"/><rect x="15" y="-13" width="35" height="18" rx="7" fill="#54b69d"/><rect x="150" y="-13" width="35" height="18" rx="7" fill="#54b69d"/><text x="100" y="58" textAnchor="middle" fill="#fff" stroke="none" fontSize="18" fontWeight="900">TOOLS</text></g>
+                    <g transform="translate(385 225)"><rect width="200" height="100" rx="10" fill="#8a56a8"/><rect x="15" y="-13" width="35" height="18" rx="7" fill="#b184c9"/><rect x="150" y="-13" width="35" height="18" rx="7" fill="#b184c9"/><text x="100" y="58" textAnchor="middle" fill="#fff" stroke="none" fontSize="18" fontWeight="900">VERIFY + MEMORY</text></g>
+                  </g>
+                  <text x="320" y="345" textAnchor="middle" fill="#34445f" fontSize="12" fontWeight="900" letterSpacing="1">AGENTIC WORKFLOW · PLAN · ACT · VERIFY</text>
+                </svg>
+              ) : project.illustration === 'ducks' ? (
                 <svg className="lego-ducks-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
                   <defs>
                     <linearGradient id="duck-sky" x2="0" y2="1"><stop offset="0" stopColor="#fff8dc"/><stop offset="1" stopColor="#dff1ed"/></linearGradient>
@@ -449,7 +551,7 @@ export default function PortfolioShowcase() {
               <span>{project.number}</span>
             </div>
             <div className="lego-project-content">
-              <h4><a href={project.url} target="_blank" rel="noopener noreferrer">{project.title} ↗</a></h4>
+              <h4>{project.url ? <a href={project.url} target="_blank" rel="noopener noreferrer">{project.title} ↗</a> : project.title}</h4>
               <h5>{project.subtitle}</h5>
               <p className="lego-project-intro">{project.intro}</p>
               <h6>{copy.tasks}</h6>
@@ -458,7 +560,12 @@ export default function PortfolioShowcase() {
                 <span>{copy.plain}</span>
                 <p>{project.plain}</p>
               </div>
-              <a className="lego-project-link" href={project.url} target="_blank" rel="noopener noreferrer">{project.urlLabel || (language === 'ru' ? 'Открыть живой проект' : 'Open live project')} ↗</a>
+              {project.url ? (
+                <a className="lego-project-link" href={project.url} target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'Открыть живой проект' : 'Open live project'} ↗</a>
+              ) : (
+                <span className="lego-project-link lego-project-status">{project.status}</span>
+              )}
+
               {project.repoUrl && (
                 <a className="lego-project-link" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
                   {language === 'ru' ? 'Репозиторий GitHub' : 'GitHub repository'} ↗

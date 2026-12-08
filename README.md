@@ -37,6 +37,8 @@ The main showcase (`src/PortfolioShowcase.jsx`) presents **8 curated project car
 4. **[Architecture Case Studies](https://github-profile-dashboard-vite.vercel.app/architecture-case-studies.html)** — four source-based C4 and protocol studies (`RUDP Emulator`, `Infotainment Services`, `Embedded TLS / WolfSSL`, `Valhalla Routing Engine`) with GitHub Actions CI status badges.
 5. **[Network Schedule & Technical Documentation](https://ekatmoz88-alt.github.io/network-schedule-docs/)** ([repository](https://github.com/ekatmoz88-alt/network-schedule-docs)) — evidence-based network model documentation covering SpaceWire/Ethernet topology, packet transfer, wormhole routing, deadlock analysis, and time-slot scheduling boundaries.
 6. **[QuietGridLabs C4 Editor](https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/)** ([repository](https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor)) — interactive C4 architecture diagramming tool for modeling components, relationships, and multi-level views.
+7. **[UMMS SOAP Reference](https://umms-soap-reference.vercel.app/)** ([source repository](https://github.com/ekatmoz88-alt/territory-descriptor-unified)) — a separate reference built from the historical .NET SOAP proxy. Nine client operations are documented; the .NET 8 client was compiled and instantiated against a local test endpoint. A call to the real UMMS service is not confirmed.
+8. **[Agentic AI Workbench](https://github.com/ekatmoz88-alt/agentic-ai-workbench)** — a prototype coordinating five specialist agents (Analyst, Architect, Developer, Technical Writer and QA), with deterministic demo, local Ollama and remote LLM modes, plus an evaluation suite.
 
 ## Additional independent repositories & case studies
 
@@ -85,6 +87,14 @@ npm run preview
 ## Deployment
 
 The live dashboard is deployed to Vercel at the domain root: https://github-profile-dashboard-vite.vercel.app/. The repository also includes a GitHub Actions workflow that builds and deploys the Vite application to GitHub Pages (https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/). The other portfolio projects keep their own independent GitHub Pages sites.
+
+## Testing scope across portfolio projects
+
+Testing claims are limited to environments and artefacts that are publicly available and authorized for use.
+
+For closed enterprise systems and historical project environments (including PPO Territory / ARM Deshifrator, the original Global11 environment, and enterprise SOAP/UMMS integrations), runtime and end-to-end testing of the original systems is not performed because the environments are closed or unavailable for authorized access. Public portfolio work is limited to reviewing permitted source fragments, specifications, schemas, SQL, generated proxies, diagrams, and documentation. Local compilation, static checks, sample schemas, or mock endpoints are reported only as those specific checks; they do not prove that the original closed system was tested.
+
+This restriction does not apply indiscriminately to independently developed public demo products or separately deployed sample services. For example, QuietGridLabs C4 Editor and the sample Orders API have their own public test/build scope. Their checks must be described separately and must not be presented as tests of unrelated closed enterprise systems.
 
 ## Evidence and scope
 

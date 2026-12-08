@@ -154,3 +154,22 @@
   color: #C74634;
   background: #FFF5F0;
 }
+
+.repo-github {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 1px solid #E5E2DF;
+  border-radius: 6px;
+  color: #6b6b6b;
+  font-size: 12px;
+  white-space: nowrap;
+  text-decoration: none;
+  background: #FFFFFF;
+}
+
+.repo-github:hover {
+  border-color: #C74634;
+  color: #C74634;
+  background: #FFF5F0;
+}

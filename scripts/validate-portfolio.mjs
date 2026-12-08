@@ -22,10 +22,21 @@ check(
   'Film Optics Analyzer release link must exist in both language versions',
 );
 check(
-  showcase.includes("section: 'Восемь проектов — один подход'") &&
-  showcase.includes("section: 'Eight projects — one approach'"),
+  showcase.includes("section: '9 проектов + 1 ACTION-задача'") &&
+  showcase.includes("section: '9 projects + 1 ACTION task'"),
   'Showcase project counts must be updated in both languages',
 );
+
+check(
+  (showcase.match(/title: 'Agentic AI Workbench'/g) || []).length === 2,
+  'Agentic AI Workbench showcase cards are missing or duplicated',
+);
+check(
+  showcase.includes("repoUrl: 'https://github.com/ekatmoz88-alt/agentic-ai-workbench'"),
+  'Agentic AI Workbench repository link is missing',
+);
+check(showcase.includes("status: 'Прототип реализован · в разработке'"), 'Russian agentic AI card must reflect the implemented prototype status');
+check(showcase.includes("status: 'Prototype implemented · in development'"), 'English agentic AI card must reflect the implemented prototype status');
 
 const repositoryUrls = [...showcase.matchAll(/repoUrl:\s*'([^']+)'/g)].map((match) => match[1]);
 check(repositoryUrls.length > 0, 'No repository links were found in the showcase');
@@ -53,6 +64,9 @@ for (const value of liveUrls) {
   }
 }
 
+check(!app.includes('dbstationary-architecture-docs'), 'Dashboard still lists the unavailable DBStationary repository');
+check(app.includes('agentic-ai-workbench'), 'Dashboard is missing the Agentic AI Workbench repository');
+check(app.includes('GitHub repository ↗'), 'Featured project cards are missing explicit GitHub repository links');
 check(!app.includes('FINAL_RESEARCH_REPORT'), 'Dashboard still links to missing FINAL_RESEARCH_REPORT files');
 check(
   app.includes('https://ekatmoz88-alt.github.io/territory-descriptor-unified/'),
