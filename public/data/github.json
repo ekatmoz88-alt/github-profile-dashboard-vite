@@ -1,0 +1,1141 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T15:03:53.843Z",
+  "profile": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/334588904?v=4",
+    "login": "ekatmoz88-alt",
+    "name": "Kate Mo",
+    "bio": "from Technical Writer to AI QA Engineer",
+    "html_url": "https://github.com/ekatmoz88-alt",
+    "company": null,
+    "location": "Saint-Petersburg",
+    "blog": "Kate Mo",
+    "created_at": "2026-09-27T16:05:54Z",
+    "followers": 2,
+    "following": 12,
+    "public_repos": 27
+  },
+  "repositories": [
+    {
+      "id": 1487429717,
+      "name": "film-optics-analyzer",
+      "description": null,
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-07T18:22:55Z",
+      "html_url": "https://github.com/ekatmoz88-alt/film-optics-analyzer",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1448953415,
+      "name": "territory-descriptor-unified",
+      "description": "Unified technical documentation for PPO Territory and ARM Descriptor: system architecture, software modules, database structures, APIs, integrations, and data exchange.",
+      "language": "HTML",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-12-07T01:21:28Z",
+      "html_url": "https://github.com/ekatmoz88-alt/territory-descriptor-unified",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1485115414,
+      "name": "AIComicBuilder",
+      "description": "  AI-powered animated comic generator — transform scripts into fully animated videos with AI-driven character design,    storyboarding, and video synthesis.  ",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-05T21:06:49Z",
+      "html_url": "https://github.com/ekatmoz88-alt/AIComicBuilder",
+      "homepage": "https://comic.cturing.cn/en",
+      "private": false
+    },
+    {
+      "id": 1485108033,
+      "name": "agentic-ai-workbench",
+      "description": "Agentic AI Workbench — multi-agent orchestration platform",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-05T20:58:01Z",
+      "html_url": "https://github.com/ekatmoz88-alt/agentic-ai-workbench",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1484843466,
+      "name": "ekatmoz88-alt.github.io",
+      "description": null,
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-05T15:52:14Z",
+      "html_url": "https://github.com/ekatmoz88-alt/ekatmoz88-alt.github.io",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1441478446,
+      "name": "ekatmoz88-alt",
+      "description": null,
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-05T15:50:58Z",
+      "html_url": "https://github.com/ekatmoz88-alt/ekatmoz88-alt",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1483986455,
+      "name": "i-resume-ats",
+      "description": "AI-powered resume analysis and evidence-based ATS platform",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-04T20:35:47Z",
+      "html_url": "https://github.com/ekatmoz88-alt/i-resume-ats",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1425315871,
+      "name": "autocad-coordinate-exporter",
+      "description": "AutoLISP tool to export selected AutoCAD text labels and WCS coordinates to CSV.",
+      "language": "HTML",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-12-03T20:48:19Z",
+      "html_url": "https://github.com/ekatmoz88-alt/autocad-coordinate-exporter",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1452003544,
+      "name": "orders-api-mcp",
+      "description": "TypeScript MCP connector for the Supabase Orders API",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-03T20:48:14Z",
+      "html_url": "https://github.com/ekatmoz88-alt/orders-api-mcp",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1431150613,
+      "name": "adp201p4-hardware-spec",
+      "description": "Source-based DSP clustering, memory mapping, and hardware interface specification (bilingual EN/RU).",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-03T20:48:06Z",
+      "html_url": "https://github.com/ekatmoz88-alt/adp201p4-hardware-spec",
+      "homepage": "https://github.com",
+      "private": false
+    },
+    {
+      "id": 1441383805,
+      "name": "cobalt-ui-navigation-docs",
+      "description": "Source-based C++ UI component and navigation architecture documentation.",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-03T20:48:04Z",
+      "html_url": "https://github.com/ekatmoz88-alt/cobalt-ui-navigation-docs",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1408570412,
+      "name": "technical-writing-workflows",
+      "description": "Docs-as-Code CI/CD workflows for automated OpenAPI, Markdown, and link-quality validation.",
+      "language": "HTML",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-12-03T20:48:01Z",
+      "html_url": "https://github.com/ekatmoz88-alt/technical-writing-workflows",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1404184769,
+      "name": "technical-writing-portfolio",
+      "description": "API & Developer Documentation Portfolio: REST API, OpenAPI 3.1, Webhooks, Error Handling, Docs-as-Code. Bilingual (EN/RU).",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-03T20:47:50Z",
+      "html_url": "https://github.com/ekatmoz88-alt/technical-writing-portfolio",
+      "homepage": "https://ekatmoz88-alt.github.io",
+      "private": false
+    },
+    {
+      "id": 1451989743,
+      "name": "viwi-vsm-architecture",
+      "description": null,
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-03T20:47:43Z",
+      "html_url": "https://github.com/ekatmoz88-alt/viwi-vsm-architecture",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1438077101,
+      "name": "github-profile-dashboard-vite",
+      "description": null,
+      "language": "JavaScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-12-03T20:38:04Z",
+      "html_url": "https://github.com/ekatmoz88-alt/github-profile-dashboard-vite",
+      "homepage": "https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/",
+      "private": false
+    },
+    {
+      "id": 1463316139,
+      "name": "sois-onboard-interface-architecture",
+      "description": "System analysis study of CCSDS SOIS onboard interface services, protocol layers, and QoS.",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-03T01:33:33Z",
+      "html_url": "https://github.com/ekatmoz88-alt/sois-onboard-interface-architecture",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1469044802,
+      "name": "network-schedule-docs",
+      "description": "Evidence-based network schedule documentation: SpaceWire/Ethernet topology, wormhole routing, deadlock, and time-slot analysis.",
+      "language": "SCSS",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-12-03T01:33:32Z",
+      "html_url": "https://github.com/ekatmoz88-alt/network-schedule-docs",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1426646771,
+      "name": "ss-tmk-specification",
+      "description": "Technical monitoring system specification and XML/WSDL integration interface documentation.",
+      "language": "HTML",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-12-03T01:33:32Z",
+      "html_url": "https://github.com/ekatmoz88-alt/ss-tmk-specification",
+      "homepage": "https://ekatmoz88-alt.github.io/ss-tmk-specification/",
+      "private": false
+    },
+    {
+      "id": 1464625356,
+      "name": "quietgridlabs-c4-editor",
+      "description": "Interactive C4 architecture diagramming editor for modeling system context, containers, components, and relationships.",
+      "language": "JavaScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-12-03T01:33:28Z",
+      "html_url": "https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1405385463,
+      "name": "fintech-docs-demo",
+      "description": "Fintech docs demo: UX & security specs for a crypto-onramp operator console. PII classification, leak prevention, RFID threat matrix, L1/L2 UX flows. TW portfolio piece. Demo-only, no real PII.",
+      "language": "HTML",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-12-01T19:47:36Z",
+      "html_url": "https://github.com/ekatmoz88-alt/fintech-docs-demo",
+      "homepage": "",
+      "private": false
+    },
+    {
+      "id": 1473188752,
+      "name": "routing-engine-architecture-showcase",
+      "description": "Routing Engine Architecture Showcase – Valhalla",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-11-26T13:19:14Z",
+      "html_url": "https://github.com/ekatmoz88-alt/routing-engine-architecture-showcase",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1473170633,
+      "name": "embedded-tls-architecture-showcase",
+      "description": "Embedded TLS Architecture Showcase – WolfSSL",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-11-26T13:03:29Z",
+      "html_url": "https://github.com/ekatmoz88-alt/embedded-tls-architecture-showcase",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1473143824,
+      "name": "infotainment-services-architecture-showcase",
+      "description": "Infotainment Service Layer architecture showcase",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-11-26T12:39:26Z",
+      "html_url": "https://github.com/ekatmoz88-alt/infotainment-services-architecture-showcase",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1473124645,
+      "name": "rudp-architecture-showcase",
+      "description": "RUDP Emulator architecture showcase",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-11-26T12:21:41Z",
+      "html_url": "https://github.com/ekatmoz88-alt/rudp-architecture-showcase",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1472122525,
+      "name": "umms-database-migrations",
+      "description": null,
+      "language": "PLpgSQL",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-11-25T18:01:35Z",
+      "html_url": "https://github.com/ekatmoz88-alt/umms-database-migrations",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1442641562,
+      "name": "global11-demo-data-platform",
+      "description": "Data platform project with Oracle data model documentation, SQLite data access layer, data dictionary and technical analysis.",
+      "language": "HTML",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-11-09T10:20:10Z",
+      "html_url": "https://github.com/ekatmoz88-alt/global11-demo-data-platform",
+      "homepage": null,
+      "private": false
+    },
+    {
+      "id": 1409189825,
+      "name": "api-docs-portfolio-v2",
+      "description": "Technical Writing Portfolio: REST (OpenAPI 3.0) & Legacy SOAP/WSDL documentation. Docs-as-code approach. Bilingual (EN/RU). LIVE DEMO: https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/",
+      "language": "HTML",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-11-08T18:31:14Z",
+      "html_url": "https://github.com/ekatmoz88-alt/api-docs-portfolio-v2",
+      "homepage": "https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/",
+      "private": false
+    }
+  ],
+  "events": [
+    {
+      "id": "29622161613",
+      "type": "CreateEvent",
+      "created_at": "2026-12-08T14:02:11Z",
+      "repo": {
+        "name": "ekatmoz88-alt/film-optics-analyzer"
+      },
+      "payload": {
+        "commits_count": 1,
+        "ref_type": "branch"
+      }
+    },
+    {
+      "id": "29618194953",
+      "type": "PushEvent",
+      "created_at": "2026-12-08T14:02:40Z",
+      "repo": {
+        "name": "ekatmoz88-alt/film-optics-analyzer"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29587345749",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T23:34:53Z",
+      "repo": {
+        "name": "ekatmoz88-alt/github-profile-dashboard-vite"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29585941459",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T23:22:45Z",
+      "repo": {
+        "name": "ekatmoz88-alt/github-profile-dashboard-vite"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29580759759",
+      "type": "PushEvent",
+      "created_at": "2026-12-08T19:48:52Z",
+      "repo": {
+        "name": "ekatmoz88-alt/film-optics-analyzer"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29575291537",
+      "type": "PushEvent",
+      "created_at": "2026-12-08T20:16:29Z",
+      "repo": {
+        "name": "ekatmoz88-alt/film-optics-analyzer"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29565049102",
+      "type": "CreateEvent",
+      "created_at": "2026-12-07T20:53:50Z",
+      "repo": {
+        "name": "ekatmoz88-alt/github-profile-dashboard-vite"
+      },
+      "payload": {
+        "commits_count": 1,
+        "ref_type": "branch"
+      }
+    },
+    {
+      "id": "29556172501",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T23:25:23Z",
+      "repo": {
+        "name": "ekatmoz88-alt/github-profile-dashboard-vite"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29556031444",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T23:23:39Z",
+      "repo": {
+        "name": "ekatmoz88-alt/github-profile-dashboard-vite"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29554617831",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T19:23:48Z",
+      "repo": {
+        "name": "ekatmoz88-alt/film-optics-analyzer"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29554538924",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T23:38:28Z",
+      "repo": {
+        "name": "ekatmoz88-alt/github-profile-dashboard-vite"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29554063624",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T23:34:01Z",
+      "repo": {
+        "name": "ekatmoz88-alt/github-profile-dashboard-vite"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29553177939",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T23:23:07Z",
+      "repo": {
+        "name": "ekatmoz88-alt/github-profile-dashboard-vite"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29550475041",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T19:00:37Z",
+      "repo": {
+        "name": "ekatmoz88-alt/film-optics-analyzer"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29548742039",
+      "type": "PushEvent",
+      "created_at": "2026-12-08T16:54:04Z",
+      "repo": {
+        "name": "ekatmoz88-alt/film-optics-analyzer"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29542529685",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T18:01:47Z",
+      "repo": {
+        "name": "ekatmoz88-alt/github-profile-dashboard-vite"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29542196371",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T18:01:06Z",
+      "repo": {
+        "name": "ekatmoz88-alt/global11-demo-data-platform"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29542187960",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T18:01:03Z",
+      "repo": {
+        "name": "ekatmoz88-alt/fintech-docs-demo"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "22728594991",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-08T16:55:16Z",
+      "repo": {
+        "name": "ekatmoz88-alt/film-optics-analyzer"
+      },
+      "payload": {
+        "commits_count": 1,
+        "action": "closed"
+      }
+    },
+    {
+      "id": "22723933128",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-08T19:03:56Z",
+      "repo": {
+        "name": "ekatmoz88-alt/film-optics-analyzer"
+      },
+      "payload": {
+        "commits_count": 1,
+        "action": "merged"
+      }
+    },
+    {
+      "id": "22723250779",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-08T18:57:42Z",
+      "repo": {
+        "name": "ekatmoz88-alt/film-optics-analyzer"
+      },
+      "payload": {
+        "commits_count": 1,
+        "action": "opened"
+      }
+    },
+    {
+      "id": "29537227449",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T20:54:04Z",
+      "repo": {
+        "name": "ekatmoz88-alt/github-profile-dashboard-vite"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29536910741",
+      "type": "DeleteEvent",
+      "created_at": "2026-12-07T20:59:26Z",
+      "repo": {
+        "name": "ekatmoz88-alt/github-profile-dashboard-vite"
+      },
+      "payload": {
+        "commits_count": 1,
+        "ref_type": "branch"
+      }
+    },
+    {
+      "id": "29536730345",
+      "type": "PushEvent",
+      "created_at": "2026-12-08T15:27:55Z",
+      "repo": {
+        "name": "ekatmoz88-alt/film-optics-analyzer"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29536277029",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T20:46:08Z",
+      "repo": {
+        "name": "ekatmoz88-alt/film-optics-analyzer"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "29530649322",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T23:35:26Z",
+      "repo": {
+        "name": "ekatmoz88-alt/github-profile-dashboard-vite"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    },
+    {
+      "id": "22709280376",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-08T16:54:20Z",
+      "repo": {
+        "name": "ekatmoz88-alt/film-optics-analyzer"
+      },
+      "payload": {
+        "commits_count": 1,
+        "action": "opened"
+      }
+    },
+    {
+      "id": "22708380214",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-08T16:46:50Z",
+      "repo": {
+        "name": "ekatmoz88-alt/film-optics-analyzer"
+      },
+      "payload": {
+        "commits_count": 1,
+        "action": "merged"
+      }
+    },
+    {
+      "id": "22708349471",
+      "type": "PullRequestEvent",
+      "created_at": "2026-12-08T16:46:36Z",
+      "repo": {
+        "name": "ekatmoz88-alt/film-optics-analyzer"
+      },
+      "payload": {
+        "commits_count": 1,
+        "action": "opened"
+      }
+    },
+    {
+      "id": "29526706983",
+      "type": "PushEvent",
+      "created_at": "2026-12-07T20:54:49Z",
+      "repo": {
+        "name": "ekatmoz88-alt/github-profile-dashboard-vite"
+      },
+      "payload": {
+        "commits_count": 1
+      }
+    }
+  ],
+  "repositoryData": {
+    "quietgridlabs-c4-editor": {
+      "commits": [
+        {
+          "sha": "32023f3",
+          "message": "fix: update vulnerable dependencies (#21)",
+          "url": "https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor/commit/32023f315ee0ad3dc083dc06f31988b077da5a6e",
+          "date": "2026-12-05T15:40:24Z"
+        },
+        {
+          "sha": "67ac350",
+          "message": "Docs: add bilingual project profile for portfolio and resume (#20)",
+          "url": "https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor/commit/67ac3507983df1f14b1bd7be26119e76008e7114",
+          "date": "2026-11-20T23:44:47Z"
+        },
+        {
+          "sha": "e6d64bc",
+          "message": "Docs: add demo scenarios and editor architecture",
+          "url": "https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor/commit/e6d64bc583cb28891d03d8521ab47767708a0725",
+          "date": "2026-11-20T23:11:42Z"
+        }
+      ],
+      "release": null,
+      "ci": {
+        "name": "Build",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor/actions/runs/47537559667",
+        "created_at": "2026-12-05T15:40:28Z"
+      },
+      "errors": {
+        "commits": null,
+        "releases": null,
+        "ci": null
+      }
+    },
+    "adp201p4-hardware-spec": {
+      "commits": [
+        {
+          "sha": "12419df",
+          "message": "Align ADP201P4 landing page with portfolio reference layout",
+          "url": "https://github.com/ekatmoz88-alt/adp201p4-hardware-spec/commit/12419df0536a365da13738e1cc89c966e62aa845",
+          "date": "2026-11-22T00:41:31Z"
+        },
+        {
+          "sha": "5da7ab1",
+          "message": "Align ADP201P4 page styling with API portfolio CSS reference",
+          "url": "https://github.com/ekatmoz88-alt/adp201p4-hardware-spec/commit/5da7ab1c34d6aebbf95b8b04ede8eb18bef52500",
+          "date": "2026-11-21T23:47:07Z"
+        },
+        {
+          "sha": "2e5d309",
+          "message": "Match ADP201P4 typography to API portfolio reference",
+          "url": "https://github.com/ekatmoz88-alt/adp201p4-hardware-spec/commit/2e5d3095b9ef4d5ec676588237e6a3d52aa3b2be",
+          "date": "2026-11-21T23:42:56Z"
+        }
+      ],
+      "release": null,
+      "ci": {
+        "name": "Deploy ADP201P4 documentation to GitHub Pages",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/ekatmoz88-alt/adp201p4-hardware-spec/actions/runs/44967856919",
+        "created_at": "2026-11-22T00:41:33Z"
+      },
+      "errors": {
+        "commits": null,
+        "releases": null,
+        "ci": null
+      }
+    },
+    "api-docs-portfolio-v2": {
+      "commits": [
+        {
+          "sha": "ab63784",
+          "message": "docs: clarify testing boundary for closed enterprise SOAP systems",
+          "url": "https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/commit/ab6378468dbddaa0dd2485fc3212c8f8d4c281dd",
+          "date": "2026-12-06T00:47:20Z"
+        },
+        {
+          "sha": "edd4930",
+          "message": "docs: align OpenAPI validation scope with CI workflow",
+          "url": "https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/commit/edd4930a8dd237834ed87240f7e70fe96822af16",
+          "date": "2026-12-04T21:37:17Z"
+        },
+        {
+          "sha": "c3d21e1",
+          "message": "docs: correct LinkedIn profile link in Russian README",
+          "url": "https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/commit/c3d21e1d8a2abe896bf01ac58e5ca765ac881009",
+          "date": "2026-12-04T21:36:52Z"
+        }
+      ],
+      "release": null,
+      "ci": {
+        "name": "Documentation CI and GitHub Pages",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/actions/runs/47589632497",
+        "created_at": "2026-12-06T00:47:23Z"
+      },
+      "errors": {
+        "commits": null,
+        "releases": null,
+        "ci": null
+      }
+    },
+    "cobalt-ui-navigation-docs": {
+      "commits": [
+        {
+          "sha": "aff415b",
+          "message": "Align documentation landing page with portfolio layout",
+          "url": "https://github.com/ekatmoz88-alt/cobalt-ui-navigation-docs/commit/aff415b89119af4a9c98af9a94956ce46f375eb7",
+          "date": "2026-11-22T00:52:25Z"
+        },
+        {
+          "sha": "c7eef11",
+          "message": "Align Cobalt UI documentation page styling with portfolio reference",
+          "url": "https://github.com/ekatmoz88-alt/cobalt-ui-navigation-docs/commit/c7eef11fa49608c5fdac6d84a136e7f578896d60",
+          "date": "2026-11-21T23:22:24Z"
+        },
+        {
+          "sha": "6b4b44e",
+          "message": "Add bilingual README navigation",
+          "url": "https://github.com/ekatmoz88-alt/cobalt-ui-navigation-docs/commit/6b4b44eb5afdcc6d4f46f2ed46416f082a36ed81",
+          "date": "2026-11-07T14:08:47Z"
+        }
+      ],
+      "release": null,
+      "ci": null,
+      "errors": {
+        "commits": null,
+        "releases": null,
+        "ci": "GitHub API 403: /repos/ekatmoz88-alt/cobalt-ui-navigation-docs/actions/runs?per_page=1"
+      }
+    },
+    "fintech-docs-demo": {
+      "commits": [],
+      "release": null,
+      "ci": null,
+      "errors": {
+        "commits": "GitHub API 403: /repos/ekatmoz88-alt/fintech-docs-demo/commits?per_page=3",
+        "releases": "GitHub API 403: /repos/ekatmoz88-alt/fintech-docs-demo/releases?per_page=1",
+        "ci": "GitHub API 403: /repos/ekatmoz88-alt/fintech-docs-demo/actions/runs?per_page=1"
+      }
+    },
+    "global11-demo-data-platform": {
+      "commits": [],
+      "release": null,
+      "ci": null,
+      "errors": {
+        "commits": "GitHub API 403: /repos/ekatmoz88-alt/global11-demo-data-platform/commits?per_page=3",
+        "releases": "GitHub API 403: /repos/ekatmoz88-alt/global11-demo-data-platform/releases?per_page=1",
+        "ci": "GitHub API 403: /repos/ekatmoz88-alt/global11-demo-data-platform/actions/runs?per_page=1"
+      }
+    },
+    "territory-descriptor-unified": {
+      "commits": [],
+      "release": null,
+      "ci": null,
+      "errors": {
+        "commits": "GitHub API 403: /repos/ekatmoz88-alt/territory-descriptor-unified/commits?per_page=3",
+        "releases": "GitHub API 403: /repos/ekatmoz88-alt/territory-descriptor-unified/releases?per_page=1",
+        "ci": "GitHub API 403: /repos/ekatmoz88-alt/territory-descriptor-unified/actions/runs?per_page=1"
+      }
+    },
+    "technical-writing-workflows": {
+      "commits": [],
+      "release": null,
+      "ci": null,
+      "errors": {
+        "commits": "GitHub API 403: /repos/ekatmoz88-alt/technical-writing-workflows/commits?per_page=3",
+        "releases": "GitHub API 403: /repos/ekatmoz88-alt/technical-writing-workflows/releases?per_page=1",
+        "ci": "GitHub API 403: /repos/ekatmoz88-alt/technical-writing-workflows/actions/runs?per_page=1"
+      }
+    },
+    "agentic-ai-workbench": {
+      "commits": [],
+      "release": null,
+      "ci": null,
+      "errors": {
+        "commits": "GitHub API 403: /repos/ekatmoz88-alt/agentic-ai-workbench/commits?per_page=3",
+        "releases": "GitHub API 403: /repos/ekatmoz88-alt/agentic-ai-workbench/releases?per_page=1",
+        "ci": "GitHub API 403: /repos/ekatmoz88-alt/agentic-ai-workbench/actions/runs?per_page=1"
+      }
+    },
+    "ss-tmk-specification": {
+      "commits": [],
+      "release": null,
+      "ci": null,
+      "errors": {
+        "commits": "GitHub API 403: /repos/ekatmoz88-alt/ss-tmk-specification/commits?per_page=3",
+        "releases": "GitHub API 403: /repos/ekatmoz88-alt/ss-tmk-specification/releases?per_page=1",
+        "ci": "GitHub API 403: /repos/ekatmoz88-alt/ss-tmk-specification/actions/runs?per_page=1"
+      }
+    },
+    "sois-onboard-interface-architecture": {
+      "commits": [],
+      "release": null,
+      "ci": null,
+      "errors": {
+        "commits": "GitHub API 403: /repos/ekatmoz88-alt/sois-onboard-interface-architecture/commits?per_page=3",
+        "releases": "GitHub API 403: /repos/ekatmoz88-alt/sois-onboard-interface-architecture/releases?per_page=1",
+        "ci": "GitHub API 403: /repos/ekatmoz88-alt/sois-onboard-interface-architecture/actions/runs?per_page=1"
+      }
+    },
+    "viwi-vsm-architecture": {
+      "commits": [],
+      "release": null,
+      "ci": null,
+      "errors": {
+        "commits": "GitHub API 403: /repos/ekatmoz88-alt/viwi-vsm-architecture/commits?per_page=3",
+        "releases": "GitHub API 403: /repos/ekatmoz88-alt/viwi-vsm-architecture/releases?per_page=1",
+        "ci": "GitHub API 403: /repos/ekatmoz88-alt/viwi-vsm-architecture/actions/runs?per_page=1"
+      }
+    },
+    "technical-writing-portfolio": {
+      "commits": [],
+      "release": null,
+      "ci": null,
+      "errors": {
+        "commits": "GitHub API 403: /repos/ekatmoz88-alt/technical-writing-portfolio/commits?per_page=3",
+        "releases": "GitHub API 403: /repos/ekatmoz88-alt/technical-writing-portfolio/releases?per_page=1",
+        "ci": "GitHub API 403: /repos/ekatmoz88-alt/technical-writing-portfolio/actions/runs?per_page=1"
+      }
+    },
+    "network-schedule-docs": {
+      "commits": [],
+      "release": null,
+      "ci": null,
+      "errors": {
+        "commits": "GitHub API 403: /repos/ekatmoz88-alt/network-schedule-docs/commits?per_page=3",
+        "releases": "GitHub API 403: /repos/ekatmoz88-alt/network-schedule-docs/releases?per_page=1",
+        "ci": "GitHub API 403: /repos/ekatmoz88-alt/network-schedule-docs/actions/runs?per_page=1"
+      }
+    }
+  },
+  "repositorySites": {
+    "quietgridlabs-c4-editor": {
+      "url": "https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:52.703Z",
+      "error": null
+    },
+    "adp201p4-hardware-spec": {
+      "url": "https://ekatmoz88-alt.github.io/adp201p4-hardware-spec/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:52.705Z",
+      "error": null
+    },
+    "api-docs-portfolio-v2": {
+      "url": "https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:52.706Z",
+      "error": null
+    },
+    "cobalt-ui-navigation-docs": {
+      "url": "https://ekatmoz88-alt.github.io/cobalt-ui-navigation-docs/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:52.706Z",
+      "error": null
+    },
+    "fintech-docs-demo": {
+      "url": "https://ekatmoz88-alt.github.io/fintech-docs-demo/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:52.908Z",
+      "error": null
+    },
+    "global11-demo-data-platform": {
+      "url": "https://ekatmoz88-alt.github.io/global11-demo-data-platform/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:52.912Z",
+      "error": null
+    },
+    "territory-descriptor-unified": {
+      "url": "https://ekatmoz88-alt.github.io/territory-descriptor-unified/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:52.943Z",
+      "error": null
+    },
+    "technical-writing-workflows": {
+      "url": "https://ekatmoz88-alt.github.io/technical-writing-workflows/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:53.220Z",
+      "error": null
+    },
+    "ss-tmk-specification": {
+      "url": "https://ekatmoz88-alt.github.io/ss-tmk-specification/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:53.222Z",
+      "error": null
+    },
+    "sois-onboard-interface-architecture": {
+      "url": "https://ekatmoz88-alt.github.io/sois-onboard-interface-architecture/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:53.280Z",
+      "error": null
+    },
+    "viwi-vsm-architecture": {
+      "url": "https://ekatmoz88-alt.github.io/viwi-vsm-architecture/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:53.409Z",
+      "error": null
+    },
+    "technical-writing-portfolio": {
+      "url": "https://ekatmoz88-alt.github.io/technical-writing-portfolio/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:53.463Z",
+      "error": null
+    },
+    "network-schedule-docs": {
+      "url": "https://ekatmoz88-alt.github.io/network-schedule-docs/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:53.599Z",
+      "error": null
+    }
+  },
+  "sites": [
+    {
+      "url": "https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:52.703Z",
+      "error": null
+    },
+    {
+      "url": "https://ekatmoz88-alt.github.io/adp201p4-hardware-spec/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:52.705Z",
+      "error": null
+    },
+    {
+      "url": "https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:52.706Z",
+      "error": null
+    },
+    {
+      "url": "https://ekatmoz88-alt.github.io/cobalt-ui-navigation-docs/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:52.706Z",
+      "error": null
+    },
+    {
+      "url": "https://ekatmoz88-alt.github.io/fintech-docs-demo/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:52.908Z",
+      "error": null
+    },
+    {
+      "url": "https://ekatmoz88-alt.github.io/global11-demo-data-platform/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:52.912Z",
+      "error": null
+    },
+    {
+      "url": "https://ekatmoz88-alt.github.io/territory-descriptor-unified/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:52.943Z",
+      "error": null
+    },
+    {
+      "url": "https://ekatmoz88-alt.github.io/technical-writing-workflows/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:53.220Z",
+      "error": null
+    },
+    {
+      "url": "https://ekatmoz88-alt.github.io/ss-tmk-specification/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:53.222Z",
+      "error": null
+    },
+    {
+      "url": "https://ekatmoz88-alt.github.io/sois-onboard-interface-architecture/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:53.280Z",
+      "error": null
+    },
+    {
+      "url": "https://ekatmoz88-alt.github.io/viwi-vsm-architecture/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:53.409Z",
+      "error": null
+    },
+    {
+      "url": "https://ekatmoz88-alt.github.io/technical-writing-portfolio/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:53.463Z",
+      "error": null
+    },
+    {
+      "url": "https://ekatmoz88-alt.github.io/network-schedule-docs/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:53.599Z",
+      "error": null
+    },
+    {
+      "url": "https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/",
+      "ok": true,
+      "status": "online",
+      "httpStatus": 200,
+      "checkedAt": "2026-12-09T15:03:53.657Z",
+      "error": null
+    }
+  ]
+}

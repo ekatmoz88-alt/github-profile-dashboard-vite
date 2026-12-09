@@ -14,10 +14,13 @@ on:
       - ".spectral.yaml"
       - "vite.config.js"
       - ".github/workflows/pages.yml"
+  schedule:
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: pages-${{ github.ref }}
@@ -28,6 +31,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+      actions: read
       pages: read
     steps:
       - uses: actions/checkout@v7
@@ -36,6 +40,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Generate shared GitHub data and site health snapshot
+        run: npm run data:fetch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Validate portfolio links and project facts
         run: npm run check:portfolio
       - name: Validate architecture case studies page
@@ -62,10 +70,10 @@ jobs:
               if repo_url not in content:
                   sys.exit(f"ERROR: repository link is missing: {repository}")
               if badge_url not in content:
-                  sys.exit(f"ERROR: GitHub Actions badge is missing: {repository}")
+                  sys.exit(f"ERROR: GitHub Actions CI badge is missing: {repository}")
 
           if content.count("badge.svg?branch=main") != 4:
-              sys.exit("ERROR: expected exactly four GitHub Actions CI badges")
+              sys.exit("ERROR: expected exactly four repository CI badges")
 
           print("Architecture case studies page: all four repository links and CI badges validated.")
           PY

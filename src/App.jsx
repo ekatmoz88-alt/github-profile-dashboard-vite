@@ -98,7 +98,7 @@ function eventDescription(event) {
   const repo = event.repo?.name?.replace(`${USERNAME}/`, '') || 'a repository';
 
   switch (event.type) {
-    case 'PushEvent': return `Pushed ${event.payload?.commits?.length || 1} commit(s) to ${repo}`;
+    case 'PushEvent': return `Pushed ${event.payload?.commits_count || event.payload?.commits?.length || 1} commit(s) to ${repo}`;
     case 'CreateEvent': return `Created ${event.payload?.ref_type || 'a resource'} in ${repo}`;
     case 'PullRequestEvent': return `${event.payload?.action || 'Updated'} a pull request in ${repo}`;
     case 'IssuesEvent': return `${event.payload?.action || 'Updated'} an issue in ${repo}`;
@@ -209,16 +209,17 @@ function App() {
     const { signal } = controller;
 
     async function fetchData() {
-      const [reposResult, eventsResult] = await Promise.allSettled([
-        githubGet(`/users/${USERNAME}/repos?per_page=100&sort=updated`, signal),
-        githubGet(`/users/${USERNAME}/events/public?per_page=100`, signal),
-      ]);
+      try {
+        const response = await fetch(`${import.meta.env.BASE_URL}data/github.json`, {
+          signal,
+          cache: 'no-store',
+        });
+        if (!response.ok) throw new Error(`Shared data request failed (${response.status})`);
+        const snapshot = await response.json();
+        if (signal.aborted) return;
 
-      if (signal.aborted) return;
-
-      if (reposResult.status === 'fulfilled') {
-        const repos = reposResult.value;
-        const featured = repos
+        const sourceRepositories = snapshot.repositories || [];
+        const featured = sourceRepositories
           .filter((repo) => FEATURED_REPOSITORIES.has(repo.name) && !HIDDEN_REPOSITORIES.has(repo.name))
           .map((repo) => ({
             id: repo.id,
@@ -232,63 +233,44 @@ function App() {
             forks_count: repo.forks_count,
             updated_at: repo.updated_at,
             private: repo.private,
+            activity: snapshot.repositoryData?.[repo.name] || null,
+            site: snapshot.repositorySites?.[repo.name] || null,
+            isStaticFallback: false,
           }));
 
-        if (featured.length) {
-          const staticByName = new Map(STATIC_REPOSITORIES.map((repo) => [repo.name, repo]));
-          setRepositories(featured.map((repo) => ({
+        const staticByName = new Map(STATIC_REPOSITORIES.map((repo) => [repo.name, repo]));
+        setRepositories(featured.length
+          ? featured.map((repo) => ({
             ...staticByName.get(repo.name),
             ...repo,
             description: PROJECT_DESCRIPTIONS[repo.name] || repo.description || staticByName.get(repo.name)?.description,
-            isStaticFallback: false,
-          })));
-          setDataStatus('live');
-        } else {
-          setRepositories(STATIC_REPOSITORIES);
-          setDataStatus('fallback');
-        }
-
-        const languageCounts = repos
-          .filter((repo) => !HIDDEN_REPOSITORIES.has(repo.name))
-          .reduce((counts, repo) => {
-          if (repo.language) {
-            counts[repo.language] = (counts[repo.language] || 0) + 1;
-          }
-          return counts;
-        }, {});
-
-        const totalLanguageRepositories = Object.values(languageCounts)
-          .reduce((sum, count) => sum + count, 0);
-
-        const languagesArray = Object.entries(languageCounts)
-          .map(([name, count]) => ({
-            name,
-            percent: totalLanguageRepositories
-              ? Math.round((count / totalLanguageRepositories) * 100)
-              : 0,
           }))
-          .sort((a, b) => b.percent - a.percent);
-
-        setLanguages(languagesArray);
-      } else if (reposResult.reason?.name !== 'AbortError') {
-        setRepositories(STATIC_REPOSITORIES);
-        setDataStatus('fallback');
-        console.error('Failed to fetch repositories:', reposResult.reason);
-      }
-
-      if (eventsResult.status === 'fulfilled') {
-        const visibleEvents = eventsResult.value.filter((event) => {
+          : STATIC_REPOSITORIES);
+        setEvents((snapshot.events || []).filter((event) => {
           const repositoryName = event.repo?.name?.split('/').pop();
           return !HIDDEN_REPOSITORIES.has(repositoryName);
-        });
-        setEvents(visibleEvents);
-      } else if (eventsResult.reason?.name !== 'AbortError') {
-        console.error('Failed to fetch recent activity:', eventsResult.reason);
+        }));
+
+        const languageCounts = sourceRepositories
+          .filter((repo) => !HIDDEN_REPOSITORIES.has(repo.name))
+          .reduce((counts, repo) => {
+            if (repo.language) counts[repo.language] = (counts[repo.language] || 0) + 1;
+            return counts;
+          }, {});
+        const total = Object.values(languageCounts).reduce((sum, count) => sum + count, 0);
+        setLanguages(Object.entries(languageCounts)
+          .map(([name, count]) => ({ name, percent: total ? Math.round((count / total) * 100) : 0 }))
+          .sort((a, b) => b.percent - a.percent));
+        setDataStatus(featured.length ? 'live' : 'fallback');
+      } catch (error) {
+        if (signal.aborted) return;
+        setRepositories(STATIC_REPOSITORIES);
+        setDataStatus('fallback');
+        console.error('Failed to load shared GitHub snapshot:', error);
       }
     }
 
     fetchData();
-
     return () => controller.abort();
   }, []);
 
@@ -397,6 +379,30 @@ function App() {
                       <a className="repo-github" href={repo.html_url} target="_blank" rel="noopener noreferrer">
                         GitHub repository ↗
                       </a>
+                      {repo.activity?.commits?.[0] && (
+                        <a href={repo.activity.commits[0].url} target="_blank" rel="noopener noreferrer">
+                          Commit {repo.activity.commits[0].sha} · {timeAgo(repo.activity.commits[0].date)}
+                        </a>
+                      )}
+                      {repo.activity?.release && (
+                        <a href={repo.activity.release.url} target="_blank" rel="noopener noreferrer">
+                          Release {repo.activity.release.tag_name}
+                        </a>
+                      )}
+                      {repo.activity && !repo.activity.release && (
+                        <span>Release: {repo.activity.errors?.releases ? 'unavailable' : 'none published'}</span>
+                      )}
+                      {repo.activity?.ci && (
+                        <a href={repo.activity.ci.url} target="_blank" rel="noopener noreferrer">
+                          CI: {repo.activity.ci.conclusion || repo.activity.ci.status}
+                        </a>
+                      )}
+                      {repo.activity && !repo.activity.ci && (
+                        <span>CI: {repo.activity.errors?.ci ? 'unavailable' : 'no recent runs'}</span>
+                      )}
+                      {repo.customLiveUrl && repo.site && (
+                        <span>Site: {repo.site.ok ? 'Online' : 'Unavailable'}</span>
+                      )}
                     </div>
 
                   </div>
