@@ -21,8 +21,8 @@ const PROJECTS = {
 };
 const COPY = {
   'ai-qa': {
-    ru: { eyebrow: 'AI QUALITY · EVIDENCE-FIRST · QUALITY GATES', title: 'Архитектор планов ИИ / Инженер по проверке качества ИИ', intro: 'Разрабатываю понятные правила проверки для ИИ и автоматические проверки, которые помогают находить ошибки. Каждый вывод должен опираться на факты, а не на догадки.', focus: 'Quality Gates — это проверки, которые должны пройти до принятия результата. Evidence-First — сначала подтверждения, потом выводы: неизвестное не выдаётся за факт.', projects: 'Практические кейсы', home: 'Все направления', open: 'Открыть проект', lang: 'Язык' },
-    en: { eyebrow: 'AI QUALITY · EVIDENCE-FIRST · QUALITY GATES', title: 'AI Plan Architect / AI QA Engineer', intro: 'Designing verifiable rules, machine-readable contracts and context boundaries for LLMs and AI agents. The core principle: conclusions must be evidence-based and checks must be reproducible.', focus: 'Quality is evaluated against explicit criteria. Verified facts are kept separate from assumptions and unknown details.', projects: 'Project case studies', home: 'All tracks', open: 'Open project', lang: 'Language' },
+    ru: { eyebrow: 'НАСТРОЙКА ИИ · ИССЛЕДОВАНИЕ · ПРОВЕРКА', title: 'Настройка ИИ-агентов и проверка результатов ИИ', intro: 'Формулирую точные задания и инструкции, задаю последовательность работы агента и проверяю, соответствует ли результат поставленной задаче и исходным данным.', focus: 'Исследую исходный код, сопоставляю его с документацией и схемами, созданными ИИ, выявляю ошибки и отделяю подтверждённые факты от неподтверждённых утверждений.', projects: 'Практические проекты', home: 'Главная страница', open: 'Открыть проект', lang: 'Язык' },
+    en: { eyebrow: 'AI INSTRUCTIONS · INVESTIGATION · VALIDATION', title: 'AI Agent Configuration and Result Validation', intro: 'Writing precise tasks and instructions, defining the agent workflow, and checking whether the output matches the task and source material.', focus: 'Investigating source code and comparing it with AI-generated documentation and diagrams. Identifying errors and separating verified facts from unsupported claims.', projects: 'Practical projects', home: 'Home page', open: 'Open project', lang: 'Language' },
   },
   'tw-sa': {
     ru: { eyebrow: 'API · SYSTEM ANALYSIS · DOCS-AS-CODE', title: 'Технический писатель / Системный аналитик', intro: 'Документирование REST и SOAP API, анализ программных систем и баз данных, восстановление архитектуры по исходному коду, создание схем и спецификаций.', focus: 'Фокус на понятных API-контрактах, точных моделях данных, архитектурных представлениях и документации, которую можно проверять и сопровождать.', projects: 'Проекты и технические кейсы', home: 'Все направления', open: 'Открыть проект', lang: 'Язык' },
@@ -36,9 +36,9 @@ export default function RolePortfolio({ role }) {
   return <div className="role-page">
     <header className="role-header">
       <a className="role-brand" href={BASE}>Portfolio</a>
-      <nav className="role-nav" aria-label="Portfolio navigation">
-        <a href={`${BASE}?role=ai-qa`} aria-current={role === 'ai-qa' ? 'page' : undefined}>AI QA</a>
-        <a href={`${BASE}?role=tw-sa`} aria-current={role === 'tw-sa' ? 'page' : undefined}>Technical Writer</a>
+      <nav className="role-nav" aria-label="Навигация по портфолио">
+        <a href={`${BASE}?role=ai-qa`} aria-current={role === 'ai-qa' ? 'page' : undefined}>Работа с ИИ</a>
+        <a href={`${BASE}?role=tw-sa`} aria-current={role === 'tw-sa' ? 'page' : undefined}>Техническая документация</a>
         <a href={BASE}>{copy.home}</a>
       </nav>
       <div className="role-language" aria-label={copy.lang}>
@@ -54,7 +54,7 @@ export default function RolePortfolio({ role }) {
         <p className="role-focus">{copy.focus}</p>
       </section>
       <section className="role-projects" aria-labelledby="role-projects-title">
-        <div className="role-section-heading"><div><p className="role-eyebrow">SELECTED WORK</p><h2 id="role-projects-title">{copy.projects}</h2></div><span>{projects.length} case studies</span></div>
+        <div className="role-section-heading"><div><p className="role-eyebrow">ПРОЕКТЫ</p><h2 id="role-projects-title">{copy.projects}</h2></div><span>{projects.length} проектов</span></div>
         <div className="role-project-grid">
           {projects.map((project, index) => <article className="role-project-card" key={project.title}>
             <span className="role-project-number">{String(index + 1).padStart(2, '0')}</span>
@@ -65,6 +65,6 @@ export default function RolePortfolio({ role }) {
         </div>
       </section>
     </main>
-    <footer className="role-footer"><span>Portfolio · ekatmoz88-alt</span><a href="https://github.com/ekatmoz88-alt" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+    <footer className="role-footer"><span>Портфолио · ekatmoz88-alt</span><a href="https://github.com/ekatmoz88-alt" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
   </div>;
 }
