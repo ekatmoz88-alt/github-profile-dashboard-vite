@@ -22,9 +22,21 @@ check(
   'Film Optics Analyzer release link must exist in both language versions',
 );
 check(
-  showcase.includes("section: '9 проектов — один подход'") &&
-  showcase.includes("section: '9 projects — one approach'"),
-  'Showcase project counts must be updated in both languages',
+  showcase.includes("section: 'Практические проекты'") &&
+  showcase.includes("section: '10 projects — one approach'"),
+  'Showcase section labels must match the current RU and EN portfolio',
+);
+check(
+  (showcase.match(/title: 'AI Claim Verification'/g) || []).length === 2,
+  'AI Claim Verification must have both RU and EN showcase cards',
+);
+check(
+  showcase.includes("repoUrl: 'https://github.com/ekatmoz88-alt/ai-claim-verification'"),
+  'AI Claim Verification repository link is missing',
+);
+check(
+  (showcase.match(/project\.illustration === 'claim-verification'/g) || []).length === 1,
+  'AI Claim Verification LEGO illustration is missing or duplicated',
 );
 
 check(
