@@ -296,7 +296,7 @@ function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand">
-          <span>Portfolio</span>
+          <span>Портфолио</span>
         </div>
         <div className="topbar-right">
           <nav className="track-switch" aria-label="Выбор портфолио">
@@ -363,7 +363,7 @@ function App() {
                 {!events.length && <p className="empty-state">Публичных событий пока нет.</p>}
               </div>
               <a className="all-activity" href={`https://github.com/${USERNAME}?tab=activity`} target="_blank" rel="noopener noreferrer">
-                View full activity ↗
+                Вся активность ↗
               </a>
             </section>
           </aside>
