@@ -14,7 +14,7 @@ const check = (condition, message) => {
 
 check(!/https:\/\/:\/\//.test(showcase), 'Malformed GitHub URL remains in PortfolioShowcase.jsx');
 check(
-  (showcase.match(/title: 'Film Optics Analyzer'/g) || []).length === 2,
+  (showcase.match(/title: 'Film Optics Analyzer[^']*'/g) || []).length === 2,
   'Film Optics Analyzer must have both RU and EN showcase cards',
 );
 check(
@@ -40,7 +40,7 @@ check(
 );
 
 check(
-  (showcase.match(/title: 'Agentic AI Workbench'/g) || []).length === 2,
+  (showcase.match(/title: 'Agentic AI Workbench[^']*'/g) || []).length === 2,
   'Agentic AI Workbench showcase cards are missing or duplicated',
 );
 check(
@@ -78,7 +78,7 @@ for (const value of liveUrls) {
 
 check(!app.includes('dbstationary-architecture-docs'), 'Dashboard still lists the unavailable DBStationary repository');
 check(app.includes('agentic-ai-workbench'), 'Dashboard is missing the Agentic AI Workbench repository');
-check(app.includes('GitHub repository ↗'), 'Featured project cards are missing explicit GitHub repository links');
+check(showcase.includes('Репозиторий GitHub') && showcase.includes('GitHub repository'), 'Showcase cards are missing explicit GitHub repository links in both languages');
 check(!app.includes('FINAL_RESEARCH_REPORT'), 'Dashboard still links to missing FINAL_RESEARCH_REPORT files');
 check(
   app.includes('https://ekatmoz88-alt.github.io/territory-descriptor-unified/'),
