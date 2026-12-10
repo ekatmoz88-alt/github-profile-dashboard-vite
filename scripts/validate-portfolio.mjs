@@ -5,6 +5,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 const showcase = read('src/PortfolioShowcase.jsx');
 const app = read('src/App.jsx');
 const rolePortfolio = read('src/RolePortfolio.jsx');
+const projectData = read('src/data/projects.js');
 const workflow = read('.github/workflows/pages.yml');
 
 const errors = [];
@@ -52,11 +53,11 @@ for (const value of liveUrls) {
 }
 
 check(!app.includes('dbstationary-architecture-docs'), 'Dashboard still lists the unavailable DBStationary repository');
-check(app.includes('agentic-ai-workbench'), 'Dashboard is missing the Agentic AI Workbench repository');
+check(projectData.includes('agentic-ai-workbench'), 'Dashboard is missing the Agentic AI Workbench repository');
 check(app.includes('GitHub repository ↗'), 'Featured project cards are missing explicit GitHub repository links');
 check(!app.includes('FINAL_RESEARCH_REPORT'), 'Dashboard still links to missing FINAL_RESEARCH_REPORT files');
 check(
-  app.includes('https://ekatmoz88-alt.github.io/territory-descriptor-unified/'),
+  projectData.includes('https://ekatmoz88-alt.github.io/territory-descriptor-unified/'),
   'Territory card does not link to the Territory documentation site',
 );
 check(
