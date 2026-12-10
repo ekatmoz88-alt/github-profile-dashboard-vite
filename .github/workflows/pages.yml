@@ -12,12 +12,18 @@ on:
       - "package-lock.json"
       - "vite.config.js"
       - ".github/workflows/pages.yml"
+
   pull_request:
     branches: [main]
+
+  schedule:
+    - cron: "0 */6 * * *"
+
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: pages-${{ github.ref }}
@@ -28,16 +34,62 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+
       - run: npm ci
+
+      - name: Generate shared GitHub data and site health snapshot
+        run: npm run data:fetch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate portfolio links and project facts
+        run: npm run check:portfolio
+
+      - name: Validate architecture case studies page
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+
+          page = Path("architecture-case-studies.html")
+          if not page.is_file():
+              sys.exit("ERROR: architecture-case-studies.html is missing")
+
+          content = page.read_text(encoding="utf-8")
+          repositories = [
+              "rudp-architecture-showcase",
+              "infotainment-services-architecture-showcase",
+              "embedded-tls-architecture-showcase",
+              "routing-engine-architecture-showcase",
+          ]
+
+          for repository in repositories:
+              repo_url = f"https://github.com/ekatmoz88-alt/{repository}"
+              badge_url = f"{repo_url}/actions/workflows/ci.yml/badge.svg?branch=main"
+              if repo_url not in content:
+                  sys.exit(f"ERROR: repository link is missing: {repository}")
+              if badge_url not in content:
+                  sys.exit(f"ERROR: GitHub Actions CI badge is missing: {repository}")
+
+          if content.count("badge.svg?branch=main") != 4:
+              sys.exit("ERROR: expected exactly four repository CI badges")
+
+          print("Architecture case studies page: all four repository links and CI badges validated.")
+          PY
+
       - run: npm run build
+
       - name: Verify role entry points and project registry
         run: |
           test -f dist/index.html
@@ -45,7 +97,9 @@ jobs:
           grep -q "As-Built" src/data/projects.js
           grep -q "pushState" src/App.jsx
           echo "Vite build and interactive portfolio source checks passed."
+
       - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -62,6 +116,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
+
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
