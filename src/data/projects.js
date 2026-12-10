@@ -159,6 +159,25 @@ export const projects = [
     demoUrl: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
     category: ['architecture'],
   },
+  {
+    id: 'agentic-ai-workbench',
+    title: { ru: 'Agentic AI Workbench', en: 'Agentic AI Workbench' },
+    problem: {
+      ru: 'Работу ИИ-агентов нужно разделить на понятные этапы и проверять результат каждого этапа.',
+      en: 'AI-agent work needs clear stages and verifiable outputs at each stage.',
+    },
+    solution: {
+      ru: 'Рабочий прототип с пятью специализированными агентами: Analyst, Architect, Developer, Technical Writer и QA. Поддерживаются demo-режим, локальная Ollama и удалённый LLM API.',
+      en: 'An implemented prototype with five specialized agents: Analyst, Architect, Developer, Technical Writer and QA. Supports demo mode, local Ollama and a remote LLM API.',
+    },
+    artifacts: [
+      artifact('architecture', 'Project README', `https://github.com/${owner}/agentic-ai-workbench/blob/main/README.md`),
+      artifact('checks', 'Backend CI workflow', `https://github.com/${owner}/agentic-ai-workbench/tree/main/.github/workflows`),
+    ],
+    stack: ['Agentic Workflow', 'Python', 'Ollama', 'LLM API', 'QA'],
+    repoUrl: `https://github.com/${owner}/agentic-ai-workbench`,
+    category: ['architecture', 'checks'],
+  },
 ];
 
 export const artifactFilters = [
