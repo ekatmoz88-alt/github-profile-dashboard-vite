@@ -32,7 +32,7 @@ function ProjectCard({ project, language, onDetails }) {
     <div className="tag-list">{project.stack.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>
     <div className="card-actions">
       <button className="button button-secondary" type="button" onClick={() => onDetails(project)}>{language === 'ru' ? 'Детали и артефакты' : 'Details & artifacts'}</button>
-      <a className="button button-quiet" href={project.repoUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a className="button button-quiet" href={project.repoUrl} target="_blank" rel="noreferrer">GitHub repository ↗</a>
     </div>
   </article>;
 }
