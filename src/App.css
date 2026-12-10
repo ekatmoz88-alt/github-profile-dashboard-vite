@@ -1,30 +1,31 @@
+
 .repo-item {
   background: #FFFFFF;
   border: 1px solid #E5E2DF;
   border-radius: 10px;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   cursor: pointer;
-  /* CSS Grid layout for consistent card sizing */
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: auto 1fr auto;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
   padding: 16px;
   min-height: 300px;
+  box-sizing: border-box;
 }
 
 .repo-item:hover {
-  transform: translateY(-4px) scale(1.02);
+  transform: translateY(-4px);
   border-color: #C74634;
   box-shadow: 0 10px 24px rgba(22, 21, 19, 0.08);
 }
 
 .repo-main {
-  grid-row: 2;
-  padding: 0;
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
+  padding: 0;
 }
 
 .repo-main a {
@@ -47,8 +48,7 @@
 }
 
 .repo-meta {
-  grid-row: 3;
-  padding: 0 16px 16px;
+  padding: 0;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -70,7 +70,7 @@
 }
 
 .repo-website {
-  margin-top: 8px;
+  margin-top: auto;
   padding: 8px 14px;
   border: 1px solid #C74634;
   border-radius: 6px;
@@ -79,7 +79,6 @@
   white-space: nowrap;
   background: #FFF5F0;
   align-self: flex-start;
-  margin-top: auto;
 }
 
 .repo-website:hover {
@@ -88,14 +87,11 @@
   color: #161513;
 }
 
-/* Ensure all repo-items in the grid have consistent min-height */
 .featured-project-grid > article.repo-item {
   flex: 0 0 auto;
 }
 
-/* ППО Территория — панель с техническим отчётом */
 .featured-project-panel {
-  grid-row: auto / span 3;
   min-height: 340px;
 }
 
