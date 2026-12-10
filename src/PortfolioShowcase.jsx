@@ -5,279 +5,423 @@ const PROJECTS = {
   ru: [
     {
       number: '01',
-      title: 'Документация API и анализ интеграций',
-      url: 'https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/api-docs-portfolio-v2',
-      subtitle: 'Контракты REST и SOAP, структура запросов и ответов',
-      illustration: 'api-exchange',
-      alt: 'Два набора LEGO, соединённые для обмена деталями',
-      intro: 'Документирование интерфейсов REST и SOAP, структуры запросов и ответов, а также правил обмена данными между системами.',
-      tasks: ['Описываю правила взаимодействия API.', 'Проверяю структуру запросов и ответов.', 'Работаю с данными PostgreSQL.', 'Описываю сценарии обмена информацией.'],
-      plain: 'Объясняю, как соединить две программы, чтобы они правильно обменивались данными.',
+      title: 'AI Claim Verification',
+      subtitle: 'Проверка технических утверждений, созданных ИИ',
+      repoUrl: 'https://github.com/ekatmoz88-alt/ai-claim-verification',
+      illustration: 'verify',
+      intro: 'Инструмент проверяет, подтверждаются ли технические утверждения ИИ материалами проекта.',
+      tasks: [
+        'Сопоставляю утверждения с исходным кодом, конфигурацией и результатами CI.',
+        'Связываю каждое утверждение с конкретными доказательствами.',
+        'Применяю детерминированные правила оценки.',
+        'Передаю решение о публикации проверяющему механизму, а не языковой модели.',
+      ],
+      plain: 'ИИ предлагает утверждение и доказательства. Итоговый статус определяет проверяющая логика.',
+      status: 'Репозиторий проекта',
     },
     {
       number: '02',
-      title: 'Oracle Global11: модель данных',
-      url: 'https://ekatmoz88-alt.github.io/global11-demo-data-platform/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/global11-demo-data-platform',
-      subtitle: 'Структура базы данных и связи между объектами',
-      illustration: 'data-organizer',
-      alt: 'Отсортированные детали LEGO в органайзере',
-      intro: 'Анализ структуры Oracle, таблиц, связей, словаря данных и представлений для OLAP.',
-      tasks: ['Изучаю структуру базы данных Oracle.', 'Описываю таблицы и связи между ними.', 'Составляю словарь данных.', 'Разбираю структуру данных для OLAP.'],
-      plain: 'Создаю каталог данных, по которому можно понять состав базы и связи между её элементами.',
+      title: 'Agentic AI Workbench',
+      subtitle: 'Проверка последовательной работы ИИ-агентов',
+      repoUrl: 'https://github.com/ekatmoz88-alt/agentic-ai-workbench',
+      illustration: 'agents',
+      intro: 'Прототип рабочего процесса, в котором специализированные агенты последовательно обрабатывают задачу и передают результаты друг другу.',
+      tasks: [
+        'Разделяю работу между Analyst, Architect, Developer, Technical Writer и QA.',
+        'Использую типизированные результаты между этапами.',
+        'Поддерживаю демонстрационный режим, локальную Ollama и удалённые LLM API.',
+        'Проверяю результаты тестами и AI Evaluation Lab; автоматическая оценка не заменяет ручную проверку.',
+      ],
+      plain: 'Проверяю не только отдельный ответ ИИ, но и весь путь задачи от входных данных до результата.',
+      status: 'Прототип реализован · развитие продолжается',
     },
     {
       number: '03',
-      title: 'ППО «Территория» и АРМ «Дешифратор»',
-      url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
-      subtitle: 'Как устроена большая система',
-      illustration: 'territory-city',
-      alt: 'Город из LEGO с соединёнными зданиями и дорогами',
-      intro: 'Большой город LEGO состоит из зданий, дорог, станций и других элементов. Так же устроено ППО «Территория»: его компоненты выполняют разные задачи и взаимодействуют между собой. АРМ «Дешифратор» рассматривается отдельно — это автономное рабочее место со своей логикой и локальным хранением данных',
-      tasks: ['Изучаю структуру ППО «Территория» и границы его подсистем.', 'Анализирую структуры данных Oracle и таблицы CORE_*.', 'Описываю взаимодействие компонентов и SOAP-интерфейсы.', 'Отдельно рассматриваю АРМ «Дешифратор», его локальное хранилище SQLite и работу с электронными досье.'],
-      plain: 'Показываю, из каких частей состоит ППО «Территория», как взаимодействуют его компоненты и как отдельно устроено АРМ «Дешифратор»',
+      title: 'Исследование архитектуры программных систем',
+      subtitle: 'Компоненты, связи и подтверждение по исходному коду',
+      url: './architecture-case-studies.html',
+      illustration: 'architecture',
+      intro: 'Исследование существующих программных систем: от изучения исходного кода до описания подтверждённой структуры.',
+      tasks: [
+        'Выделяю компоненты и границы системы.',
+        'Прослеживаю связи и потоки взаимодействия.',
+        'Сверяю архитектурные схемы с исходным кодом.',
+        'Отделяю подтверждённые сведения от предположений.',
+      ],
+      plain: 'Схема должна объяснять реальную систему, а не просто выглядеть убедительно.',
+      status: 'Открыть исследовательские кейсы',
     },
     {
       number: '04',
-      title: 'Исследование архитектуры программных систем',
-      url: './architecture-case-studies.html',
-      subtitle: 'Анализ компонентов и связей по исходному коду',
-      illustration: 'architecture-models',
-      alt: 'Несколько архитектурных моделей LEGO',
-      intro: 'Исследование структуры программных систем, связей между компонентами и подтверждение архитектурных выводов по исходному коду.',
-      tasks: ['Изучаю структуру программных систем.', 'Разбираю связи между компонентами.', 'Создаю архитектурные схемы.', 'Описываю принципы работы систем.'],
-      plain: 'Исследую архитектуру существующих программных систем и наглядно показываю, как они устроены',
+      title: 'Документация API и анализ интеграций',
+      subtitle: 'REST, SOAP и структура обмена данными',
+      url: 'https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/',
+      repoUrl: 'https://github.com/ekatmoz88-alt/api-docs-portfolio-v2',
+      illustration: 'api',
+      intro: 'Примеры документирования API-контрактов и описания взаимодействия между программными системами.',
+      tasks: [
+        'Описываю назначение интерфейсов и операции API.',
+        'Разбираю структуру запросов и ответов.',
+        'Использую OpenAPI и Swagger для представления REST-контрактов.',
+        'Показываю форматы и сценарии обмена данными.',
+      ],
+      plain: 'Документация помогает понять, какие данные одна система отправляет другой и что получает в ответ.',
+      status: 'Открыть портфолио документации',
     },
     {
       number: '05',
-      title: 'Документация сетевого планировщика',
-      url: 'https://ekatmoz88-alt.github.io/network-schedule-docs/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/network-schedule-docs',
-      subtitle: 'Как устроена сеть: узлы, маршруты и передача пакетов',
-      illustration: 'network',
-      alt: 'LEGO-сеть: узлы соединены каналами с центральным коммутатором, по каналам передаются пакеты',
-      intro: 'Анализ сетевой топологии, передачи пакетов, маршрутизации, временных слотов и условий возникновения конфликтов.',
-      tasks: ['Описываю топологию SpaceWire и Ethernet.', 'Разбираю передачу пакетов и wormhole routing.', 'Анализирую условия возникновения deadlock.', 'Проверяю распределение и конфликты временных слотов.'],
-      plain: 'Показываю, как сетевые узлы обмениваются пакетами через коммутатор и как распределение временных слотов влияет на передачу данных и возникновение конфликтов',
+      title: 'UMMS SOAP Reference',
+      subtitle: 'Исследование исторического SOAP-прокси',
+      url: 'https://umms-soap-reference.vercel.app/',
+      repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
+      illustration: 'soap',
+      intro: 'Справочник по операциям и типам исторического .NET SOAP-прокси UMMS на основе анализа доступного кода.',
+      tasks: [
+        'Разбираю операции и структуры данных сгенерированного прокси.',
+        'Отделяю подтверждённые элементы контракта от неподтверждённых предположений.',
+        'Фиксирую ограничения проведённого исследования.',
+        'Не выдаю локальную проверку клиента за вызов реального сервиса.',
+      ],
+      plain: 'Показываю, что действительно известно о SOAP-контракте и что ещё требует подтверждения.',
+      status: 'Открыть справочник',
     },
     {
       number: '06',
-      title: 'QuietGridLabs C4 Editor',
-      url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor',
-      subtitle: 'Редактор архитектурных схем C4',
-      illustration: 'ducks',
-      alt: 'Жёлтые LEGO-утята соединены линиями и стрелками, показывающими связи между элементами архитектуры',
-      intro: 'Визуальное построение архитектурных схем: размещение компонентов, описание связей и представление системы на уровнях C4.',
-      tasks: ['Размещаю элементы архитектуры как отдельные блоки.', 'Показываю связи и направления взаимодействия.', 'Использую уровни C4 для разных видов схем.', 'Делаю сложную структуру понятной с первого взгляда.'],
-      plain: 'Показываю, из каких элементов состоит система, за что они отвечают и как взаимодействуют друг с другом',
+      title: 'ППО «Территория» и АРМ «Дешифратор»',
+      subtitle: 'Исследование компонентов и локального приложения',
+      url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/',
+      repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
+      illustration: 'territory',
+      intro: 'Исследование структуры программного комплекса и отдельного рабочего места по доступным материалам и исходному коду.',
+      tasks: [
+        'Изучаю компоненты и границы подсистем.',
+        'Анализирую структуры данных и связи между объектами.',
+        'Исследую SOAP-интерфейсы и сценарии обмена.',
+        'Отдельно рассматриваю локальное приложение и его хранилище SQLite.',
+      ],
+      plain: 'Разделяю большую систему на понятные части и проверяю, чем подтверждается связь между ними.',
+      status: 'Открыть проект',
     },
     {
       number: '07',
-      title: 'UMMS SOAP Reference',
-      url: 'https://umms-soap-reference.vercel.app/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
-      subtitle: 'Как устроен исторический SOAP-интерфейс UMMS',
-      illustration: 'api-exchange',
-      alt: 'Схема обмена данными между SOAP-клиентом и сервисом',
-      intro: 'Исследую исторический .NET SOAP-прокси UMMS, разбираю доступные операции и оформляю подтверждённые сведения в отдельный справочник',
-      tasks: ['Разобрала девять операций SOAP-клиента в сгенерированном прокси', 'Подтвердила наличие отдельной операции getCountryDictionary и типа dictionary', 'Отделила поля-маркеры моделей от самостоятельно подтверждённых справочников', 'Проверила компиляцию и создание клиента на .NET 8 с локальным тестовым endpoint. Вызов реального сервиса UMMS не подтверждён'],
-      plain: 'Показываю, какие операции SOAP обнаружены, что известно об их контрактах и какие сведения пока не подтверждены',
+      title: 'Oracle Global11: модель данных',
+      subtitle: 'Структура базы и словарь данных',
+      url: 'https://ekatmoz88-alt.github.io/global11-demo-data-platform/',
+      repoUrl: 'https://github.com/ekatmoz88-alt/global11-demo-data-platform',
+      illustration: 'data',
+      intro: 'Материалы по структуре модели данных Oracle, таблицам, связям и представлению данных.',
+      tasks: [
+        'Изучаю структуру объектов базы данных.',
+        'Описываю таблицы и связи между ними.',
+        'Систематизирую сведения в словаре данных.',
+        'Рассматриваю структуру данных, используемую для OLAP.',
+      ],
+      plain: 'Создаю понятную карту данных: какие объекты существуют и как они связаны.',
+      status: 'Открыть проект',
     },
     {
       number: '08',
-      title: 'Agentic AI Workbench: мультиагентный прототип',
-      repoUrl: 'https://github.com/ekatmoz88-alt/agentic-ai-workbench',
-      subtitle: 'Последовательная работа специализированных ИИ-агентов',
-      illustration: 'agent-workbench',
-      alt: 'LEGO-блоки Analyst, Architect, Developer, Technical Writer и QA соединены в команду AI-агентов',
-      intro: 'Прототип объединяет пять специализированных агентов для анализа задачи, проектирования решения, подготовки плана, документации и проверки.',
-      tasks: ['Реализованы пять специализированных агентов: Analyst, Architect, Developer, Technical Writer и QA', 'Поддерживаются детерминированный демонстрационный режим, локальная модель Ollama и удалённые LLM API', 'Типизированные результаты передаются между этапами рабочего процесса', 'AI Evaluation Lab оценивает ответы на тестовые задания. Автоматическая оценка помогает выявлять проблемы, но не заменяет ручную проверку'],
-      plain: 'Это работающий прототип команды ИИ-агентов. Он последовательно выполняет этапы задачи и проверяет подготовленные результаты',
-      status: 'Прототип реализован · в разработке',
+      title: 'QuietGridLabs C4 Editor',
+      subtitle: 'Редактор архитектурных схем',
+      url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
+      repoUrl: 'https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor',
+      illustration: 'c4',
+      intro: 'Инструмент для визуального представления компонентов системы и связей между ними на уровнях C4.',
+      tasks: [
+        'Размещаю элементы системы на схеме.',
+        'Показываю связи и направления взаимодействия.',
+        'Разделяю представление системы по уровням C4.',
+        'Использую схемы для объяснения структуры.',
+      ],
+      plain: 'Помогаю увидеть систему целиком и понять, как её части связаны между собой.',
+      status: 'Открыть редактор',
     },
     {
       number: '09',
-      title: 'Film Optics Analyzer: анализ оптики плёнок',
-      url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
-      repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
-      urlLabel: 'Скачать программу (v1.0.0)',
-      subtitle: 'Расчёт оптических характеристик многослойных тонких плёнок',
-      illustration: 'optics',
-      alt: 'Свет проходит через несколько тонких оптических слоёв',
-      intro: 'Бесплатное open-source Python-приложение (MIT) для расчёта оптических характеристик многослойных тонкоплёночных структур. Проект включает обработку файлов FilmMgr и настольное графическое приложение.',
-      tasks: ['Читаю и разбираю файлы проектов FilmMgr в формате .dan', 'Рассчитываю спектральные коэффициенты отражения R, пропускания T и поглощения A', 'Сравниваю результаты с контрольным примером для регрессионной проверки', 'Публикую Python-дистрибутивы и отдельные сборки GUI для Linux и Windows.'],
-      plain: 'Программа рассчитывает, какая часть света отражается от многослойной структуры, проходит через неё и поглощается в её слоях.',
+      title: 'Сетевая документация и планирование',
+      subtitle: 'Топология, передача пакетов и временные слоты',
+      url: 'https://ekatmoz88-alt.github.io/network-schedule-docs/',
+      repoUrl: 'https://github.com/ekatmoz88-alt/network-schedule-docs',
+      illustration: 'network',
+      intro: 'Технические материалы по сетевой топологии, передаче пакетов и планированию обмена.',
+      tasks: [
+        'Описываю топологию SpaceWire и Ethernet.',
+        'Разбираю передачу пакетов и wormhole routing.',
+        'Исследую условия возникновения deadlock.',
+        'Рассматриваю распределение временных слотов и конфликты.',
+      ],
+      plain: 'Объясняю, как сообщения проходят через сеть и почему при планировании важен порядок передачи.',
+      status: 'Открыть документацию',
     },
     {
       number: '10',
-      title: 'AI Claim Verification',
-      repoUrl: 'https://github.com/ekatmoz88-alt/ai-claim-verification',
-      subtitle: 'Проверка технических утверждений, созданных ИИ',
-      illustration: 'claim-verification',
-      alt: 'LEGO-схема: утверждение ИИ проверяется по коду, конфигурации и CI, затем проходит контроль публикации',
-      intro: 'Инструмент проверяет технические утверждения, созданные ИИ, и оценивает, достаточно ли у них подтверждений в исходных материалах проекта.',
-      tasks: ['Проверяю утверждения по исходному коду, конфигурации и результатам CI.', 'Сопоставляю каждое утверждение с конкретными доказательствами.', 'Использую детерминированные правила оценки доказательств.', 'Контролирую, можно ли допустить результат к публикации.'],
-      plain: 'ИИ предлагает утверждение и доказательства, а итоговую оценку и решение о публикации принимает проверяющий механизм.',
-      status: 'Инструмент проверки · репозиторий GitHub',
-    }
+      title: 'Film Optics Analyzer',
+      subtitle: 'Расчёт оптических характеристик тонких плёнок',
+      url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
+      repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
+      illustration: 'optics',
+      intro: 'Python-приложение с открытым исходным кодом по лицензии MIT для расчёта характеристик многослойных тонкоплёночных структур.',
+      tasks: [
+        'Обрабатываю файлы проектов FilmMgr в формате .dan.',
+        'Рассчитываю спектральные коэффициенты отражения, пропускания и поглощения.',
+        'Сверяю результаты с контрольными примерами.',
+        'Подготавливаю Python-дистрибутив и графическое приложение.',
+      ],
+      plain: 'Программа рассчитывает, какая часть света отражается, проходит через структуру и поглощается в её слоях.',
+      status: 'Скачать релиз v1.0.0',
+    },
   ],
   en: [
     {
       number: '01',
-      title: 'API Documentation & Integration Analysis',
-      url: 'https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/api-docs-portfolio-v2',
-      subtitle: 'How separate parts exchange information',
-      illustration: 'api-exchange',
-      alt: 'Two LEGO sets connected to exchange parts',
-      intro: 'Imagine two LEGO sets: a car and a robot. To make them work together, you need to understand how their parts connect and how information is exchanged.',
-      tasks: ['Describe API interaction rules.', 'Review request and response structures.', 'Work with PostgreSQL data.', 'Document information-exchange scenarios.'],
-      plain: 'I explain how to connect two applications so they can exchange data correctly.',
+      title: 'AI Claim Verification',
+      subtitle: 'Verifying AI-generated technical claims',
+      repoUrl: 'https://github.com/ekatmoz88-alt/ai-claim-verification',
+      illustration: 'verify',
+      intro: 'A tool that checks whether AI-generated technical claims are supported by project evidence.',
+      tasks: [
+        'Compare claims with source code, configuration, and CI results.',
+        'Link each claim to concrete evidence.',
+        'Apply deterministic evidence-evaluation rules.',
+        'Let the verification logic, not the language model, determine publication status.',
+      ],
+      plain: 'AI proposes a claim and evidence. The verification logic determines the final status.',
+      status: 'Project repository',
     },
     {
       number: '02',
-      title: 'Oracle Global11',
-      url: 'https://ekatmoz88-alt.github.io/global11-demo-data-platform/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/global11-demo-data-platform',
-      subtitle: 'Sorting out a large box of LEGO',
-      illustration: 'data-organizer',
-      alt: 'LEGO bricks sorted in an organizer',
-      intro: 'A large collection of pieces needs to be sorted and organized: identify what is available, what each piece is for, and how the pieces relate.',
-      tasks: ['Explore the Oracle database structure.', 'Document tables and relationships.', 'Build a data dictionary.', 'Analyze data structures for OLAP.'],
-      plain: 'I create a data catalogue that explains what the database contains and how its elements are related.',
+      title: 'Agentic AI Workbench',
+      subtitle: 'Inspecting multi-agent workflows',
+      repoUrl: 'https://github.com/ekatmoz88-alt/agentic-ai-workbench',
+      illustration: 'agents',
+      intro: 'A workflow prototype in which specialized agents process a task in sequence and pass results between stages.',
+      tasks: [
+        'Separate work across Analyst, Architect, Developer, Technical Writer, and QA agents.',
+        'Pass typed artifacts between workflow stages.',
+        'Support demo mode, local Ollama, and remote LLM APIs.',
+        'Use tests and the AI Evaluation Lab; automated evaluation does not replace manual review.',
+      ],
+      plain: 'I inspect the full task path, from input to the final result, not just one AI response.',
+      status: 'Prototype implemented · ongoing development',
     },
     {
       number: '03',
-      title: 'PPO Territory & ARM Deshifrator',
-      url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
-      subtitle: 'How a large system is structured',
-      illustration: 'territory-city',
-      alt: 'Connected LEGO city with buildings and roads',
-      intro: 'A large LEGO city consists of buildings, roads, stations, and connected districts. The PPO Territory system and the standalone ARM Deshifrator have distinct responsibilities and runtime boundaries while exchanging data under defined rules.',
-      tasks: ['Define subsystem responsibilities and runtime boundaries.', 'Analyze component relationships and exchange formats.', 'Investigate database structures and table dictionaries.', 'Document system interactions and SOAP interfaces.', 'Separately analyze ARM Deshifrator: its features, local storage, and dossier workflows.'],
-      plain: 'I show how the PPO Territory system is structured, how its components interact, and how the standalone ARM Deshifrator works.',
+      title: 'Software Architecture Investigation',
+      subtitle: 'Components, relationships, and source-code evidence',
+      url: './architecture-case-studies.html',
+      illustration: 'architecture',
+      intro: 'Investigation of existing software systems, from source-code review to evidence-based architecture descriptions.',
+      tasks: [
+        'Identify system components and boundaries.',
+        'Trace relationships and interaction flows.',
+        'Compare architecture diagrams with source code.',
+        'Separate verified facts from assumptions.',
+      ],
+      plain: 'A diagram should describe the real system, not just look convincing.',
+      status: 'Open case studies',
     },
     {
       number: '04',
-      title: 'Architecture Case Studies',
-      url: './architecture-case-studies.html',
-      subtitle: 'Studying completed structures',
-      illustration: 'architecture-models',
-      alt: 'Several LEGO architecture models',
-      intro: 'Several completed LEGO models — a house, a bridge, a car and a tower. Each can be examined to understand its structure and design principles.',
-      tasks: ['Study software system structures.', 'Analyze relationships between components.', 'Create architecture diagrams.', 'Describe how systems work.'],
-      plain: 'I examine existing system architectures and show how they are structured.',
+      title: 'API Documentation & Integration Analysis',
+      subtitle: 'REST, SOAP, and data exchange',
+      url: 'https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/',
+      repoUrl: 'https://github.com/ekatmoz88-alt/api-docs-portfolio-v2',
+      illustration: 'api',
+      intro: 'Examples of API contract documentation and descriptions of interactions between software systems.',
+      tasks: [
+        'Describe API purpose and operations.',
+        'Review request and response structures.',
+        'Use OpenAPI and Swagger to represent REST contracts.',
+        'Document data formats and exchange scenarios.',
+      ],
+      plain: 'Documentation explains what one system sends to another and what it receives in return.',
+      status: 'Open documentation portfolio',
     },
     {
       number: '05',
-      title: 'Network Schedule & Technical Documentation',
-      url: 'https://ekatmoz88-alt.github.io/network-schedule-docs/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/network-schedule-docs',
-      subtitle: 'Build a network. Connect the computers. Deliver the messages.',
-      illustration: 'network',
-      alt: 'LEGO network: nodes connected through channels to a central switch, with packets in transit',
-      intro: 'Imagine a LEGO city where computers are little houses, cables are roads, and messages are tiny cars. I show how to connect the parts of the network and guide messages so they reach the right place without getting in each other’s way.',
-      tasks: ['Document SpaceWire and Ethernet topology.', 'Explain packet transfer and wormhole routing.', 'Analyze conditions that can cause deadlock.', 'Review time-slot allocation and conflicts.'],
-      plain: 'I show how network nodes exchange packets through a switch and how scheduling helps prevent blocking.',
+      title: 'UMMS SOAP Reference',
+      subtitle: 'Investigating a legacy SOAP proxy',
+      url: 'https://umms-soap-reference.vercel.app/',
+      repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
+      illustration: 'soap',
+      intro: 'A reference to operations and types found in the historical UMMS .NET SOAP proxy, based on available source code.',
+      tasks: [
+        'Inspect operations and data structures in the generated proxy.',
+        'Separate confirmed contract elements from unverified assumptions.',
+        'Record the limits of the investigation.',
+        'Do not present local client validation as a call to the live service.',
+      ],
+      plain: 'The reference shows what is known about the SOAP contract and what still needs confirmation.',
+      status: 'Open reference',
     },
     {
       number: '06',
-      title: 'QuietGridLabs C4 Editor',
-      url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor',
-      subtitle: 'How ducklings help visualize system relationships',
-      illustration: 'ducks',
-      alt: 'Yellow LEGO ducklings connected by lines and arrows that show architecture relationships',
-      intro: 'Imagine each duckling as one part of a system. Each has its own role, but the parts are connected: one passes information to another, and together they perform a larger task.',
-      tasks: ['Place architecture elements as separate building blocks.', 'Show relationships and directions of interaction.', 'Use C4 levels for different diagram views.', 'Make complex structures easy to understand at a glance.'],
-      plain: 'I show which parts make up a system, what each part does, and how they work together.',
+      title: 'Territory System & Deshifrator Workstation',
+      subtitle: 'Investigating system components and a local application',
+      url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/',
+      repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
+      illustration: 'territory',
+      intro: 'An investigation of a software system and a separate workstation application, based on available materials and source code.',
+      tasks: [
+        'Inspect components and subsystem boundaries.',
+        'Analyze data structures and object relationships.',
+        'Investigate SOAP interfaces and exchange scenarios.',
+        'Review the local application and its SQLite storage separately.',
+      ],
+      plain: 'I break a large system into understandable parts and check the evidence for their relationships.',
+      status: 'Open project',
     },
     {
       number: '07',
-      title: 'UMMS SOAP Reference',
-      url: 'https://umms-soap-reference.vercel.app/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
-      subtitle: 'Understanding a legacy SOAP interface',
-      illustration: 'api-exchange',
-      alt: 'Diagram of data exchange between a SOAP client and service',
-      intro: 'I investigate the legacy UMMS .NET SOAP client proxy, map its available operations, and document the findings in a focused reference catalogue.',
-      tasks: ['Reviewed 9 SOAP operations in the generated proxy.', 'Confirmed the getCountryDictionary operation and dictionary type.', 'Separated model fields from independently confirmed dictionaries.', 'Verified .NET 8 client compilation and instantiation against a local test endpoint; a live UMMS call remains unverified.'],
-      plain: 'I explain which SOAP operations were identified, what their contracts reveal, and which details remain unverified.',
+      title: 'Oracle Global11: Data Model',
+      subtitle: 'Database structure and data dictionary',
+      url: 'https://ekatmoz88-alt.github.io/global11-demo-data-platform/',
+      repoUrl: 'https://github.com/ekatmoz88-alt/global11-demo-data-platform',
+      illustration: 'data',
+      intro: 'Materials describing an Oracle data model, its tables, relationships, and data representation.',
+      tasks: [
+        'Explore database objects.',
+        'Describe tables and their relationships.',
+        'Organize information in a data dictionary.',
+        'Review data structures used for OLAP.',
+      ],
+      plain: 'I create a data map that explains which objects exist and how they are connected.',
+      status: 'Open project',
     },
     {
       number: '08',
-      title: 'Agentic AI Workbench',
-      repoUrl: 'https://github.com/ekatmoz88-alt/agentic-ai-workbench',
-      subtitle: 'How to build a LEGO team of robots that work together',
-      illustration: 'agent-workbench',
-      alt: 'LEGO blocks representing Analyst, Architect, Developer, Technical Writer and QA agents',
-      intro: 'In a LEGO workshop, each robot handles one part of the job. Agentic AI Workbench coordinates five specialist agents that analyze a task, design a solution, prepare an implementation plan, write documentation and review the result.',
-      tasks: ['Implements five specialist agents: Analyst, Architect, Developer, Technical Writer and QA.', 'Supports deterministic demo, local Ollama and remote LLM API modes.', 'Passes typed workflow artifacts between agent stages.', 'Includes an AI Evaluation Lab; automated scores provide an initial assessment, not a replacement for human review.'],
-      plain: 'This is a working multi-agent prototype. It runs task stages in sequence and reviews the resulting outputs.',
-      status: 'Prototype implemented · in development',
+      title: 'QuietGridLabs C4 Editor',
+      subtitle: 'Architecture diagram editor',
+      url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
+      repoUrl: 'https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor',
+      illustration: 'c4',
+      intro: 'A tool for visualizing system components and their relationships through C4 levels.',
+      tasks: [
+        'Place system elements on a diagram.',
+        'Show relationships and interaction directions.',
+        'Separate system views by C4 level.',
+        'Use diagrams to explain system structure.',
+      ],
+      plain: 'I make it easier to see a system as a whole and understand how its parts are connected.',
+      status: 'Open editor',
     },
     {
       number: '09',
-      title: 'Film Optics Analyzer',
-      url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
-      repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
-      urlLabel: 'Download app (v1.0.0)',
-      subtitle: 'Optical analysis of multilayer thin films',
-      illustration: 'optics',
-      alt: 'Light passing through several thin optical layers',
-      intro: 'A free, open-source Python application (MIT) for calculating the optical properties of multilayer thin-film structures. The project includes FilmMgr file support and a desktop graphical application.',
-      tasks: ['Parse FilmMgr project files in the .dan format.', 'Calculate spectral reflectance (R), transmittance (T), and absorptance (A).', 'Compare results against a reference case for regression testing.', 'Publish Python distributions and standalone GUI builds for Linux and Windows.'],
-      plain: 'The application calculates how light is reflected, transmitted, and absorbed by thin-film layers.',
+      title: 'Network Documentation & Scheduling',
+      subtitle: 'Topology, packet transfer, and time slots',
+      url: 'https://ekatmoz88-alt.github.io/network-schedule-docs/',
+      repoUrl: 'https://github.com/ekatmoz88-alt/network-schedule-docs',
+      illustration: 'network',
+      intro: 'Technical materials on network topology, packet transfer, and communication scheduling.',
+      tasks: [
+        'Document SpaceWire and Ethernet topology.',
+        'Review packet transfer and wormhole routing.',
+        'Investigate conditions that can cause deadlock.',
+        'Review time-slot allocation and conflicts.',
+      ],
+      plain: 'I explain how messages travel through a network and why transmission order matters.',
+      status: 'Open documentation',
     },
     {
       number: '10',
-      title: 'AI Claim Verification',
-      repoUrl: 'https://github.com/ekatmoz88-alt/ai-claim-verification',
-      subtitle: 'Verification of AI-generated technical claims',
-      illustration: 'claim-verification',
-      alt: 'LEGO diagram: an AI claim is checked against code, configuration and CI before publication',
-      intro: 'A tool for checking technical claims generated by AI and evaluating whether project source materials provide enough supporting evidence.',
-      tasks: ['Check claims against source code, configuration and CI results.', 'Match each claim with specific supporting evidence.', 'Apply deterministic evidence-evaluation rules.', 'Control whether the result is allowed to be published.'],
-      plain: 'AI may propose a claim and supporting evidence, but the verification engine makes the final assessment and publication decision.',
-      status: 'Verification tool · GitHub repository',
-    }
+      title: 'Film Optics Analyzer',
+      subtitle: 'Thin-film optical calculations',
+      url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
+      repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
+      illustration: 'optics',
+      intro: 'An MIT-licensed open-source Python application for calculating optical properties of multilayer thin-film structures.',
+      tasks: [
+        'Process FilmMgr project files in .dan format.',
+        'Calculate spectral reflectance, transmittance, and absorption.',
+        'Compare results with reference examples.',
+        'Provide a Python distribution and a graphical application.',
+      ],
+      plain: 'The program calculates how much light is reflected, transmitted, and absorbed by the layers.',
+      status: 'Download release v1.0.0',
+    },
   ],
 };
 
 const COPY = {
   ru: {
-    eyebrow: 'ПОРТФОЛИО · ИССЛЕДОВАНИЕ · ПРОВЕРКА ДОКУМЕНТАЦИИ',
-    title: 'Исследую системы. Проверяю документацию и схемы.',
-    intro: 'Настраиваю инструкции для ИИ-агентов, исследую исходный код и проверяю созданную ИИ документацию и схемы на соответствие реальной логике программ.',
-    section: 'Практические проекты',
-
-    note: 'В карточках — содержание проектов и выполненные технические задачи.',
-    tasks: 'Что сделано в проекте',
-    plain: 'Кратко',
-    closingTitle: 'Подход к работе',
-    closing: 'Поставить задачу → исследовать исходные материалы → проверить логику и связи → сопоставить результат с фактами → исправить ошибки → задокументировать подтверждённый результат.',
+    eyebrow: 'ПОРТФОЛИО · ИССЛЕДОВАНИЕ И ПРОВЕРКА',
+    title: 'От технической документации — к проверке AI-workflow',
+    intro: 'Исследую программные системы, проверяю AI-сгенерированные утверждения, документацию и схемы по исходному коду и другим доступным доказательствам.',
+    projects: 'Проекты и практические исследования',
+    count: 'От проверки отдельных утверждений до анализа целого рабочего процесса',
+    tasks: 'Что сделано и проверено',
+    plain: 'Простыми словами',
+    open: 'Открыть проект',
+    repository: 'Репозиторий GitHub',
+    closingTitle: 'Главный принцип работы',
+    closing: 'Не принимать правдоподобный ответ за доказанный факт. Сверять результат с источниками, показывать ограничения и не заполнять пробелы догадками.',
+    live: 'Открыть проект',
   },
   en: {
-    eyebrow: 'PORTFOLIO · SYSTEMS ANALYSIS · TECHNICAL WRITING',
-    title: 'I investigate systems and explain how they work.',
-    intro: 'I analyze software, APIs, integrations and databases. I examine component relationships, reconstruct missing documentation and turn technical information into clear diagrams and instructions.',
-    section: '10 projects — one approach',
-
-    note: 'LEGO is a visual metaphor. The descriptions below reflect the actual project work.',
-    tasks: 'What I do in each project',
+    eyebrow: 'PORTFOLIO · INVESTIGATION & VALIDATION',
+    title: 'From technical documentation to AI workflow validation',
+    intro: 'I investigate software systems and validate AI-generated claims, documentation, and diagrams against source code and other available evidence.',
+    projects: 'Projects and practical investigations',
+    count: 'From individual claim checks to end-to-end workflow analysis',
+    tasks: 'Work completed and checked',
     plain: 'In simple terms',
-    closingTitle: 'What connects these projects',
-    closing: 'Identify system elements → understand each element’s purpose → map relationships → verify behavior → document the result. I investigate how systems are built, analyze their components and connections, verify how they work and create documentation that helps other specialists understand, maintain and extend the software.',
+    open: 'Open project',
+    repository: 'GitHub repository',
+    closingTitle: 'Working principle',
+    closing: 'Do not treat a plausible answer as a proven fact. Check results against sources, state limitations, and never fill evidence gaps with guesses.',
+    live: 'Open project',
   },
 };
+
+function ProjectIllustration({ type, alt }) {
+  const blocks = {
+    verify: ['AI CLAIM', 'SOURCE', 'RULES', 'RESULT'],
+    agents: ['ANALYST', 'ARCHITECT', 'WRITER', 'QA'],
+    architecture: ['CODE', 'COMPONENTS', 'RELATIONS', 'DIAGRAM'],
+    api: ['CLIENT', 'API', 'SERVICE', 'DATA'],
+    soap: ['CLIENT', 'WSDL', 'SOAP', 'TYPES'],
+    territory: ['SYSTEM', 'MODULES', 'WORKSTATION', 'DATA'],
+    data: ['TABLES', 'KEYS', 'RELATIONS', 'CATALOG'],
+    c4: ['CONTEXT', 'CONTAINER', 'COMPONENT', 'CODE'],
+    network: ['NODE A', 'SWITCH', 'NODE B', 'PACKETS'],
+    optics: ['LAYER 1', 'LAYER 2', 'LAYER 3', 'LIGHT'],
+  };
+  const labels = blocks[type] || blocks.architecture;
+
+  return (
+    <svg viewBox="0 0 640 360" role="img" aria-label={alt}>
+      <defs>
+        <linearGradient id="showcase-bg" x2="0" y2="1">
+          <stop offset="0" stopColor="#f8f4ec" />
+          <stop offset="1" stopColor="#e6edf0" />
+        </linearGradient>
+      </defs>
+      <rect width="640" height="360" fill="url(#showcase-bg)" />
+      <path d="M110 180 H530" stroke="#9aa9ad" strokeWidth="9" strokeLinecap="round" />
+      {labels.map((label, index) => {
+        const x = 42 + index * 150;
+        const colors = ['#b65e45', '#397a91', '#668c70', '#c18b3b'];
+        return (
+          <g key={label}>
+            <rect x={x} y="112" width="126" height="136" rx="12" fill={colors[index]} stroke="#263746" strokeWidth="3" />
+            <rect x={x + 14} y="96" width="28" height="20" rx="7" fill={colors[index]} stroke="#263746" strokeWidth="2" />
+            <rect x={x + 84} y="96" width="28" height="20" rx="7" fill={colors[index]} stroke="#263746" strokeWidth="2" />
+            <text x={x + 63} y="187" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="800">{label}</text>
+            <circle cx={x + 63} cy="222" r="5" fill="#fff" opacity=".8" />
+          </g>
+        );
+      })}
+      <text x="320" y="48" textAnchor="middle" fill="#344653" fontSize="14" fontWeight="900" letterSpacing="2">
+        INVESTIGATE · TRACE · VERIFY
+      </text>
+    </svg>
+  );
+}
 
 export default function PortfolioShowcase() {
   const [language, setLanguage] = useState('ru');
   const copy = COPY[language];
+  const projects = PROJECTS[language];
 
   return (
     <section className="lego-portfolio" aria-labelledby="lego-portfolio-title">
@@ -287,294 +431,32 @@ export default function PortfolioShowcase() {
           <h2 id="lego-portfolio-title">{copy.title}</h2>
           <p className="lego-intro">{copy.intro}</p>
         </div>
-        <div className="lego-language-switch" aria-label="Язык портфолио"><span>Русский</span></div>
+        <div className="lego-language-switch" role="group" aria-label="Portfolio language">
+          <button type="button" className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => setLanguage('ru')}>RU</button>
+          <button type="button" className={language === 'en' ? 'active' : ''} aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</button>
+        </div>
       </div>
 
       <div className="lego-section-title">
-        <h3>{copy.section}</h3>
-        <p>{copy.note}</p>
+        <h3>{copy.projects}</h3>
+        <p>{copy.count}</p>
       </div>
 
       <div className="lego-project-grid">
-        {PROJECTS[language].map((project) => (
-          <article
-            className={project.action ? 'lego-project-card is-action' : project.url ? 'lego-project-card' : 'lego-project-card is-concept'}
-            key={project.number}
-            tabIndex={project.url ? 0 : -1}
-            role={project.url ? 'link' : undefined}
-            aria-label={project.url ? `Open live project: ${project.title}` : project.title}
-
-            onClick={(event) => {
-              if (!project.url || event.target.closest('a, button')) return;
-              window.open(project.url, '_blank', 'noopener,noreferrer');
-            }}
-            onKeyDown={(event) => {
-              if (!project.url || event.target !== event.currentTarget) return;
-              if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                window.open(project.url, '_blank', 'noopener,noreferrer');
-              }
-            }}
-          >
+        {projects.map((project) => (
+          <article className="lego-project-card" key={project.number}>
             <div className="lego-project-image">
-              {project.illustration === 'optical-coating' ? (
-                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
-                  <defs>
-                    <pattern id="optical-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#d5c9b9" /></pattern>
-                    <linearGradient id="optical-bg" x2="0" y2="1"><stop offset="0" stopColor="#f4f8ff"/><stop offset="1" stopColor="#dce8f4"/></linearGradient>
-                  </defs>
-                  <rect width="640" height="360" fill="url(#optical-bg)"/>
-                  <rect width="640" height="360" fill="url(#optical-grid)"/>
-                  <path d="M75 85 L210 155" stroke="#f4b942" strokeWidth="9" strokeLinecap="round"/>
-                  <path d="M75 85 L210 155" stroke="#fff1b8" strokeWidth="3" strokeLinecap="round"/>
-                  <path d="M210 155 L330 155 L430 95" fill="none" stroke="#e6a23c" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M210 155 L330 155 L430 95" fill="none" stroke="#fff2c6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  <g stroke="#35465c" strokeWidth="2">
-                    <rect x="95" y="235" width="450" height="58" rx="8" fill="#526b83"/>
-                    <rect x="125" y="208" width="390" height="27" rx="5" fill="#e0a52e"/>
-                    <rect x="155" y="180" width="330" height="28" rx="5" fill="#2f9b83"/>
-                    <rect x="185" y="151" width="270" height="29" rx="5" fill="#3978c6"/>
-                    <g fill="#f7d36b" stroke="#9d7421">
-                      <circle cx="150" cy="208" r="7"/><circle cx="195" cy="208" r="7"/><circle cx="240" cy="208" r="7"/><circle cx="285" cy="208" r="7"/><circle cx="330" cy="208" r="7"/><circle cx="375" cy="208" r="7"/><circle cx="420" cy="208" r="7"/><circle cx="465" cy="208" r="7"/>
-                    </g>
-                    <g fill="#65c6ae" stroke="#267b69">
-                      <circle cx="185" cy="180" r="7"/><circle cx="230" cy="180" r="7"/><circle cx="275" cy="180" r="7"/><circle cx="320" cy="180" r="7"/><circle cx="365" cy="180" r="7"/><circle cx="410" cy="180" r="7"/>
-                    </g>
-                    <g fill="#8bb8f0" stroke="#3268a8">
-                      <circle cx="215" cy="151" r="7"/><circle cx="260" cy="151" r="7"/><circle cx="305" cy="151" r="7"/><circle cx="350" cy="151" r="7"/><circle cx="395" cy="151" r="7"/>
-                    </g>
-                  </g>
-                  <g fill="#26394d" fontSize="13" fontWeight="900">
-                    <text x="320" y="324" textAnchor="middle">SUBSTRATE · LAYER 1 · LAYER 2 · LAYER 3</text>
-                    <text x="320" y="35" textAnchor="middle" letterSpacing="1">THIN-FILM OPTICAL COATING</text>
-                  </g>
-                  <path d="M450 95 L490 65" stroke="#e6a23c" strokeWidth="3" strokeDasharray="6 5"/>
-                  <path d="M490 65 L510 67 L500 83" fill="none" stroke="#e6a23c" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              ) : project.illustration === 'claim-verification' ? (
-                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
-                  <rect width="640" height="360" fill="#eef3f8"/>
-                  <g stroke="#34495e" strokeWidth="3">
-                    <rect x="205" y="28" width="230" height="72" rx="12" fill="#394f83"/>
-                    <rect x="225" y="15" width="42" height="18" rx="7" fill="#6f86bd"/><rect x="373" y="15" width="42" height="18" rx="7" fill="#6f86bd"/>
-                    <text x="320" y="72" textAnchor="middle" fill="#fff" stroke="none" fontSize="18" fontWeight="900">AI CLAIM</text>
-                    <path d="M320 100 V145 M110 145 H530 M110 145 V190 M320 145 V190 M530 145 V190" fill="none" stroke="#546e7a" strokeWidth="7" strokeLinecap="round"/>
-                    <g transform="translate(30 190)">
-                      <rect width="160" height="92" rx="10" fill="#287c69"/><rect x="15" y="-12" width="34" height="17" rx="6" fill="#59aa91"/><rect x="111" y="-12" width="34" height="17" rx="6" fill="#59aa91"/>
-                      <text x="80" y="52" textAnchor="middle" fill="#fff" stroke="none" fontSize="17" fontWeight="900">SOURCE</text>
-                      <text x="80" y="73" textAnchor="middle" fill="#e1f3ed" stroke="none" fontSize="11">CODE</text>
-                    </g>
-                    <g transform="translate(240 190)">
-                      <rect width="160" height="92" rx="10" fill="#d69a2d"/><rect x="15" y="-12" width="34" height="17" rx="6" fill="#efc45d"/><rect x="111" y="-12" width="34" height="17" rx="6" fill="#efc45d"/>
-                      <text x="80" y="52" textAnchor="middle" fill="#382b12" stroke="none" fontSize="16" fontWeight="900">CONFIG</text>
-                      <text x="80" y="73" textAnchor="middle" fill="#382b12" stroke="none" fontSize="11">EVIDENCE</text>
-                    </g>
-                    <g transform="translate(450 190)">
-                      <rect width="160" height="92" rx="10" fill="#6c5a9e"/><rect x="15" y="-12" width="34" height="17" rx="6" fill="#9787c2"/><rect x="111" y="-12" width="34" height="17" rx="6" fill="#9787c2"/>
-                      <text x="80" y="52" textAnchor="middle" fill="#fff" stroke="none" fontSize="17" fontWeight="900">CI</text>
-                      <text x="80" y="73" textAnchor="middle" fill="#eee9fa" stroke="none" fontSize="11">RESULTS</text>
-                    </g>
-                    <path d="M110 282 V310 H530 V282 M320 310 V326" fill="none" stroke="#546e7a" strokeWidth="7" strokeLinecap="round"/>
-                    <rect x="205" y="326" width="230" height="27" rx="8" fill="#263f75" stroke="#34495e"/>
-                    <text x="320" y="345" textAnchor="middle" fill="#fff" stroke="none" fontSize="12" fontWeight="900">PUBLICATION GATE</text>
-                  </g>
-                </svg>
-              ) : project.illustration === 'agent-workbench' ? (
-                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
-                  <rect width="640" height="360" fill="#eaf0fb"/>
-                  <path d="M320 135 L320 185 M155 185 L485 185 M155 185 L155 225 M320 185 L320 225 M485 185 L485 225" fill="none" stroke="#455a78" strokeWidth="8" strokeLinecap="round"/>
-                  <g stroke="#243b63" strokeWidth="3">
-                    <rect x="220" y="35" width="200" height="92" rx="12" fill="#263f75"/>
-                    <rect x="238" y="20" width="38" height="20" rx="8" fill="#4d72b8"/><rect x="364" y="20" width="38" height="20" rx="8" fill="#4d72b8"/>
-                    <circle cx="280" cy="72" r="8" fill="#f7d66b" stroke="none"/><circle cx="320" cy="72" r="8" fill="#f7d66b" stroke="none"/><circle cx="360" cy="72" r="8" fill="#f7d66b" stroke="none"/>
-                    <text x="320" y="108" textAnchor="middle" fill="#fff" stroke="none" fontSize="18" fontWeight="900">AI AGENT</text>
-                    <g transform="translate(55 225)"><rect width="200" height="100" rx="10" fill="#e2a52c"/><rect x="15" y="-13" width="35" height="18" rx="7" fill="#f2c65a"/><rect x="150" y="-13" width="35" height="18" rx="7" fill="#f2c65a"/><text x="100" y="58" textAnchor="middle" fill="#382b12" stroke="none" fontSize="18" fontWeight="900">PLANNER</text></g>
-                    <g transform="translate(220 225)"><rect width="200" height="100" rx="10" fill="#268b73"/><rect x="15" y="-13" width="35" height="18" rx="7" fill="#54b69d"/><rect x="150" y="-13" width="35" height="18" rx="7" fill="#54b69d"/><text x="100" y="58" textAnchor="middle" fill="#fff" stroke="none" fontSize="18" fontWeight="900">TOOLS</text></g>
-                    <g transform="translate(385 225)"><rect width="200" height="100" rx="10" fill="#8a56a8"/><rect x="15" y="-13" width="35" height="18" rx="7" fill="#b184c9"/><rect x="150" y="-13" width="35" height="18" rx="7" fill="#b184c9"/><text x="100" y="58" textAnchor="middle" fill="#fff" stroke="none" fontSize="18" fontWeight="900">VERIFY + MEMORY</text></g>
-                  </g>
-                  <text x="320" y="345" textAnchor="middle" fill="#34445f" fontSize="12" fontWeight="900" letterSpacing="1">AGENTIC WORKFLOW · PLAN · ACT · VERIFY</text>
-                </svg>
-              ) : project.illustration === 'ducks' ? (
-                <svg className="lego-ducks-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
-                  <defs>
-                    <linearGradient id="duck-sky" x2="0" y2="1"><stop offset="0" stopColor="#fff8dc"/><stop offset="1" stopColor="#dff1ed"/></linearGradient>
-                    <filter id="duck-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="4" floodColor="#425b52" floodOpacity=".18"/></filter>
-                    <marker id="duck-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#527b83" strokeWidth="1.5"/></marker>
-                  </defs>
-                  <rect width="640" height="360" fill="url(#duck-sky)"/>
-                  <path d="M0 286 Q150 258 300 286 T640 280 V360 H0Z" fill="#b9dfce"/>
-                  <path d="M0 310 Q170 285 330 310 T640 302" fill="none" stroke="#8fc7b3" strokeWidth="3"/>
-                  <g fill="none" stroke="#527b83" strokeWidth="4" strokeDasharray="7 7" markerEnd="url(#duck-arrow)">
-                    <path d="M170 125 Q245 48 300 118"/>
-                    <path d="M350 120 Q430 60 485 128"/>
-                    <path d="M470 175 Q420 250 350 230"/>
-                    <path d="M290 232 Q205 270 145 190"/>
-                    <path d="M170 150 Q300 185 470 150" strokeDasharray="3 8" opacity=".65"/>
-                  </g>
-                  <g filter="url(#duck-shadow)">
-                    <g transform="translate(82 94)">
-                      <rect x="10" y="58" width="112" height="68" rx="22" fill="#f7c928" stroke="#c99513" strokeWidth="3"/>
-                      <rect x="23" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/><rect x="83" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/>
-                      <ellipse cx="70" cy="57" rx="43" ry="38" fill="#ffda3e" stroke="#c99513" strokeWidth="3"/>
-                      <circle cx="56" cy="51" r="4" fill="#3c423b"/><circle cx="84" cy="51" r="4" fill="#3c423b"/>
-                      <path d="M65 65 L95 70 L65 78 Q58 72 65 65Z" fill="#f28b28" stroke="#bd641d" strokeWidth="2"/>
-                      <text x="70" y="150" textAnchor="middle" fill="#45635b" fontSize="12" fontWeight="900">SERVICE A</text>
-                    </g>
-                    <g transform="translate(255 55)">
-                      <rect x="10" y="58" width="112" height="68" rx="22" fill="#f7c928" stroke="#c99513" strokeWidth="3"/>
-                      <rect x="23" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/><rect x="83" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/>
-                      <ellipse cx="70" cy="57" rx="43" ry="38" fill="#ffda3e" stroke="#c99513" strokeWidth="3"/>
-                      <circle cx="56" cy="51" r="4" fill="#3c423b"/><circle cx="84" cy="51" r="4" fill="#3c423b"/>
-                      <path d="M65 65 L95 70 L65 78 Q58 72 65 65Z" fill="#f28b28" stroke="#bd641d" strokeWidth="2"/>
-                      <text x="70" y="150" textAnchor="middle" fill="#45635b" fontSize="12" fontWeight="900">SERVICE B</text>
-                    </g>
-                    <g transform="translate(435 100)">
-                      <rect x="10" y="58" width="112" height="68" rx="22" fill="#f7c928" stroke="#c99513" strokeWidth="3"/>
-                      <rect x="23" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/><rect x="83" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/>
-                      <ellipse cx="70" cy="57" rx="43" ry="38" fill="#ffda3e" stroke="#c99513" strokeWidth="3"/>
-                      <circle cx="56" cy="51" r="4" fill="#3c423b"/><circle cx="84" cy="51" r="4" fill="#3c423b"/>
-                      <path d="M65 65 L95 70 L65 78 Q58 72 65 65Z" fill="#f28b28" stroke="#bd641d" strokeWidth="2"/>
-                      <text x="70" y="150" textAnchor="middle" fill="#45635b" fontSize="12" fontWeight="900">DATABASE</text>
-                    </g>
-                    <g transform="translate(255 205) scale(.82)">
-                      <rect x="10" y="58" width="112" height="68" rx="22" fill="#f7c928" stroke="#c99513" strokeWidth="3"/>
-                      <rect x="23" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/><rect x="83" y="45" width="24" height="19" rx="8" fill="#ffdf58" stroke="#c99513" strokeWidth="2"/>
-                      <ellipse cx="70" cy="57" rx="43" ry="38" fill="#ffda3e" stroke="#c99513" strokeWidth="3"/>
-                      <circle cx="56" cy="51" r="4" fill="#3c423b"/><circle cx="84" cy="51" r="4" fill="#3c423b"/>
-                      <path d="M65 65 L95 70 L65 78 Q58 72 65 65Z" fill="#f28b28" stroke="#bd641d" strokeWidth="2"/>
-                      <text x="70" y="150" textAnchor="middle" fill="#45635b" fontSize="12" fontWeight="900">API GATEWAY</text>
-                    </g>
-                  </g>
-                  <g fontSize="11" fontWeight="800" fill="#45635b">
-                    <rect x="235" y="12" width="170" height="26" rx="13" fill="#fff" opacity=".9"/>
-                    <text x="320" y="29" textAnchor="middle">C4 · CONNECTED COMPONENTS</text>
-                    <text x="320" y="346" textAnchor="middle" fill="#527b83">REQUESTS · DATA · RELATIONSHIPS</text>
-                  </g>
-                </svg>
-              ) : project.illustration === 'network' ? (
-                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
-                  <defs>
-                    <pattern id="network-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#d5c9b9" /></pattern>
-                    <linearGradient id="lego-bg" x2="0" y2="1"><stop offset="0" stopColor="#fff5df"/><stop offset="1" stopColor="#ead9bd"/></linearGradient>
-                  </defs>
-                  <rect width="640" height="360" fill="url(#lego-bg)"/>
-                  <rect width="640" height="360" fill="url(#network-grid)"/>
-                  <path d="M125 105 L285 175 L510 105 M125 265 L285 205 L510 265" fill="none" stroke="#8d9da2" strokeWidth="15" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M125 105 L125 265 M510 105 L510 265" fill="none" stroke="#b7c4c5" strokeWidth="7" strokeDasharray="10 10"/>
-                  <g stroke="#7b332b" strokeWidth="2">
-                    <g transform="translate(65 67)">
-                      <rect x="0" y="20" width="120" height="72" rx="8" fill="#d83b32"/><rect x="10" y="4" width="24" height="20" rx="8" fill="#ef6256"/><rect x="48" y="4" width="24" height="20" rx="8" fill="#ef6256"/><rect x="86" y="4" width="24" height="20" rx="8" fill="#ef6256"/><text x="60" y="64" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">NODE A</text>
-                    </g>
-                    <g transform="translate(65 225)">
-                      <rect x="0" y="20" width="120" height="72" rx="8" fill="#1769aa"/><rect x="10" y="4" width="24" height="20" rx="8" fill="#398ac5"/><rect x="48" y="4" width="24" height="20" rx="8" fill="#398ac5"/><rect x="86" y="4" width="24" height="20" rx="8" fill="#398ac5"/><text x="60" y="64" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">NODE B</text>
-                    </g>
-                    <g transform="translate(455 67)">
-                      <rect x="0" y="20" width="120" height="72" rx="8" fill="#2d944b"/><rect x="10" y="4" width="24" height="20" rx="8" fill="#51b66b"/><rect x="48" y="4" width="24" height="20" rx="8" fill="#51b66b"/><rect x="86" y="4" width="24" height="20" rx="8" fill="#51b66b"/><text x="60" y="64" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">NODE C</text>
-                    </g>
-                    <g transform="translate(455 225)">
-                      <rect x="0" y="20" width="120" height="72" rx="8" fill="#e3a323"/><rect x="10" y="4" width="24" height="20" rx="8" fill="#f3c14d"/><rect x="48" y="4" width="24" height="20" rx="8" fill="#f3c14d"/><rect x="86" y="4" width="24" height="20" rx="8" fill="#f3c14d"/><text x="60" y="64" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">NODE D</text>
-                    </g>
-                  </g>
-                  <g transform="translate(240 126)" stroke="#173d61" strokeWidth="3">
-                    <rect x="0" y="22" width="160" height="112" rx="12" fill="#174f7d"/>
-                    <rect x="12" y="2" width="30" height="25" rx="10" fill="#347fb0"/><rect x="65" y="2" width="30" height="25" rx="10" fill="#347fb0"/><rect x="118" y="2" width="30" height="25" rx="10" fill="#347fb0"/>
-                    <g fill="#f5d36e" stroke="none"><circle cx="30" cy="63" r="7"/><circle cx="55" cy="63" r="7"/><circle cx="80" cy="63" r="7"/><circle cx="105" cy="63" r="7"/><circle cx="130" cy="63" r="7"/></g>
-                    <text x="80" y="100" textAnchor="middle" fill="#fff" stroke="none" fontSize="17" fontWeight="900" letterSpacing="1">SWITCH</text>
-                  </g>
-                  <g stroke="#fff" strokeWidth="2">
-                    <rect x="198" y="145" width="28" height="18" rx="4" fill="#efb52f"/><rect x="410" y="145" width="28" height="18" rx="4" fill="#efb52f"/><rect x="306" y="75" width="28" height="18" rx="4" fill="#efb52f"/>
-                    <circle cx="211" cy="143" r="5" fill="#ffe18b"/><circle cx="423" cy="143" r="5" fill="#ffe18b"/><circle cx="319" cy="73" r="5" fill="#ffe18b"/>
-                  </g>
-                  <rect x="145" y="15" width="350" height="28" rx="14" fill="#fff" opacity=".9"/>
-                  <text x="320" y="34" textAnchor="middle" fill="#304653" fontSize="12" fontWeight="900" letterSpacing="1">PACKET ROUTING · NETWORK SCHEDULE</text>
-                </svg>
-              ) : project.illustration === 'optics' ? (
-                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
-                  <rect width="640" height="360" fill="#edf4f7"/>
-                  <path d="M55 180 L210 180" stroke="#e6a52e" strokeWidth="9" strokeLinecap="round"/>
-                  <path d="M430 180 L585 180" stroke="#e6a52e" strokeWidth="9" strokeLinecap="round"/>
-                  <path d="M210 180 L125 95" stroke="#d58a26" strokeWidth="5" fill="none"/>
-                  <g stroke="#34495e" strokeWidth="2">
-                    <rect x="210" y="95" width="38" height="170" rx="4" fill="#8ecae6"/>
-                    <rect x="248" y="95" width="38" height="170" rx="4" fill="#b7d7a8"/>
-                    <rect x="286" y="95" width="38" height="170" rx="4" fill="#e9c46a"/>
-                    <rect x="324" y="95" width="38" height="170" rx="4" fill="#b7d7a8"/>
-                    <rect x="362" y="95" width="38" height="170" rx="4" fill="#8ecae6"/>
-                  </g>
-                  <path d="M210 180 L400 180" stroke="#e6a52e" strokeWidth="6" fill="none"/>
-                  <path d="M210 180 L125 95" stroke="#d58a26" strokeWidth="5" fill="none"/>
-                  <path d="M400 180 L485 115" stroke="#2a9d8f" strokeWidth="5" fill="none"/>
-                  <g fill="#34495e" fontSize="13" fontWeight="800">
-                    <text x="320" y="55" textAnchor="middle">MULTILAYER THIN FILM</text>
-                    <text x="105" y="78" textAnchor="middle">REFLECTION</text>
-                    <text x="520" y="100" textAnchor="middle">TRANSMISSION</text>
-                    <text x="320" y="300" textAnchor="middle">R(λ) · T(λ) · A(λ)</text>
-                  </g>
-                </svg>
-              ) : project.illustration === 'api-exchange' ? (
-                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
-                  <rect width="640" height="360" fill="#e8f1f8"/>
-                  <path d="M225 165 L415 165" stroke="#455a64" strokeWidth="10" strokeDasharray="10 8"/>
-                  <path d="M415 215 L225 215" stroke="#2e7d32" strokeWidth="10" strokeDasharray="10 8"/>
-                  <g transform="translate(65 110)" stroke="#1b3a57" strokeWidth="2">
-                    <rect x="0" y="22" width="160" height="115" rx="10" fill="#1976d2"/>
-                    <rect x="14" y="4" width="32" height="22" rx="8" fill="#42a5f5"/><rect x="114" y="4" width="32" height="22" rx="8" fill="#42a5f5"/>
-                    <text x="80" y="75" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">CLIENT / API</text>
-                    <text x="80" y="102" textAnchor="middle" fill="#bbdefb" stroke="none" fontSize="12" fontWeight="800">OPENAPI 3.1</text>
-                  </g>
-                  <g transform="translate(415 110)" stroke="#4a2c0a" strokeWidth="2">
-                    <rect x="0" y="22" width="160" height="115" rx="10" fill="#ef6c00"/>
-                    <rect x="14" y="4" width="32" height="22" rx="8" fill="#ffa726"/><rect x="114" y="4" width="32" height="22" rx="8" fill="#ffa726"/>
-                    <text x="80" y="75" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">SERVICE / DB</text>
-                    <text x="80" y="102" textAnchor="middle" fill="#ffe0b2" stroke="none" fontSize="12" fontWeight="800">JSON · XML</text>
-                  </g>
-                  <text x="320" y="34" textAnchor="middle" fill="#263238" fontSize="12" fontWeight="900">REST &amp; SOAP API CONTRACTS</text>
-                </svg>
-              ) : project.illustration === 'data-organizer' ? (
-                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
-                  <rect width="640" height="360" fill="#f7efe0"/>
-                  <rect x="85" y="65" width="470" height="245" rx="14" fill="#5d4037" stroke="#3e2723" strokeWidth="3"/>
-                  <rect x="105" y="85" width="135" height="95" rx="8" fill="#d32f2f"/><text x="172" y="135" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">DIMENSIONS</text>
-                  <rect x="252" y="85" width="135" height="95" rx="8" fill="#1976d2"/><text x="320" y="135" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">FACTS</text>
-                  <rect x="400" y="85" width="135" height="95" rx="8" fill="#388e3c"/><text x="467" y="135" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">DMRS</text>
-                  <rect x="105" y="195" width="208" height="95" rx="8" fill="#f9a825"/><text x="209" y="245" textAnchor="middle" fill="#3e2723" fontSize="14" fontWeight="900">DATA DICTIONARY</text>
-                  <rect x="327" y="195" width="208" height="95" rx="8" fill="#7b1fa2"/><text x="431" y="245" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">OLAP CUBE_1111</text>
-                  <text x="320" y="34" textAnchor="middle" fill="#3e2723" fontSize="12" fontWeight="900">ORACLE GLOBAL11 · DATA CATALOG</text>
-                </svg>
-              ) : project.illustration === 'territory-city' ? (
-                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
-                  <rect width="640" height="360" fill="#e2f1e9"/>
-                  <rect x="0" y="255" width="640" height="105" fill="#78909c"/>
-                  <path d="M250 175 L390 175" stroke="#37474f" strokeWidth="8" strokeDasharray="8 6"/>
-                  <g transform="translate(65 80)" stroke="#1b4332" strokeWidth="2">
-                    <rect x="0" y="24" width="185" height="155" rx="10" fill="#2d6a4f"/>
-                    <text x="92" y="95" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">ППО «ТЕРРИТОРИЯ»</text>
-                    <text x="92" y="120" textAnchor="middle" fill="#d8f3dc" stroke="none" fontSize="11" fontWeight="800">ORACLE · CORE_* · SOAP</text>
-                  </g>
-                  <g transform="translate(390 105)" stroke="#1a237e" strokeWidth="2">
-                    <rect x="0" y="24" width="185" height="130" rx="10" fill="#283593"/>
-                    <text x="92" y="88" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">АРМ «ДЕШИФРАТОР»</text>
-                    <text x="92" y="112" textAnchor="middle" fill="#c5cae9" stroke="none" fontSize="11" fontWeight="800">WPF · SQLITE · MRZ</text>
-                  </g>
-                  <text x="320" y="34" textAnchor="middle" fill="#1b4332" fontSize="12" fontWeight="900">ENTERPRISE CONTOUR &amp; WORKSTATION</text>
-                </svg>
-              ) : project.illustration === 'architecture-models' ? (
-                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
-                  <rect width="640" height="360" fill="#eceef2"/>
-                  <rect x="40" y="275" width="560" height="16" rx="8" fill="#b0bec5"/>
-                  <rect x="65" y="153" width="115" height="122" rx="8" fill="#e53935"/><text x="122" y="218" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">RUDP</text>
-                  <rect x="198" y="123" width="115" height="152" rx="8" fill="#1e88e5"/><text x="255" y="205" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="900">INFOTAINMENT</text>
-                  <rect x="331" y="143" width="115" height="132" rx="8" fill="#43a047"/><text x="388" y="212" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">WOLFSSL</text>
-                  <rect x="464" y="113" width="115" height="162" rx="8" fill="#fb8c00"/><text x="521" y="198" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">VALHALLA</text>
-                  <text x="320" y="34" textAnchor="middle" fill="#263238" fontSize="12" fontWeight="900">C4 ARCHITECTURE CASE STUDIES</text>
-                </svg>
-              ) : (
-                <img src={project.image} alt={project.alt} loading="lazy" />
-              )}
+              <ProjectIllustration type={project.illustration} alt={project.alt || project.title} />
               <span>{project.number}</span>
             </div>
             <div className="lego-project-content">
-              <h4>{project.url ? <a href={project.url} target="_blank" rel="noopener noreferrer">{project.title} ↗</a> : project.title}</h4>
+              <h4>
+                {project.url ? (
+                  <a href={project.url} target={project.url.startsWith('./') ? undefined : '_blank'} rel={project.url.startsWith('./') ? undefined : 'noopener noreferrer'}>
+                    {project.title} ↗
+                  </a>
+                ) : project.title}
+              </h4>
               <h5>{project.subtitle}</h5>
               <p className="lego-project-intro">{project.intro}</p>
               <h6>{copy.tasks}</h6>
@@ -584,14 +466,15 @@ export default function PortfolioShowcase() {
                 <p>{project.plain}</p>
               </div>
               {project.url ? (
-                <a className="lego-project-link" href={project.url} target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'Открыть живой проект' : 'Open live project'} ↗</a>
+                <a className="lego-project-link" href={project.url} target={project.url.startsWith('./') ? undefined : '_blank'} rel={project.url.startsWith('./') ? undefined : 'noopener noreferrer'}>
+                  {project.status || copy.open} ↗
+                </a>
               ) : (
                 <span className="lego-project-link lego-project-status">{project.status}</span>
               )}
-
               {project.repoUrl && (
                 <a className="lego-project-link" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-                  {language === 'ru' ? 'Репозиторий GitHub' : 'GitHub repository'} ↗
+                  {copy.repository} ↗
                 </a>
               )}
             </div>
