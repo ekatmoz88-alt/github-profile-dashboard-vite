@@ -35,16 +35,13 @@ export default function RolePortfolio({ role }) {
   const projects = PROJECTS[role];
   return <div className="role-page">
     <header className="role-header">
-      <a className="role-brand" href={BASE}>Portfolio</a>
+      <a className="role-brand" href={BASE}>Портфолио</a>
       <nav className="role-nav" aria-label="Навигация по портфолио">
         <a href={`${BASE}?role=ai-qa`} aria-current={role === 'ai-qa' ? 'page' : undefined}>Работа с ИИ</a>
         <a href={`${BASE}?role=tw-sa`} aria-current={role === 'tw-sa' ? 'page' : undefined}>Техническая документация</a>
         <a href={BASE}>{copy.home}</a>
       </nav>
-      <div className="role-language" aria-label={copy.lang}>
-        <button type="button" className={language === 'ru' ? 'active' : ''} onClick={() => setLanguage('ru')}>RU</button>
-        <button type="button" className={language === 'en' ? 'active' : ''} onClick={() => setLanguage('en')}>EN</button>
-      </div>
+      <div className="role-language" aria-label="Язык"><span>Русский</span></div>
     </header>
     <main className="role-main">
       <section className="role-hero">
