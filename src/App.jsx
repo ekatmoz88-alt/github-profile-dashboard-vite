@@ -87,25 +87,25 @@ function timeAgo(date) {
   if (!Number.isFinite(timestamp)) return 'date unavailable';
 
   const days = Math.max(0, Math.floor((Date.now() - timestamp) / 86400000));
-  if (days === 0) return 'today';
-  if (days === 1) return 'yesterday';
-  if (days < 30) return `${days} days ago`;
-  if (days < 365) return `${Math.floor(days / 30)} months ago`;
-  return `${Math.floor(days / 365)} years ago`;
+  if (days === 0) return 'сегодня';
+  if (days === 1) return 'вчера';
+  if (days < 30) return `${days} дн. назад`;
+  if (days < 365) return `${Math.floor(days / 30)} мес. назад`;
+  return `${Math.floor(days / 365)} г. назад`;
 }
 
 function eventDescription(event) {
   const repo = event.repo?.name?.replace(`${USERNAME}/`, '') || 'a repository';
 
   switch (event.type) {
-    case 'PushEvent': return `Pushed ${event.payload?.commits_count || event.payload?.commits?.length || 1} commit(s) to ${repo}`;
-    case 'CreateEvent': return `Created ${event.payload?.ref_type || 'a resource'} in ${repo}`;
-    case 'PullRequestEvent': return `${event.payload?.action || 'Updated'} a pull request in ${repo}`;
-    case 'IssuesEvent': return `${event.payload?.action || 'Updated'} an issue in ${repo}`;
-    case 'WatchEvent': return `Starred ${repo}`;
-    case 'ForkEvent': return `Forked ${repo}`;
-    case 'ReleaseEvent': return `Published a release in ${repo}`;
-    default: return `${event.type?.replace('Event', '') || 'Activity'} in ${repo}`;
+    case 'PushEvent': return `Отправлен коммит в ${repo}`;
+    case 'CreateEvent': return `Создано: ${event.payload?.ref_type || 'новый объект'} — ${repo}`;
+    case 'PullRequestEvent': return `Изменён запрос на слияние в ${repo}`;
+    case 'IssuesEvent': return `Изменена задача в ${repo}`;
+    case 'WatchEvent': return `Добавлена звезда репозиторию ${repo}`;
+    case 'ForkEvent': return `Создана копия репозитория ${repo}`;
+    case 'ReleaseEvent': return `Опубликован выпуск ${repo}`;
+    default: return `Активность в репозитории ${repo}`;
   }
 }
 
@@ -300,10 +300,10 @@ function App() {
         </div>
         <div className="topbar-right">
           <nav className="track-switch" aria-label="Выбор портфолио">
-            <a href={`${import.meta.env.BASE_URL}?role=ai-qa`}>AI QA</a>
-            <a href={`${import.meta.env.BASE_URL}?role=tw-sa`}>Технический писатель</a>
+            <a href={`${import.meta.env.BASE_URL}?role=ai-qa`}>Работа с ИИ</a>
+            <a href={`${import.meta.env.BASE_URL}?role=tw-sa`}>Техническая документация</a>
           </nav>
-          <button className="refresh-button" onClick={() => window.location.reload()}>Обновить</button>
+          <button className="refresh-button" onClick={() => window.location.reload()}>Обновить данные</button>
         </div>
       </header>
 
@@ -311,8 +311,8 @@ function App() {
         <section className="dashboard">
           <div className="hero">
             <div>
-              <h1>Technical Documentation Portfolio</h1>
-              <p className="hero-subtitle">Исследую сложные программные системы, восстанавливаю их архитектуру и превращаю технические источники в структурированную, достоверную и поддерживаемую документацию.</p>
+              <h1>Исследование программных систем и проверка результатов работы ИИ</h1>
+              <p className="hero-subtitle">Настраиваю инструкции для ИИ-агентов, направляю выполнение задач и проверяю результаты. Исследую исходный код, сверяю с ним техническую документацию и схемы, созданные с помощью ИИ, выявляю и исправляю неточности.</p>
             </div>
             <a href="https://github.com/ekatmoz88-alt" className="github-link" target="_blank" rel="noopener noreferrer">
               GitHub профиль ↗
@@ -325,11 +325,11 @@ function App() {
             <section className="panel language-panel">
               <div className="panel-heading">
                 <div>
-                  <p className="eyebrow">TECH STACK</p>
-                  <h2>Languages</h2>
+                  <p className="eyebrow">ЯЗЫКИ ПРОГРАММИРОВАНИЯ</p>
+                  <h2>Языки в проектах</h2>
                 </div>
               </div>
-              <p className="panel-note">Primary language by repository count</p>
+              <p className="panel-note">Распределение по открытым репозиториям</p>
               {languages.length ? languages.map((language) => (
                 <div className="language-row" key={language.name}>
                   <div>
@@ -340,14 +340,14 @@ function App() {
                     <span style={{ width: `${language.percent}%` }} />
                   </div>
                 </div>
-              )) : <p className="empty-state">No language data available.</p>}
+              )) : <p className="empty-state">Нет данных о языках.</p>}
             </section>
 
             <section className="panel activity-panel">
               <div className="panel-heading">
                 <div>
-                  <p className="eyebrow">WHAT'S HAPPENING</p>
-                  <h2>Recent activity</h2>
+                  <p className="eyebrow">ОБНОВЛЕНИЯ GITHUB</p>
+                  <h2>Последняя активность</h2>
                 </div>
               </div>
               <div className="activity-list">
@@ -360,7 +360,7 @@ function App() {
                     </div>
                   </div>
                 ))}
-                {!events.length && <p className="empty-state">No recent public events found.</p>}
+                {!events.length && <p className="empty-state">Публичных событий пока нет.</p>}
               </div>
               <a className="all-activity" href={`https://github.com/${USERNAME}?tab=activity`} target="_blank" rel="noopener noreferrer">
                 View full activity ↗
@@ -370,12 +370,12 @@ function App() {
         </section>
 
         <footer className="footer">
-          <span>Data provided by the GitHub REST API</span>
+          <span>Данные из GitHub API</span>
           <nav className="footer-links" aria-label="Profile links">
             <a href="https://www.linkedin.com/in/kate-motsar-b56974267/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a href="https://github.com/ekatmoz88-alt" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </nav>
-          <span>Public data · Refresh to update</span>
+          <span>Открытые данные · обновите страницу</span>
         </footer>
       </main>
       <SpeedInsights />
