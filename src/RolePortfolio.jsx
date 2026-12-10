@@ -65,6 +65,6 @@ export default function RolePortfolio({ role }) {
         </div>
       </section>
     </main>
-    <footer className="role-footer"><span>Портфолио · ekatmoz88-alt</span><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+    <footer className="role-footer"><span>Портфолио · ekatmoz88-alt</span><a href="https://github.com/ekatmoz88-alt" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
   </div>;
 }
