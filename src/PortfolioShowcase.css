@@ -87,3 +87,7 @@
 .lego-project-link + .lego-project-link {
   margin-left: 14px;
 }
+
+/* Для российского портфолио используем содержательные карточки без декоративных LEGO-иллюстраций. */
+.lego-project-image { display: none; }
+.lego-project-content { padding-top: 20px; }
