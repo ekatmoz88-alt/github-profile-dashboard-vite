@@ -29,7 +29,7 @@ const PROJECTS = {
     },
     {
       number: '03',
-      title: 'ППО «Территория» и АРМ «Дешифратор»',
+      title: 'Комплекс обработки документов',
       url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/',
       repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
       subtitle: 'Как устроена большая система',
@@ -165,7 +165,7 @@ const PROJECTS = {
     },
     {
       number: '03',
-      title: 'PPO Territory & ARM Deshifrator',
+      title: 'Document Processing Complex',
       url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/',
       repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
       subtitle: 'Multi-contour system architecture and data exchange',
