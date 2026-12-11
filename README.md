@@ -27,7 +27,7 @@ The dashboard presents selected documentation case studies across API documentat
 
 Related materials may be grouped under one project contour where they belong together. The documentation preserves the boundaries between systems, applications, subsystems and components; a shared project portfolio does not imply one runtime or deployment.
 
-## Featured showcase (8 curated cards)
+## Featured showcase (11 curated cards)
 
 The main showcase (`src/PortfolioShowcase.jsx`) presents **11 curated project cards** with bilingual (EN/RU) descriptions and links to both live documentation and source repositories:
 
@@ -40,6 +40,8 @@ The main showcase (`src/PortfolioShowcase.jsx`) presents **11 curated project ca
 7. **[UMMS SOAP Reference](https://umms-soap-reference.vercel.app/)** ([source repository](https://github.com/ekatmoz88-alt/territory-descriptor-unified)) — a separate reference built from the historical .NET SOAP proxy. Nine client operations are documented; the .NET 8 client was compiled and instantiated against a local test endpoint. A call to the real UMMS service is not confirmed.
 8. **[UMMS Local SOAP Stand](https://github.com/ekatmoz88-alt/umms-local-stand)** — local SOAP 1.1 mock, C# proxy runner, and passing Python mock tests in GitHub Actions; compatibility with the real UMMS service is not claimed.
 9. **[Agentic AI Workbench](https://github.com/ekatmoz88-alt/agentic-ai-workbench)** — a prototype coordinating five specialist agents (Analyst, Architect, Developer, Technical Writer and QA), with deterministic demo, local Ollama and remote LLM modes, plus an evaluation suite.
+10. **[Film Optics Analyzer](https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0)** ([repository](https://github.com/ekatmoz88-alt/film-optics-analyzer)) — MIT-licensed Python application for multilayer thin-film optical calculations, with FilmMgr `.dan` support and desktop GUI builds.
+11. **[AI Claim Verification](https://github.com/ekatmoz88-alt/ai-claim-verification)** — deterministic evidence checks for AI-generated technical claims, including source/configuration/CI evidence and a publication gate.
 
 ## Additional independent repositories & case studies
 
