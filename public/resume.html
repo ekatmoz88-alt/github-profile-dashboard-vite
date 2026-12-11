@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111313">
+  <meta name="description" content="Резюме Екатерины Моцар: техническая документация, AI Workflow Investigation & Validation, API-контракты и анализ программных систем.">
+  <title>Екатерина Моцар — AI Workflow Investigation & Validation</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101312;--panel:#181d1b;--panel2:#202622;--ink:#f2f5ef;--muted:#a9b3aa;--line:#343e37;--pink:#ff35b8;--lemon:#dfff35;--cyan:#00e5ff;--violet:#b56bff;--green:#a6f58b}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(255,53,184,.12),transparent 30rem),radial-gradient(ellipse at 95% 16%,rgba(0,229,255,.08),transparent 26rem),var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--lemon);text-decoration:none}a:hover{color:var(--pink)}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;color:var(--muted);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase}.top strong{color:var(--pink)}.actions{display:flex;gap:10px;align-items:center}.btn{border:1px solid var(--line);border-radius:999px;padding:9px 15px;color:var(--ink);font-size:.85rem;background:#151a17;cursor:pointer}.btn:hover{border-color:var(--pink);color:var(--pink)}
+    .hero{position:relative;overflow:hidden;border:1px solid rgba(255,53,184,.42);border-radius:26px;padding:clamp(26px,5vw,58px);background:linear-gradient(125deg,rgba(255,53,184,.13),transparent 45%),linear-gradient(310deg,rgba(223,255,53,.08),transparent 40%),#171b19;box-shadow:0 0 42px rgba(255,53,184,.08),inset 0 0 35px rgba(255,53,184,.035)}
+    .eyebrow{font-size:.75rem;letter-spacing:.18em;color:var(--pink);font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(2.5rem,7vw,5.6rem);line-height:.98;letter-spacing:-.065em;margin:15px 0 14px}.hero h1 span{color:var(--pink);text-shadow:0 0 22px rgba(255,53,184,.4)}.role{font-size:clamp(1rem,2.2vw,1.35rem);font-weight:700;color:var(--lemon);max-width:780px}.intro{max-width:780px;color:#c5cec5;font-size:1.04rem;margin:18px 0 0}.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}.chip{border:1px solid var(--line);background:#121715;border-radius:999px;padding:6px 11px;color:#d9e1d8;font-size:.78rem}.chip.pink{border-color:rgba(255,53,184,.65);color:#ff8bd6}.chip.cyan{border-color:rgba(0,229,255,.55);color:#73f2ff}
+    .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 42px}.meta div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.meta small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}.meta strong{display:block;margin-top:4px;font-size:.93rem}
+    section{margin:42px 0}.section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}.section-head .num{font-size:.78rem;color:var(--pink);font-weight:900;letter-spacing:.12em}.section-head h2{margin:0;font-size:1.55rem;letter-spacing:-.03em}.section-head:after{content:"";height:1px;background:linear-gradient(90deg,var(--pink),var(--line),transparent);flex:1}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,rgba(255,255,255,.025),transparent),var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px}.card h3{margin:0 0 7px;font-size:1.03rem}.card p{margin:0;color:var(--muted);font-size:.91rem}.card.pink{border-color:rgba(255,53,184,.62);box-shadow:0 0 24px rgba(255,53,184,.07)}.card.cyan{border-color:rgba(0,229,255,.48)}.card.violet{border-color:rgba(181,107,255,.5)}.card.lemon{border-color:rgba(223,255,53,.48)}.tag{display:inline-block;font-size:.68rem;letter-spacing:.12em;font-weight:800;margin-bottom:9px}.pink .tag{color:var(--pink)}.cyan .tag{color:var(--cyan)}.violet .tag{color:var(--violet)}.lemon .tag{color:var(--lemon)}
+    .timeline{display:grid;gap:12px}.job{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:17px 19px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.date{color:var(--lemon);font-size:.84rem;font-weight:800}.job h3{margin:0;font-size:1rem}.job p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
+    .project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project{padding:17px;background:#151a17;border:1px solid var(--line);border-radius:14px}.project h3{font-size:.98rem;margin:0 0 5px}.project p{font-size:.87rem;color:var(--muted);margin:0 0 10px}.project a{font-size:.82rem;font-weight:700}
+    .skills{display:flex;flex-wrap:wrap;gap:9px}.skill{padding:8px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:.86rem;color:#dce4db}.skill:nth-child(4n+1){border-color:rgba(255,53,184,.45)}.skill:nth-child(4n+2){border-color:rgba(223,255,53,.4)}.skill:nth-child(4n+3){border-color:rgba(0,229,255,.4)}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:13px}.info{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.info h3{margin:0 0 10px;font-size:1rem}.info p{margin:5px 0;color:var(--muted);font-size:.9rem}.footer{border-top:1px solid var(--line);margin-top:50px;padding:25px 0 40px;color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:700px){.top{align-items:flex-start;gap:14px;flex-direction:column}.meta,.grid,.project-list,.split{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:4px}.hero{border-radius:19px}.meta{margin-bottom:32px}}
+    @media print{ :root{color-scheme:light;--bg:#fff;--panel:#fff;--panel2:#f4f4f4;--ink:#151515;--muted:#454545;--line:#d5d5d5}body{background:#fff;color:#111;font-size:10pt}.wrap{width:100%;max-width:none}.top,.actions{display:none}.hero{background:#fff;border:1px solid #bbb;box-shadow:none;padding:22px}.hero h1 span,.eyebrow,.section-head .num,.date,.role{color:#222;text-shadow:none}.intro,.card p,.job p,.project p,.info p{color:#333}.card,.job,.project,.info,.meta div{break-inside:avoid;background:#fff;border-color:#ccc;box-shadow:none}.meta{margin:10px 0 20px}.meta div{padding:9px}section{margin:20px 0}.section-head{margin-bottom:9px}.section-head:after{background:#bbb}.grid,.project-list,.split{gap:7px}.card{padding:11px}.job{padding:10px 12px}.project{padding:10px}.footer{margin-top:20px;padding:12px 0}.chip,.skill{background:#fff;color:#222;border-color:#bbb}a{color:#111;text-decoration:underline}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top"><div><strong>KM / PROFILE</strong> &nbsp; TECHNICAL INVESTIGATION</div><div class="actions"><a class="btn" href="https://github-profile-dashboard-vite.vercel.app/">Портфолио</a><button class="btn" onclick="window.print()">Сохранить / печать PDF</button></div></nav>
+    <header class="hero">
+      <div class="eyebrow">Resume · Evidence-based profile · 2026</div>
+      <h1>Екатерина<br><span>Моцар</span></h1>
+      <div class="role">AI Workflow Investigation &amp; Validation</div>
+      <p class="intro">Техническая документация, анализ программных систем и проверка AI-результатов. Сопоставляю документацию с исходным кодом, восстанавливаю API-контракты и проверяю, что подтверждено источниками, а что остаётся предположением.</p>
+      <div class="chips"><span class="chip pink">AI Validation</span><span class="chip">Technical Documentation</span><span class="chip cyan">REST / SOAP / OpenAPI</span><span class="chip">Source-based Analysis</span><span class="chip">Docs-as-Code</span></div>
+    </header>
+    <div class="meta">
+      <div><small>Профессиональный опыт</small><strong>12+ лет в документации и технических материалах</strong></div>
+      <div><small>Языки</small><strong>Русский · English C2 · 中文 B1</strong></div>
+      <div><small>Формат работы</small><strong>Удалённо · гибрид · офис · командировки</strong></div>
+    </div>
+
+    <section>
+      <div class="section-head"><span class="num">01</span><h2>Профессиональный профиль</h2></div>
+      <div class="grid">
+        <article class="card pink"><span class="tag">AI / WORKFLOW</span><h3>Проверка AI-результатов</h3><p>Проверка сгенерированной документации, схем и технических утверждений. Сопоставление вывода модели с исходными материалами; фиксация расхождений и неподтверждённых выводов.</p></article>
+        <article class="card cyan"><span class="tag">API / CONTRACTS</span><h3>Документирование интерфейсов</h3><p>REST и SOAP-контракты, OpenAPI / Swagger, OAuth 2.0, структуры запросов и ответов, ограничения и примеры использования.</p></article>
+        <article class="card lemon"><span class="tag">SYSTEM / SOURCE</span><h3>Анализ существующих систем</h3><p>Исследование исходного кода, моделей данных, связей компонентов и поведения программ. Разделение подтверждённых фактов, выводов по исходникам и неизвестных областей.</p></article>
+        <article class="card violet"><span class="tag">DOCS / QUALITY</span><h3>Качество документации</h3><p>Markdown, Git, Docs-as-Code, проверка ссылок и спецификаций, структурирование технических знаний и поддержка согласованности документации.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><span class="num">02</span><h2>Практические проекты</h2></div>
+      <div class="project-list">
+        <article class="project"><h3>AI Claim Verification</h3><p>Детерминированная проверка технических утверждений AI по источникам и evidence-правилам; отдельный контроль публикации.</p><a href="https://github.com/ekatmoz88-alt/ai-claim-verification">Исходный код →</a></article>
+        <article class="project"><h3>Agentic AI Workbench</h3><p>Прототип процесса с пятью специализированными ролями: Analyst, Architect, Developer, Technical Writer и QA; локальный и удалённый LLM-режимы.</p><a href="https://github.com/ekatmoz88-alt/agentic-ai-workbench">Исходный код →</a></article>
+        <article class="project"><h3>UMMS SOAP Reference</h3><p>Документирование девяти SOAP-операций по историческому C#-прокси. Локальная проверка клиента на mock endpoint; совместимость с реальным сервером не заявляется.</p><a href="https://umms-soap-reference.vercel.app/">Документация →</a></article>
+        <article class="project"><h3>UMMS Local SOAP Stand</h3><p>Локальная SOAP 1.1-заглушка, C# proxy runner и автоматизированные тесты mock-сценариев.</p><a href="https://github.com/ekatmoz88-alt/umms-local-stand">Репозиторий →</a></article>
+        <article class="project"><h3>API Documentation Portfolio</h3><p>Примеры REST API-документации, OpenAPI 3.1 и Docs-as-Code-проверок.</p><a href="https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/">Открыть документацию →</a></article>
+        <article class="project"><h3>Film Optics Analyzer</h3><p>Python-приложение для расчётов многослойных тонкоплёночных оптических систем; документация, тесты и релиз.</p><a href="https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0">Релиз v1.0.0 →</a></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><span class="num">03</span><h2>Технологии и методы</h2></div>
+      <div class="skills">
+        <span class="skill">REST API</span><span class="skill">SOAP</span><span class="skill">OpenAPI 3.x</span><span class="skill">Swagger</span><span class="skill">OAuth 2.0</span><span class="skill">WSDL / XSD</span><span class="skill">Markdown</span><span class="skill">Git / GitHub</span><span class="skill">Postman</span><span class="skill">API contract checks</span><span class="skill">Docs-as-Code</span><span class="skill">C# source review</span><span class="skill">SQL / data models</span><span class="skill">Mermaid / C4</span><span class="skill">AI output QA</span><span class="skill">Evidence validation</span><span class="skill">RabbitMQ</span>
+      </div>
+      <p style="color:var(--muted);font-size:.83rem;margin-top:12px">Технологии указаны в контексте практических задач и проектов; уровень и глубина применения зависят от конкретного инструмента.</p>
+    </section>
+
+    <section>
+      <div class="section-head"><span class="num">04</span><h2>Профессиональный опыт</h2></div>
+      <div class="timeline">
+        <article class="job"><div class="date">Сен 2024 — настоящее время</div><div><h3>Практические проекты и портфолио</h3><p>Исследование технических систем, восстановление API-контрактов, разработка документации и проверка AI-результатов. Проектная деятельность; не обозначается как штатная должность.</p></div></article>
+        <article class="job"><div class="date">Май 2022 — июнь 2024</div><div><h3>Pelita</h3><p>Опыт в области технической документации. Период работы указан по хронологии пользователя.</p></div></article>
+        <article class="job"><div class="date">Июнь 2018 — март 2021</div><div><h3>Научные приборы</h3><p>Опыт в области технической документации и материалов для программно-технических продуктов.</p></div></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><span class="num">05</span><h2>Образование и языки</h2></div>
+      <div class="split">
+        <div class="info"><h3>Образование</h3><p><strong style="color:var(--ink)">Санкт-Петербургский государственный университет аэрокосмического приборостроения (ГУАП)</strong></p><p>Магистр техники и технологий, оптотехника · 2011</p></div>
+        <div class="info"><h3>Языки</h3><p>Русский — родной</p><p>Английский — C2</p><p>Китайский — B1</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><span class="num">06</span><h2>Контакты</h2></div>
+      <div class="split">
+        <div class="info"><h3>Связаться</h3><p><a href="mailto:ekatmoz88@gmail.com">ekatmoz88@gmail.com</a></p><p><a href="https://www.linkedin.com/in/kate-motsar-b56974267/">LinkedIn · Kate Motsar</a></p><p><a href="https://github.com/ekatmoz88-alt">GitHub · ekatmoz88-alt</a></p></div>
+        <div class="info"><h3>Профессиональное направление</h3><p>AI Workflow Investigation &amp; Validation</p><p>Техническая документация · анализ систем · API и интеграции</p><p>Готовность к удалённой, гибридной и офисной работе, командировкам и релокации.</p></div>
+      </div>
+    </section>
+    <footer class="footer"><span>Екатерина Моцар · Резюме</span><span><a href="https://github-profile-dashboard-vite.vercel.app/">Портфолио</a> · Обновлено: декабрь 2026</span></footer>
+  </div>
+</body>
+</html>
