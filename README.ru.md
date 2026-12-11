@@ -25,7 +25,7 @@
 
 ## Главная витрина (8 основных карточек)
 
-В компоненте витрины (`src/PortfolioShowcase.jsx`) представлены **8 курируемых карточек** с двуязычным (RU/EN) описанием и прямыми ссылками на живую документацию и репозитории:
+В компоненте витрины (`src/PortfolioShowcase.jsx`) представлены **11 курируемых карточек** с двуязычным (RU/EN) описанием и прямыми ссылками на живую документацию и репозитории:
 
 1. **[API Documentation & Integration Analysis](https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/)** ([репозиторий](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2)) — REST API reference (OpenAPI 3.1), контракты Supabase Edge Function, модели данных PostgreSQL и проверки Docs-as-Code.
 2. **[Oracle Global11 — Data Model & OLAP Architecture](https://ekatmoz88-alt.github.io/global11-demo-data-platform/)** ([репозиторий](https://github.com/ekatmoz88-alt/global11-demo-data-platform)) — документация реляционной схемы, словарь данных, размерное проектирование в SQL Developer Data Modeler, спецификация `Cube_1111` и каталог метаданных DMRS.
@@ -34,7 +34,8 @@
 5. **[Network Schedule & Technical Documentation](https://ekatmoz88-alt.github.io/network-schedule-docs/)** ([репозиторий](https://github.com/ekatmoz88-alt/network-schedule-docs)) — доказательная документация модели сети (топология SpaceWire/Ethernet, передача пакетов, wormhole routing, анализ deadlock и границы моделирования временных слотов).
 6. **[QuietGridLabs C4 Editor](https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/)** ([репозиторий](https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor)) — интерактивный редактор C4-диаграмм для моделирования компонентов, связей и уровней архитектуры.
 7. **[UMMS SOAP Reference](https://umms-soap-reference.vercel.app/)** ([репозиторий с исходными материалами](https://github.com/ekatmoz88-alt/territory-descriptor-unified)) — отдельный справочник по историческому .NET SOAP proxy. Описаны девять операций клиента; .NET 8-клиент скомпилирован и создан с локальной тестовой конечной точкой. Вызов настоящего сервиса UMMS не подтверждён.
-8. **[Agentic AI Workbench](https://github.com/ekatmoz88-alt/agentic-ai-workbench)** — прототип команды из пяти специализированных агентов (Analyst, Architect, Developer, Technical Writer и QA) с детерминированным demo-режимом, локальной Ollama, удалённым LLM API и набором оценочных тестов.
+8. **[UMMS Local SOAP Stand](https://github.com/ekatmoz88-alt/umms-local-stand)** — локальная SOAP 1.1-заглушка, тестовый C#-запуск и успешная проверка Python-тестов в GitHub Actions; совместимость с реальным сервером не заявляется.
+9. **[Agentic AI Workbench](https://github.com/ekatmoz88-alt/agentic-ai-workbench)** — прототип команды из пяти специализированных агентов (Analyst, Architect, Developer, Technical Writer и QA) с детерминированным demo-режимом, локальной Ollama, удалённым LLM API и набором оценочных тестов.
 
 ## Дополнительные независимые репозитории и кейсы
 
