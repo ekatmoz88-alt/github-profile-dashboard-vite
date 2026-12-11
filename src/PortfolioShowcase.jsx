@@ -122,6 +122,20 @@ const PROJECTS = {
       tasks: ['Проверяю утверждения по исходному коду, конфигурации и результатам CI.', 'Сопоставляю каждое утверждение с конкретными доказательствами.', 'Использую детерминированные правила оценки доказательств.', 'Контролирую, можно ли допустить результат к публикации.'],
       plain: 'ИИ предлагает утверждение и доказательства, а итоговую оценку и решение о публикации принимает проверяющий механизм.',
       status: 'Инструмент проверки · репозиторий GitHub',
+    },
+    {
+      number: '11',
+      title: 'UMMS Local SOAP Stand: локальная проверка SOAP-клиента',
+      url: 'https://github.com/ekatmoz88-alt/umms-local-stand/actions/runs/48762220686',
+      urlLabel: 'Результат GitHub Actions',
+      repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand',
+      subtitle: 'Локальная проверка SOAP 1.1 и вызовов C#-прокси',
+      illustration: 'api-exchange',
+      alt: 'Обмен SOAP-сообщениями между C#-клиентом и локальной тестовой заглушкой',
+      intro: 'Собрала локальный стенд для проверки SOAP-вызовов исторического UMMS-клиента без подключения к рабочему серверу и без реальных персональных данных.',
+      tasks: ['Создала локальную SOAP 1.1-заглушку с проверкой namespace и списка из девяти операций.', 'Добавила C#-тест, который направляет сгенерированный SOAP-прокси на локальный endpoint.', 'Подготовила автоматические тесты заглушки и GitHub Actions; проверка Python-тестов прошла успешно.', 'Зафиксировала границы проверки: совместимость с настоящим сервером UMMS не заявляется.'],
+      plain: 'Показываю, как проверять SOAP-клиент безопасно: вместо рабочего сервера используется локальная заглушка, а результат теста сохраняется в GitHub Actions.',
+      status: 'Локальная проверка · CI успешно',
     }
   ],
   en: [
@@ -244,6 +258,20 @@ const PROJECTS = {
       tasks: ['Check claims against source code, configuration and CI results.', 'Match each claim with specific supporting evidence.', 'Apply deterministic evidence-evaluation rules.', 'Control whether the result is allowed to be published.'],
       plain: 'AI may propose a claim and supporting evidence, but the verification engine makes the final assessment and publication decision.',
       status: 'Verification tool · GitHub repository',
+    },
+    {
+      number: '11',
+      title: 'UMMS Local SOAP Stand',
+      url: 'https://github.com/ekatmoz88-alt/umms-local-stand/actions/runs/48762220686',
+      urlLabel: 'GitHub Actions result',
+      repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand',
+      subtitle: 'Local SOAP 1.1 testing for a generated C# client proxy',
+      illustration: 'api-exchange',
+      alt: 'SOAP message exchange between a C# client and a local test mock',
+      intro: 'Built a local test stand for the historical UMMS SOAP client without connecting to the production service or using real personal data.',
+      tasks: ['Created a local SOAP 1.1 mock that validates the operation namespace and a nine-operation allowlist.', 'Added a C# runner that directs the generated SOAP proxy to the local endpoint.', 'Added automated mock tests and GitHub Actions; the Python mock test job passed.', 'Documented the evidence boundary: compatibility with the real UMMS server is not claimed.'],
+      plain: 'The stand demonstrates a safe way to test SOAP client calls against a local mock and retain the test result in GitHub Actions.',
+      status: 'Local test stand · CI passed',
     }
   ],
 };
@@ -621,7 +649,7 @@ export default function PortfolioShowcase() {
                 </button>
               )}
               {project.url ? (
-                <a className="lego-project-link" href={project.url} target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'Открыть живой проект' : 'Open live project'} ↗</a>
+                <a className="lego-project-link" href={project.url} target="_blank" rel="noopener noreferrer">{project.urlLabel || (language === 'ru' ? 'Открыть проект' : 'Open project')} ↗</a>
               ) : project.status ? (
                 <span className="lego-project-link lego-project-status">{project.status}</span>
               ) : null}
