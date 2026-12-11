@@ -29,7 +29,7 @@ Related materials may be grouped under one project contour where they belong tog
 
 ## Featured showcase (8 curated cards)
 
-The main showcase (`src/PortfolioShowcase.jsx`) presents **8 curated project cards** with bilingual (EN/RU) descriptions and links to both live documentation and source repositories:
+The main showcase (`src/PortfolioShowcase.jsx`) presents **11 curated project cards** with bilingual (EN/RU) descriptions and links to both live documentation and source repositories:
 
 1. **[API Documentation & Integration Analysis](https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/)** ([repository](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2)) — REST API reference (OpenAPI 3.1), Supabase Edge Function contracts, PostgreSQL data models, and Docs-as-Code validation.
 2. **[Oracle Global11 — Data Model & OLAP Architecture](https://ekatmoz88-alt.github.io/global11-demo-data-platform/)** ([repository](https://github.com/ekatmoz88-alt/global11-demo-data-platform)) — relational schema documentation, data dictionary, SQL Developer Data Modeler dimensional design, `Cube_1111` specification, and DMRS metadata catalogue.
@@ -38,7 +38,8 @@ The main showcase (`src/PortfolioShowcase.jsx`) presents **8 curated project car
 5. **[Network Schedule & Technical Documentation](https://ekatmoz88-alt.github.io/network-schedule-docs/)** ([repository](https://github.com/ekatmoz88-alt/network-schedule-docs)) — evidence-based network model documentation covering SpaceWire/Ethernet topology, packet transfer, wormhole routing, deadlock analysis, and time-slot scheduling boundaries.
 6. **[QuietGridLabs C4 Editor](https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/)** ([repository](https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor)) — interactive C4 architecture diagramming tool for modeling components, relationships, and multi-level views.
 7. **[UMMS SOAP Reference](https://umms-soap-reference.vercel.app/)** ([source repository](https://github.com/ekatmoz88-alt/territory-descriptor-unified)) — a separate reference built from the historical .NET SOAP proxy. Nine client operations are documented; the .NET 8 client was compiled and instantiated against a local test endpoint. A call to the real UMMS service is not confirmed.
-8. **[Agentic AI Workbench](https://github.com/ekatmoz88-alt/agentic-ai-workbench)** — a prototype coordinating five specialist agents (Analyst, Architect, Developer, Technical Writer and QA), with deterministic demo, local Ollama and remote LLM modes, plus an evaluation suite.
+8. **[UMMS Local SOAP Stand](https://github.com/ekatmoz88-alt/umms-local-stand)** — local SOAP 1.1 mock, C# proxy runner, and passing Python mock tests in GitHub Actions; compatibility with the real UMMS service is not claimed.
+9. **[Agentic AI Workbench](https://github.com/ekatmoz88-alt/agentic-ai-workbench)** — a prototype coordinating five specialist agents (Analyst, Architect, Developer, Technical Writer and QA), with deterministic demo, local Ollama and remote LLM modes, plus an evaluation suite.
 
 ## Additional independent repositories & case studies
 
