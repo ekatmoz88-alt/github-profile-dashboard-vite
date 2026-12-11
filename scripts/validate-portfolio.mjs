@@ -23,7 +23,7 @@ check(
 );
 check(
   showcase.includes("section: 'Практические проекты'") &&
-  showcase.includes("section: '11 projects — one approach'"),
+  showcase.includes("section: 'Practical Projects'"),
   'Showcase section labels must match the current RU and EN portfolio',
 );
 check(
