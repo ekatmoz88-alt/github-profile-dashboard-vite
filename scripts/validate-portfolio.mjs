@@ -31,6 +31,15 @@ check(
   'AI Claim Verification must have both RU and EN showcase cards',
 );
 check(
+  (showcase.match(/title: 'UMMS Local SOAP Stand[^']*'/g) || []).length === 2,
+  'UMMS Local SOAP Stand must have both RU and EN showcase cards',
+);
+check(
+  showcase.includes("repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand'") &&
+  showcase.includes('/actions/runs/48762220686'),
+  'UMMS Local SOAP Stand repository and CI result links are missing',
+);
+check(
   showcase.includes("repoUrl: 'https://github.com/ekatmoz88-alt/ai-claim-verification'"),
   'AI Claim Verification repository link is missing',
 );
