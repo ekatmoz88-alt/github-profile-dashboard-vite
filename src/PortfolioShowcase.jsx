@@ -270,8 +270,8 @@ const PROJECTS = {
       alt: 'SOAP message exchange between a C# client and a local test mock',
       intro: 'Built a local test stand for the historical UMMS SOAP client without connecting to the production service or using real personal data.',
       tasks: ['Recovered 9 legacy operations from the available generated C# SOAP proxy.', 'Implemented 12 SOAP operation handlers in the Python mock; this is an extended mock set, not a claim that the original service exposes 12 operations.', 'Added 3 Python tests: two unit tests and one contract test for the searchPersonFile response. The other operations do not yet have individual contract tests.', 'Full XSD validation is not implemented, and compatibility with the real UMMS server is not claimed.'],
-      plain: 'The project distinguishes the 9-operation legacy proxy set from the 12-handler mock and documents the current test coverage.'
-      status: 'Local test stand · CI passed',
+      plain: 'The project distinguishes the 9-operation legacy proxy set from the 12-handler mock and documents the current test coverage.',
+      status: '12 mock handlers · 3 focused tests',
     }
   ],
 };
