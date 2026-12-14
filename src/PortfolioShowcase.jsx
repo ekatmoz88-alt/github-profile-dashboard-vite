@@ -12,7 +12,7 @@ const PROJECTS = {
       illustration: 'api-exchange',
       alt: 'Два набора LEGO, соединённые для обмена деталями',
       intro: 'Документирование интерфейсов REST и SOAP, структуры запросов и ответов, а также правил обмена данными между системами.',
-      tasks: ['Описываю правила взаимодействия API.', 'Проверяю структуру запросов и ответов.', 'Работаю с данными PostgreSQL.', 'Описываю сценарии обмена информацией.'],
+      tasks: ['Описываю правила взаимодействия API.', 'Проверяю структуру запросов и ответов.', 'Сверяю описание API с контрактами и примерами.', 'Описываю сценарии обмена информацией.'],
       plain: 'Объясняю, как соединить две программы, чтобы они правильно обменивались данными.',
     },
     {
@@ -36,7 +36,7 @@ const PROJECTS = {
       illustration: 'territory-city',
       alt: 'Город из LEGO с соединёнными зданиями и дорогами',
       intro: 'Большой город LEGO состоит из зданий, дорог, станций и других элементов. Так же устроено ППО «Территория»: его компоненты выполняют разные задачи и взаимодействуют между собой. АРМ «Дешифратор» рассматривается отдельно — это автономное рабочее место со своей логикой и локальным хранением данных',
-      tasks: ['Изучаю структуру ППО «Территория» и границы его подсистем.', 'Анализирую структуры данных Oracle и таблицы CORE_*.', 'Описываю взаимодействие компонентов и SOAP-интерфейсы.', 'Отдельно рассматриваю АРМ «Дешифратор», его локальное хранилище SQLite и работу с электронными досье.'],
+      tasks: ['Изучаю структуру ППО «Территория» и границы его подсистем.', 'Анализирую структуры данных Oracle и таблицы CORE_*.', 'Описываю взаимодействие компонентов и SOAP-интерфейсы.', 'Отдельно рассматриваю АРМ «Дешифратор», его собственную логику, локальное хранение данных и работу с электронными досье.'],
       plain: 'Показываю, из каких частей состоит ППО «Территория», как взаимодействуют его компоненты и как отдельно устроено АРМ «Дешифратор»',
     },
     {
@@ -147,8 +147,8 @@ const PROJECTS = {
       subtitle: 'REST & SOAP contracts, schemas, and validation',
       illustration: 'api-exchange',
       alt: 'Two LEGO sets connected to exchange parts',
-      intro: 'OpenAPI 3.1 and WSDL/XML specs covering endpoints, auth flows, and CI checks via Spectral and Redocly CLI.',
-      tasks: ['Describe API interaction rules.', 'Review request and response structures.', 'Work with PostgreSQL data.', 'Document information-exchange scenarios.'],
+      intro: 'Documentation and analysis of REST and SOAP interfaces, request and response structures, and integration rules.',
+      tasks: ['Describe API interaction rules.', 'Review request and response structures.', 'Compare API documentation with contracts and examples.', 'Document information-exchange scenarios.'],
       plain: 'I explain how to connect two applications so they can exchange data correctly.',
     },
     {
@@ -172,7 +172,7 @@ const PROJECTS = {
       illustration: 'territory-city',
       alt: 'Connected LEGO city with buildings and roads',
       intro: 'A large LEGO city consists of buildings, roads, stations, and connected districts. The PPO Territory system and the standalone ARM Deshifrator have distinct responsibilities and runtime boundaries while exchanging data under defined rules.',
-      tasks: ['Define subsystem responsibilities and runtime boundaries.', 'Analyze component relationships and exchange formats.', 'Investigate database structures and table dictionaries.', 'Document system interactions and SOAP interfaces.', 'Separately analyze ARM Deshifrator: its features, local storage, and dossier workflows.'],
+      tasks: ['Define subsystem responsibilities and runtime boundaries.', 'Analyze component relationships and exchange formats.', 'Investigate database structures and table dictionaries.', 'Document system interactions and SOAP interfaces.', 'Separately investigate ARM Deshifrator, including its own logic, local data storage, and dossier workflows.'],
       plain: 'I show how the PPO Territory system is structured, how its components interact, and how the standalone ARM Deshifrator works.',
     },
     {
@@ -182,7 +182,7 @@ const PROJECTS = {
       subtitle: 'Source-based architecture and protocol analysis',
       illustration: 'architecture-models',
       alt: 'Several LEGO architecture models',
-      intro: 'Reverse-engineering C/C++ repositories into C4 models, UML sequence diagrams, and interface specs.',
+      intro: 'Investigation of software structure and component relationships, with architecture findings checked against available source code.',
       tasks: ['Study software system structures.', 'Analyze relationships between components.', 'Create architecture diagrams.', 'Describe how systems work.'],
       plain: 'I examine existing system architectures and show how they are structured.',
     },
@@ -279,8 +279,8 @@ const PROJECTS = {
 const COPY = {
   ru: {
     eyebrow: 'ПОРТФОЛИО · ИССЛЕДОВАНИЕ · ПРОВЕРКА ДОКУМЕНТАЦИИ',
-    title: 'Исследую системы. Проверяю документацию и схемы.',
-    intro: 'Настраиваю инструкции для ИИ-агентов, исследую исходный код и проверяю созданную ИИ документацию и схемы на соответствие реальной логике программ.',
+    title: 'Исследую работу систем и ИИ-агентов. Проверяю решения и результаты.',
+    intro: 'Сопоставляю ход выполнения задач, решения, данные и артефакты с исходным кодом, контрактами и результатами проверок. Отделяю подтверждённые факты от предположений.',
     section: 'Практические проекты',
 
     note: 'В карточках — содержание проектов и выполненные технические задачи.',
@@ -291,8 +291,8 @@ const COPY = {
   },
   en: {
     eyebrow: 'PORTFOLIO · SYSTEMS ANALYSIS · TECHNICAL WRITING',
-    title: 'I investigate systems and explain how they work.',
-    intro: 'I analyze software, APIs, integrations and databases. I examine component relationships, reconstruct missing documentation and turn technical information into clear diagrams and instructions.',
+    title: 'I investigate AI workflows and software systems.',
+    intro: 'I examine task execution, agent decisions, data and artifacts, then verify the results against source code, contracts and test evidence. I distinguish confirmed facts from assumptions.',
     section: 'Practical Projects',
 
     note: 'LEGO is a visual metaphor. The descriptions below reflect the actual project work.',
