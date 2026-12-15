@@ -62,8 +62,10 @@
 
 ### GitHub Profile Dashboard
 
-**Канонический репозиторий:** [github-profile-dashboard-vite](https://github.com/ekatmoz88-alt/github-profile-dashboard-vite)  
-**Публикация:** [Live dashboard](https://github-profile-dashboard-vite.vercel.app/)  
+**Канонический репозиторий:** [github-profile-dashboard-vite](https://github.com/ekatmoz88-alt/github-profile-dashboard-vite)
+
+**Публикация:** [Live dashboard](https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/)
+
 **Аудит:** [Portfolio audit](https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/portfolio-audit.html)
 
 **Репозиторий-дубль:** `github-profile-dashboard-vite-public` — оставлен README-указатель. Параллельная версия не используется как самостоятельный Dashboard.

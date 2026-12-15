@@ -32,11 +32,11 @@ Investigation of AI agents and software systems: examining task execution, decis
 [Repository](https://github.com/ekatmoz88-alt/agentic-ai-workbench)
 
 ### AI Claim Verification
-- Verification of technical claims against source code, configuration, and CI results.
-- The LLM proposes a status and supporting evidence.
-- A deterministic controller sets the final status and publication permission.
+- A Python CLI validates structured claim/evidence records against JSON Schema, checks local Git commit, blob, line-range and line-hash anchors, and applies ACV-METHOD 2.0 rules.
+- It emits `verification_status` and `publication_allowed`; that flag does not publish to GitHub and an unconfirmed status is not automatically equivalent to a denied flag.
+- The tool does not call an LLM or fetch external URLs. The repository CI runs the test suite and a fixture check; it is not an integration that gates publication in other repositories.
 
-[Repository](https://github.com/ekatmoz88-alt/ai-claim-verification)
+[Repository](https://github.com/ekatmoz88-alt/ai-claim-verification) · [Verifier source](https://github.com/ekatmoz88-alt/ai-claim-verification/blob/main/src/verify.py) · [CI workflow](https://github.com/ekatmoz88-alt/ai-claim-verification/blob/main/.github/workflows/verify.yml)
 
 ## Additional work
 

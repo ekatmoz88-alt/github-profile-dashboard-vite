@@ -32,11 +32,11 @@
 [Репозиторий](https://github.com/ekatmoz88-alt/agentic-ai-workbench)
 
 ### AI Claim Verification
-- Проверка технических утверждений по исходному коду, конфигурации и результатам CI.
-- LLM предлагает статус и доказательства.
-- Итоговый статус и допуск к публикации определяет детерминированный контроллер.
+- Python CLI проверяет структурированные записи утверждений и доказательств по JSON Schema, сверяет локальные Git-якоря (commit, blob, диапазон строк и хэш строк) и применяет правила ACV-METHOD 2.0.
+- Формирует `verification_status` и `publication_allowed`; этот флаг сам ничего не публикует в GitHub, а статус `unconfirmed` не обязательно означает запрет по флагу.
+- Инструмент не вызывает LLM и не загружает внешние URL. CI репозитория запускает тесты и проверку fixture, но не блокирует публикацию в других репозиториях.
 
-[Репозиторий](https://github.com/ekatmoz88-alt/ai-claim-verification)
+[Репозиторий](https://github.com/ekatmoz88-alt/ai-claim-verification) · [Исходный код проверяющего модуля](https://github.com/ekatmoz88-alt/ai-claim-verification/blob/main/src/verify.py) · [CI workflow](https://github.com/ekatmoz88-alt/ai-claim-verification/blob/main/.github/workflows/verify.yml)
 
 ## Другие работы
 
