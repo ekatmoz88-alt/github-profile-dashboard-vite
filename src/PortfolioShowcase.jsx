@@ -12,7 +12,7 @@ const PROJECTS = {
       illustration: 'api-exchange',
       alt: 'Два набора LEGO, соединённые для обмена деталями',
       intro: 'Два набора LEGO — машина и робот. Чтобы они работали вместе, нужно понять, как соединить их детали и организовать обмен.',
-      tasks: ['Описываю правила взаимодействия API.', 'Проверяю структуру запросов и ответов.', 'Работаю с данными PostgreSQL.', 'Описываю сценарии обмена информацией.'],
+      tasks: ['Описываю правила взаимодействия API.', 'Проверяю структуру запросов и ответов.', 'Сверяю описание API с примерами запросов и ответов.', 'Описываю сценарии обмена информацией.'],
       plain: 'Объясняю, как соединить две программы, чтобы они правильно обменивались данными.',
     },
     {
@@ -122,7 +122,7 @@ const PROJECTS = {
       illustration: 'api-exchange',
       alt: 'Two LEGO sets connected to exchange parts',
       intro: 'Imagine two LEGO sets: a car and a robot. To make them work together, you need to understand how their parts connect and how information is exchanged.',
-      tasks: ['Describe API interaction rules.', 'Review request and response structures.', 'Work with PostgreSQL data.', 'Document information-exchange scenarios.'],
+      tasks: ['Describe API interaction rules.', 'Review request and response structures.', 'Compare API descriptions with request and response examples.', 'Document information-exchange scenarios.'],
       plain: 'I explain how to connect two applications so they can exchange data correctly.',
     },
     {
@@ -226,28 +226,28 @@ const PROJECTS = {
 
 const COPY = {
   ru: {
-    eyebrow: 'ПОРТФОЛИО · СИСТЕМНЫЙ АНАЛИЗ · ТЕХНИЧЕСКОЕ ПИСАТЕЛЬСТВО',
-    title: 'Изучаю системы. Объясняю, как они устроены.',
-    intro: 'Я анализирую программы, API, интеграции и базы данных. Разбираю связи между компонентами, восстанавливаю недостающую документацию и превращаю техническую информацию в понятные схемы и инструкции.',
-    section: '9 проектов — один подход',
+    eyebrow: 'AI VALIDATION · ТЕХНИЧЕСКИЙ АНАЛИЗ · ПРОВЕРКА РЕЗУЛЬТАТОВ ИИ',
+    title: 'Проверяю результаты ИИ. Ищу подтверждения в источниках.',
+    intro: 'Моя специализация — независимая проверка результатов, созданных ИИ: кода, документации, архитектурных схем и технических решений. Сопоставляю их с исходными требованиями, спецификациями, исходным кодом и результатами тестов. Не разрабатываю модели ИИ.',
+    section: '9 проектов — техническая база и примеры анализа',
 
-    note: 'LEGO — визуальная метафора. Ниже описаны реальные задачи.',
+    note: 'LEGO — визуальная метафора. Проекты ниже показывают технический анализ, работу с кодом, API, архитектурой и документацией. Они не заявляются как завершённые аудиты ИИ-результатов.',
     tasks: 'Что я делаю в проекте',
     plain: 'Простыми словами',
-    closingTitle: 'Что объединяет эти проекты',
-    closing: 'Найти элементы системы → понять назначение каждого → разобраться в связях → проверить логику работы → описать результат. Я изучаю устройство систем, анализирую их компоненты и связи, проверяю логику работы и создаю документацию, по которой другим специалистам проще понимать, поддерживать и развивать программное обеспечение.',
+    closingTitle: 'Как устроена проверка результата ИИ',
+    closing: 'Запрос → результат ИИ → автоматические проверки → независимые тесты → сверка с требованиями → проверка безопасности → заключение. Автоматические инструменты помогают найти часть ошибок, но окончательный вывод делается только после проверки доказательств.',
   },
   en: {
-    eyebrow: 'PORTFOLIO · SYSTEMS ANALYSIS · TECHNICAL WRITING',
-    title: 'I investigate systems and explain how they work.',
-    intro: 'I analyze software, APIs, integrations and databases. I examine component relationships, reconstruct missing documentation and turn technical information into clear diagrams and instructions.',
-    section: '9 projects — one approach',
+    eyebrow: 'AI VALIDATION · TECHNICAL ANALYSIS · OUTPUT REVIEW',
+    title: 'I validate AI outputs against evidence.',
+    intro: 'My focus is the independent review of AI-generated code, technical documentation, architecture diagrams and technical decisions. I compare outputs with the original requirements, specifications, source code and test results. I do not develop AI models.',
+    section: '9 projects — technical foundations and analysis examples',
 
-    note: 'LEGO is a visual metaphor. The descriptions below reflect the actual project work.',
+    note: 'LEGO is a visual metaphor. These projects demonstrate technical analysis across code, APIs, architecture and documentation. They are not presented as completed AI-output audits.',
     tasks: 'What I do in each project',
     plain: 'In simple terms',
-    closingTitle: 'What connects these projects',
-    closing: 'Identify system elements → understand each element’s purpose → map relationships → verify behavior → document the result. I investigate how systems are built, analyze their components and connections, verify how they work and create documentation that helps other specialists understand, maintain and extend the software.',
+    closingTitle: 'How an AI output is validated',
+    closing: 'Prompt → AI output → automated checks → independent tests → requirements comparison → security review → evidence-based conclusion. Automated tools catch some issues, but the final decision follows evidence review.',
   },
 };
 
@@ -273,6 +273,24 @@ export default function PortfolioShowcase() {
         <h3>{copy.section}</h3>
         <p>{copy.note}</p>
       </div>
+
+      <section className="validation-method" aria-labelledby="validation-method-title">
+        <h3 id="validation-method-title">{language === 'ru' ? 'Моя методика проверки' : 'My validation method'}</h3>
+        <p>{language === 'ru' ? 'Проверка проходит по четырём слоям. Если данных недостаточно, это отмечается отдельно — пробелы не заполняются догадками.' : 'The review follows four layers. If evidence is missing, the gap is reported rather than filled with assumptions.'}</p>
+        <ol>
+          {(language === 'ru' ? [
+            ['01 · Автоматический анализ', 'Статические анализаторы, поиск небезопасных конструкций и проверка зависимостей.'],
+            ['02 · Выполнение и тесты', 'Проверка граничных случаев, интеграций и поведения при ошибках.'],
+            ['03 · Соответствие требованиям', 'Сверка с исходным запросом, API-контрактом и спецификацией.'],
+            ['04 · Безопасность и вывод', 'Проверка рисков, фиксация доказательств и обоснованный вердикт.']
+          ] : [
+            ['01 · Automated analysis', 'Static analyzers, unsafe-pattern checks and dependency scanning.'],
+            ['02 · Execution and tests', 'Edge cases, integrations and error-path behavior.'],
+            ['03 · Requirements compliance', 'Comparison with the original request, API contract and specification.'],
+            ['04 · Security and conclusion', 'Risk review, evidence capture and a justified verdict.']
+          ]).map(([title, description]) => <li key={title}><strong>{title}</strong><span>{description}</span></li>)}
+        </ol>
+      </section>
 
       <div className="lego-project-grid">
         {PROJECTS[language].map((project) => (
