@@ -262,7 +262,7 @@ const PROJECTS = {
     {
       number: '11',
       title: 'UMMS Local SOAP Stand',
-      url: 'https://github.com/ekatmoz88-alt/umms-local-stand/actions/runs/48762220686',
+      url: 'https://github.com/ekatmoz88-alt/umms-local-stand/actions/runs/49795737841',
       urlLabel: 'GitHub Actions result',
       repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand',
       subtitle: 'Local SOAP 1.1 testing for a generated C# client proxy',
@@ -271,7 +271,7 @@ const PROJECTS = {
       intro: 'Built a local test stand for the historical UMMS SOAP client without connecting to the production service or using real personal data.',
       tasks: ['Recovered 9 legacy operations from the available generated C# SOAP proxy.', 'Implemented three operations in the Python mock: searchPersonFile, processS3, and rollbackS3.', 'Added three Python tests for the rollbackS3 request structure and handling. Separate tests for searchPersonFile and processS3 are not claimed.', 'Full XSD validation is not implemented, and compatibility with the real UMMS server is not claimed.'],
       plain: 'The project distinguishes the nine operations found in the C# proxy from the three operations implemented in the local mock. The three Python tests cover selected rollbackS3 scenarios.',
-      status: '12 mock handlers · 3 focused tests',
+      status: '3 mock operations · 3 rollbackS3 tests',
     }
   ],
 };
