@@ -300,6 +300,7 @@ function App() {
         </div>
         <div className="topbar-right">
           <nav className="track-switch" aria-label="Выбор портфолио">
+            <a href="https://ekatmoz88-alt.github.io/">Главная страница</a>
             <a href={`${import.meta.env.BASE_URL}?role=ai-qa`}>Работа с ИИ</a>
             <a href={`${import.meta.env.BASE_URL}?role=tw-sa`}>Техническая документация</a>
           </nav>
