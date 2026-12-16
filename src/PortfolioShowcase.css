@@ -87,3 +87,43 @@
 .lego-project-link + .lego-project-link {
   margin-left: 14px;
 }
+
+
+/* Evidence-based AI output validation method */
+.validation-method {
+  margin: 22px 0;
+  padding: 22px 24px;
+  border: 1px solid #d9e1e8;
+  border-radius: 10px;
+  background: #f7f9fb;
+  color: #273443;
+}
+.validation-method h3 { margin: 0 0 7px; font-size: 17px; }
+.validation-method > p { margin: 0 0 16px; color: #5d6874; font-size: 12px; line-height: 1.6; }
+.validation-method ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: validation;
+}
+.validation-method li {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px;
+  border: 1px solid #e0e6eb;
+  border-radius: 7px;
+  background: #fff;
+}
+.validation-method li strong { color: #344b63; font-size: 11px; }
+.validation-method li span { color: #5d6771; font-size: 11px; line-height: 1.5; }
+@media (max-width: 900px) {
+  .validation-method ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .validation-method { padding: 17px; }
+  .validation-method ol { grid-template-columns: 1fr; }
+}
