@@ -303,6 +303,91 @@ const COPY = {
   },
 };
 
+function OrdersApiDemo({ language, onClose }) {
+  const [operation, setOperation] = useState('list');
+  const [orderId, setOrderId] = useState('1001');
+  const [status, setStatus] = useState('pending');
+
+  const baseUrl = 'https://ajnslobbgvnsoyezboqa.supabase.co/functions/v1/orders-api';
+  const isRu = language === 'ru';
+  const path = operation === 'list' ? '/orders?limit=50&offset=0'
+    : operation === 'get' ? `/orders/${encodeURIComponent(orderId || '1001')}`
+    : '/orders';
+  const method = operation === 'create' ? 'POST' : 'GET';
+  const body = operation === 'create' ? { status } : null;
+  const response = operation === 'list'
+    ? [{ id: 1001, status: 'pending', created_at: '2026-11-07T10:30:00Z' }]
+    : operation === 'get'
+      ? { id: Number(orderId) || 1001, status: 'pending', created_at: '2026-11-07T10:30:00Z' }
+      : { id: 1003, status, created_at: '2026-11-07T10:30:00Z' };
+
+  const requestPreview = [
+    `${method} ${baseUrl}${path}`,
+    'Headers:',
+    '  apikey: <SUPABASE_PUBLISHABLE_KEY>',
+    '  Authorization: Bearer <SUPABASE_ACCESS_TOKEN>',
+    ...(body ? ['  Content-Type: application/json', '', 'Body:', JSON.stringify(body, null, 2)] : []),
+  ].join('\n');
+
+  return (
+    <section className="orders-api-demo" aria-label={isRu ? 'Интерактивная панель Orders API' : 'Orders API interactive panel'}>
+      <div className="orders-api-demo__heading">
+        <div>
+          <h3>{isRu ? 'Интерактивная панель Orders API' : 'Orders API interactive panel'}</h3>
+          <p>{isRu ? 'Соберите пример HTTP-запроса и посмотрите ожидаемый формат ответа.' : 'Build an example HTTP request and inspect the expected response format.'}</p>
+        </div>
+        <button type="button" onClick={onClose} className="orders-api-demo__close">
+          {isRu ? 'Закрыть' : 'Close'} ×
+        </button>
+      </div>
+      <div className="orders-api-demo__controls">
+        <label>
+          {isRu ? 'Операция' : 'Operation'}
+          <select value={operation} onChange={(event) => setOperation(event.target.value)}>
+            <option value="list">{isRu ? 'Получить список заказов' : 'List orders'}</option>
+            <option value="get">{isRu ? 'Получить заказ по ID' : 'Get order by ID'}</option>
+            <option value="create">{isRu ? 'Создать заказ' : 'Create order'}</option>
+          </select>
+        </label>
+        {operation === 'get' && (
+          <label>
+            ID заказа
+            <input value={orderId} onChange={(event) => setOrderId(event.target.value)} inputMode="numeric" />
+          </label>
+        )}
+        {operation === 'create' && (
+          <label>
+            {isRu ? 'Статус заказа' : 'Order status'}
+            <select value={status} onChange={(event) => setStatus(event.target.value)}>
+              <option value="pending">pending</option>
+              <option value="shipped">shipped</option>
+              <option value="delivered">delivered</option>
+            </select>
+          </label>
+        )}
+      </div>
+      <div className="orders-api-demo__columns">
+        <div>
+          <h4>{isRu ? 'Пример запроса' : 'Request preview'}</h4>
+          <pre>{requestPreview}</pre>
+        </div>
+        <div>
+          <h4>{isRu ? 'Пример ответа' : 'Example response'}</h4>
+          <pre>{JSON.stringify(response, null, 2)}</pre>
+        </div>
+      </div>
+      <p className="orders-api-demo__note">
+        {isRu
+          ? 'Это безопасный просмотр примера: запрос на сервер не отправляется. Для реального вызова нужны ключ Supabase и токен авторизации.'
+          : 'This is a safe preview: no request is sent to the server. A Supabase API key and an authentication token are required for a live call.'}
+      </p>
+      <a href="https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/" target="_blank" rel="noopener noreferrer">
+        {isRu ? 'Открыть полную документацию API ↗' : 'Open full API documentation ↗'}
+      </a>
+    </section>
+  );
+}
+
 export default function PortfolioShowcase() {
   const [language, setLanguage] = useState('ru');
   const [showOrdersDemo, setShowOrdersDemo] = useState(false);
