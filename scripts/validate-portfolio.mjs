@@ -6,11 +6,28 @@ const showcase = read('src/PortfolioShowcase.jsx');
 const app = read('src/App.jsx');
 const rolePortfolio = read('src/RolePortfolio.jsx');
 const workflow = read('.github/workflows/pages.yml');
+const resume = read('public/resume.html');
 
 const errors = [];
 const check = (condition, message) => {
   if (!condition) errors.push(message);
 };
+
+const skillLinks = [...resume.matchAll(/<a class="chip chip-link[^"]*" href="#([^"]+)">([^<]+)<\/a>/g)];
+const skillTargets = new Set([...resume.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
+check(skillLinks.length === 4, 'Resume professional-focus chips must be clickable project links');
+for (const [, target] of skillLinks) {
+  check(skillTargets.has(target), `Resume skill link has no matching project: #${target}`);
+}
+for (const [label, target] of [
+  ['Анализ исходного кода', 'project-ai-claim'],
+  ['Docs-as-Code · CI', 'project-api-docs'],
+]) {
+  check(
+    skillLinks.some(([, href, text]) => href === target && text === label),
+    `Resume skill link is missing or points to the wrong project: ${label}`,
+  );
+}
 
 check(!/https:\/\/:\/\//.test(showcase), 'Malformed GitHub URL remains in PortfolioShowcase.jsx');
 check(
