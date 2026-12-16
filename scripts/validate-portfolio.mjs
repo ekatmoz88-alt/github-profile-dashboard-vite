@@ -103,11 +103,11 @@ for (const value of liveUrls) {
 }
 
 check(!app.includes('dbstationary-architecture-docs'), 'Dashboard still lists the unavailable DBStationary repository');
-check(app.includes('agentic-ai-workbench'), 'Dashboard is missing the Agentic AI Workbench repository');
+check(rolePortfolio.includes('agentic-ai-workbench'), 'AI work section is missing the Agentic AI Workbench repository');
 check(showcase.includes('Репозиторий GitHub') && showcase.includes('GitHub repository'), 'Showcase cards are missing explicit GitHub repository links in both languages');
 check(!app.includes('FINAL_RESEARCH_REPORT'), 'Dashboard still links to missing FINAL_RESEARCH_REPORT files');
 check(
-  app.includes('https://ekatmoz88-alt.github.io/territory-descriptor-unified/'),
+  rolePortfolio.includes('https://ekatmoz88-alt.github.io/territory-descriptor-unified/'),
   'Territory card does not link to the Territory documentation site',
 );
 check(
