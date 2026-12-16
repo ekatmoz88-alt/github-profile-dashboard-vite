@@ -352,7 +352,7 @@ function OrdersApiDemo({ language, onClose }) {
         {operation === 'get' && (
           <label>
             ID заказа
-            <input value={orderId} onChange={(event) => setOrderId(event.target.value)} inputMode="numeric" />
+            <input type="number" min="1" value={orderId} onChange={(event) => setOrderId(event.target.value)} inputMode="numeric" />
           </label>
         )}
         {operation === 'create' && (
