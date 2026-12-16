@@ -41,8 +41,7 @@ export default function RolePortfolio({ role }) {
     <header className="role-header">
       <a className="role-brand" href={BASE}>Портфолио</a>
       <nav className="role-nav" aria-label="Навигация по портфолио">
-        <a href="https://ekatmoz88-alt.github.io/">Главная страница</a>
-        <a href={BASE}>Все проекты</a>
+        <a href={BASE}>Главная страница</a>
         <a href={`${BASE}?role=ai-qa`} aria-current={role === 'ai-qa' ? 'page' : undefined}>Работа с ИИ</a>
         <a href={`${BASE}?role=tw-sa`} aria-current={role === 'tw-sa' ? 'page' : undefined}>Техническая документация</a>
       </nav>
