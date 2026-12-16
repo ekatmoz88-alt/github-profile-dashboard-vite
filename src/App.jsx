@@ -2,17 +2,18 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
 import RolePortfolio from './RolePortfolio';
 
 const BASE = import.meta.env.BASE_URL;
-const selectedRole = new URLSearchParams(window.location.search).get('role');
+const params = new URLSearchParams(window.location.search);
+const showProjects = params.get('view') === 'projects'
+  || params.has('role');
 
 function HomePage() {
   return (
     <div className="app-shell">
       <header className="topbar">
         <div className="brand"><span>Портфолио</span></div>
-        <nav className="track-switch" aria-label="Основные разделы">
-          <a href={BASE} aria-current="page">Главная страница</a>
-          <a href={`${BASE}?role=ai-qa`}>Работа с ИИ</a>
-          <a href={`${BASE}?role=tw-sa`}>Техническая документация</a>
+        <nav className="track-switch" aria-label="Основная навигация">
+          <a href={BASE} aria-current="page">Главная</a>
+          <a href={`${BASE}?view=projects`}>Проекты</a>
         </nav>
       </header>
 
@@ -21,23 +22,17 @@ function HomePage() {
           <p className="home-eyebrow">ПОРТФОЛИО · АНАЛИЗ · ПРОВЕРКА</p>
           <h1>Исследование программных систем и проверка результатов работы ИИ</h1>
           <p className="home-intro">
-            Анализирую устройство программных систем, проверяю техническую документацию
-            и результаты работы ИИ по исходному коду, контрактам и доступным тестам.
+            Анализ программных систем, технической документации и AI-workflow.
+            Проверка утверждений по исходному коду, контрактам и доступным тестам.
           </p>
         </section>
 
-        <section className="home-sections" aria-label="Разделы портфолио">
-          <a className="home-section-card" href={`${BASE}?role=tw-sa`}>
+        <section className="home-sections" aria-label="Проекты">
+          <a className="home-section-card" href={`${BASE}?view=projects`}>
             <span className="home-card-number">01</span>
-            <h2>Техническая документация</h2>
-            <p>API, системный анализ, архитектура, структуры данных и проверка документации по источникам.</p>
-            <span className="home-card-link">Открыть раздел ↗</span>
-          </a>
-          <a className="home-section-card" href={`${BASE}?role=ai-qa`}>
-            <span className="home-card-number">02</span>
-            <h2>Работа с ИИ</h2>
-            <p>Исследование AI-workflow, проверка утверждений, артефактов и результатов работы агентов.</p>
-            <span className="home-card-link">Открыть раздел ↗</span>
+            <h2>Проекты</h2>
+            <p>Практические работы по документации, анализу систем, исследованию и проверке ИИ.</p>
+            <span className="home-card-link">Смотреть проекты ↗</span>
           </a>
         </section>
       </main>
@@ -55,8 +50,8 @@ function HomePage() {
 }
 
 export default function App() {
-  if (selectedRole === 'ai-qa' || selectedRole === 'tw-sa') {
-    return <><RolePortfolio role={selectedRole} /><SpeedInsights /></>;
+  if (showProjects) {
+    return <><RolePortfolio /><SpeedInsights /></>;
   }
   return <HomePage />;
 }
