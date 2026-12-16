@@ -53,7 +53,7 @@ check(
 );
 check(
   showcase.includes("repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand'") &&
-  showcase.includes('/actions/runs/48762220686'),
+  showcase.includes('/actions/runs/49795737841'),
   'UMMS Local SOAP Stand repository and CI result links are missing',
 );
 check(
