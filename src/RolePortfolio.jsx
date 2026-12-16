@@ -14,10 +14,10 @@ export default function RolePortfolio() {
       </header>
       <main className="role-main">
         <section className="role-hero">
-          <p className="role-eyebrow">AI SYSTEMS AUDIT · WORKFLOW VALIDATION</p>
-          <h1>Аудит ИИ-систем и рабочих процессов AI-агентов</h1>
-          <p className="role-intro">Проверка логики работы ИИ, достоверности результатов и соответствия документации фактическому устройству программных систем.</p>
-          <p className="role-focus">Главный принцип: результат ИИ считается подтверждённым только тогда, когда его можно проверить по независимым данным, исходному коду или тестам.</p>
+          <p className="role-eyebrow">AI VALIDATION · OUTPUT QUALITY · TECHNICAL ANALYSIS</p>
+          <h1>AI Validation Analyst</h1>
+          <p className="role-intro">Анализирую и проверяю результаты, созданные ИИ: программный код, техническую документацию, архитектурные схемы и технические решения.</p>
+          <p className="role-focus">ИИ предлагает результат. Я сверяю его с исходным заданием, спецификациями, исходным кодом и тестами. Вывод — только по проверяемым доказательствам.</p>
         </section>
         <PortfolioShowcase />
       </main>
