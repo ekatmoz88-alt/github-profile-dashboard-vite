@@ -133,9 +133,9 @@ const PROJECTS = {
       illustration: 'api-exchange',
       alt: 'Обмен SOAP-сообщениями между C#-клиентом и локальной тестовой заглушкой',
       intro: 'Восстановила описание исторического SOAP-интерфейса по C#-прокси и собрала локальный mock-стенд для проверки взаимодействия клиента с заглушкой.',
-      tasks: ['Восстановила 9 legacy-операций по доступному C# SOAP-прокси.', 'Реализовала в Python Mock-сервере 12 обработчиков SOAP-операций; это расширенный набор заглушки, а не утверждение о 12 операциях исходного сервиса.', 'Добавила 3 Python-теста: два Unit-теста и один Contract-тест для searchPersonFile. Остальные операции пока не имеют отдельного Contract-покрытия.', 'Полная XSD-валидация не реализована; совместимость с настоящим сервером UMMS не подтверждена.'],
-      plain: 'Разделяю восстановленный legacy-контракт из 9 операций и расширенный Mock-сервер из 12 обработчиков. Contract-тест проверяет структуру ответа searchPersonFile.',
-      status: '12 mock handlers · 3 focused tests',
+      tasks: ['Восстановила 9 legacy-операций по доступному C# SOAP-прокси.', 'Реализовала в Python mock три операции: searchPersonFile, processS3 и rollbackS3.', 'Добавила три Python-теста для проверки структуры запроса и обработки rollbackS3. Отдельные тесты для searchPersonFile и processS3 не заявляются.', 'Полная XSD-валидация не реализована; совместимость с настоящим сервером UMMS не подтверждена.'],
+      plain: 'Разделяю девять операций, найденных в C#-прокси, и три операции локального mock. Три Python-теста проверяют только выбранные сценарии rollbackS3.',
+      status: '3 mock operations · 3 rollbackS3 tests',
     }
   ],
   en: [
@@ -269,8 +269,8 @@ const PROJECTS = {
       illustration: 'api-exchange',
       alt: 'SOAP message exchange between a C# client and a local test mock',
       intro: 'Built a local test stand for the historical UMMS SOAP client without connecting to the production service or using real personal data.',
-      tasks: ['Recovered 9 legacy operations from the available generated C# SOAP proxy.', 'Implemented 12 SOAP operation handlers in the Python mock; this is an extended mock set, not a claim that the original service exposes 12 operations.', 'Added 3 Python tests: two unit tests and one contract test for the searchPersonFile response. The other operations do not yet have individual contract tests.', 'Full XSD validation is not implemented, and compatibility with the real UMMS server is not claimed.'],
-      plain: 'The project distinguishes the 9-operation legacy proxy set from the 12-handler mock and documents the current test coverage.',
+      tasks: ['Recovered 9 legacy operations from the available generated C# SOAP proxy.', 'Implemented three operations in the Python mock: searchPersonFile, processS3, and rollbackS3.', 'Added three Python tests for the rollbackS3 request structure and handling. Separate tests for searchPersonFile and processS3 are not claimed.', 'Full XSD validation is not implemented, and compatibility with the real UMMS server is not claimed.'],
+      plain: 'The project distinguishes the nine operations found in the C# proxy from the three operations implemented in the local mock. The three Python tests cover selected rollbackS3 scenarios.',
       status: '12 mock handlers · 3 focused tests',
     }
   ],
