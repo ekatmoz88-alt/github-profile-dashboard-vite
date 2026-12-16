@@ -25,12 +25,12 @@ const PROJECTS = {
 };
 const COPY = {
   'ai-qa': {
-    ru: { eyebrow: 'ИССЛЕДОВАНИЕ AI-WORKFLOW · ДОКАЗАТЕЛЬНАЯ ПРОВЕРКА', title: 'Исследование AI-workflow и проверка результатов', intro: 'Исследую последовательность этапов, данные и артефакты AI-агентов на примере доступных проектов. Сверяю технические утверждения с исходным кодом, контрактами и тестами.', focus: 'Описываю только то, что подтверждается кодом и проверками; отделяю реализованные функции от ограничений и незавершённых интеграций.', projects: 'Практические проекты', home: 'Главная страница', open: 'Открыть проект', lang: 'Язык' },
+    ru: { eyebrow: 'ИССЛЕДОВАНИЕ AI-WORKFLOW · ДОКАЗАТЕЛЬНАЯ ПРОВЕРКА', title: 'Исследование AI-workflow и проверка результатов', intro: 'Исследую последовательность этапов, данные и артефакты AI-агентов на примере доступных проектов. Сверяю технические утверждения с исходным кодом, контрактами и тестами.', focus: 'Описываю только то, что подтверждается кодом и проверками; отделяю реализованные функции от ограничений и незавершённых интеграций.', projects: 'Практические проекты', home: 'Все проекты', open: 'Открыть проект', lang: 'Язык' },
     en: { eyebrow: 'AI WORKFLOW INVESTIGATION · EVIDENCE-BASED VALIDATION', title: 'Investigating AI Workflows and Validating Their Outputs', intro: 'I examine workflow stages, data and artifacts in available projects, then verify technical claims against source code, contracts and tests.', focus: 'I describe only what source code and checks support, distinguishing implemented behavior from limitations and unfinished integrations.', projects: 'Practical projects', home: 'Home page', open: 'Open project', lang: 'Language' },
   },
   'tw-sa': {
     ru: { eyebrow: 'API · SYSTEM ANALYSIS · DOCS-AS-CODE', title: 'Технический писатель / Системный аналитик', intro: 'Документирование REST и SOAP API, анализ программных систем и баз данных, восстановление архитектуры по исходному коду, создание схем и спецификаций.', focus: 'Фокус на понятных API-контрактах, точных моделях данных, архитектурных представлениях и документации, которую можно проверять и сопровождать.', projects: 'Проекты и технические кейсы', home: 'Все направления', open: 'Открыть проект', lang: 'Язык' },
-    en: { eyebrow: 'API · SYSTEM ANALYSIS · DOCS-AS-CODE', title: 'Technical Writer / Systems Analyst', intro: 'Documenting REST and SOAP APIs, analyzing software systems and databases, reconstructing architecture from source code, and creating diagrams and specifications.', focus: 'Focused on clear API contracts, accurate data models, architecture views and documentation that can be validated and maintained.', projects: 'Projects and technical case studies', home: 'All tracks', open: 'Open project', lang: 'Language' },
+    en: { eyebrow: 'API · SYSTEM ANALYSIS · DOCS-AS-CODE', title: 'Technical Writer / Systems Analyst', intro: 'Documenting REST and SOAP APIs, analyzing software systems and databases, reconstructing architecture from source code, and creating diagrams and specifications.', focus: 'Focused on clear API contracts, accurate data models, architecture views and documentation that can be validated and maintained.', projects: 'Projects and technical case studies', home: 'All projects', open: 'Open project', lang: 'Language' },
   },
 };
 export default function RolePortfolio({ role }) {
@@ -41,9 +41,10 @@ export default function RolePortfolio({ role }) {
     <header className="role-header">
       <a className="role-brand" href={BASE}>Портфолио</a>
       <nav className="role-nav" aria-label="Навигация по портфолио">
+        <a href="https://ekatmoz88-alt.github.io/">Главная страница</a>
+        <a href={BASE}>Все проекты</a>
         <a href={`${BASE}?role=ai-qa`} aria-current={role === 'ai-qa' ? 'page' : undefined}>Работа с ИИ</a>
         <a href={`${BASE}?role=tw-sa`} aria-current={role === 'tw-sa' ? 'page' : undefined}>Техническая документация</a>
-        <a href={BASE}>{copy.home}</a>
       </nav>
       <div className="role-language" aria-label="Язык"><span>Русский</span></div>
     </header>
