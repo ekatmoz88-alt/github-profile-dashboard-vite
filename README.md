@@ -1,17 +1,25 @@
-# AI Workflow Investigation & Validation — Portfolio
+# Systems Analysis & Software Audit — Portfolio
 
 <p align="center">
   <a href="README.md">English</a> · <a href="README.ru.md">Русский</a>
 </p>
 
-A portfolio of technical investigation of software systems and validation of AI workflows.
+A portfolio focused on systems analysis, technical documentation, software auditing, and verification of AI-generated outputs.
 
 **Portfolio dashboard:** https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/  
 **GitHub:** https://github.com/ekatmoz88-alt
 
 ## Professional focus
 
-Investigation of AI agents and software systems: examining task execution, decisions, data exchange, and generated artifacts. Findings are checked against source code, interface contracts, tests, and other available evidence.
+I specialize in software systems analysis, technical documentation, and verification of AI-generated outputs. I work with source code, API contracts (OpenAPI and SOAP), and tests: turning ambiguous requirements into structured specifications and AI outputs into documented findings with evidence and risk assessment.
+
+## Working approach
+
+- Analyze system components, interfaces, dependencies, and data flows.
+- Compare requirements and documentation with source code, API contracts, and tests.
+- Review AI-generated technical claims for evidence, contradictions, and unsupported statements.
+- Record findings, supporting evidence, validation limits, and risk assessment.
+- Distinguish confirmed facts, documentation-only information, and open questions.
 
 ## Core projects
 
