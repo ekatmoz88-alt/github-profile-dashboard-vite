@@ -388,6 +388,70 @@ function OrdersApiDemo({ language, onClose }) {
   );
 }
 
+
+function FilmOpticsBrowserDemo({ language, onClose }) {
+  const isRu = language === 'ru';
+  return (
+    <section className="browser-demo-panel" aria-label={isRu ? 'Пример расчёта Film Optics Analyzer' : 'Film Optics Analyzer sample calculation'}>
+      <div className="browser-demo-panel__heading">
+        <div>
+          <h3>{isRu ? 'Пример расчёта оптического покрытия' : 'Optical coating calculation example'}</h3>
+          <p>{isRu ? 'Это просмотр готового примера из проекта, а не запуск Python-программы в браузере.' : 'This displays a saved project example; it does not run the Python application in the browser.'}</p>
+        </div>
+        <button type="button" onClick={onClose}>{isRu ? 'Закрыть' : 'Close'} ×</button>
+      </div>
+      <div className="browser-demo-panel__body">
+        <div className="browser-demo-panel__metrics">
+          <div><strong>5</strong><span>{isRu ? 'слоёв' : 'layers'}</span></div>
+          <div><strong>100</strong><span>{isRu ? 'точек расчёта' : 'calculation points'}</span></div>
+          <div><strong>2–8 мкм</strong><span>{isRu ? 'диапазон' : 'range'}</span></div>
+        </div>
+        <svg viewBox="0 0 640 230" role="img" aria-label={isRu ? 'Иллюстрация диапазонов отражения и пропускания' : 'Illustration of reflectance and transmittance ranges'}>
+          <rect x="48" y="16" width="560" height="170" rx="8" fill="#eef3f7" />
+          {[0,1,2,3].map((n) => <line key={n} x1="70" x2="590" y1={45+n*42} y2={45+n*42} stroke="#c5d0da" strokeDasharray="4 5" />)}
+          <path d="M75 77 C150 65 190 96 260 82 S380 70 440 86 S530 66 585 78" fill="none" stroke="#2476b9" strokeWidth="5" strokeLinecap="round"/>
+          <path d="M75 132 C150 145 190 116 260 128 S380 145 440 125 S530 145 585 132" fill="none" stroke="#249879" strokeWidth="5" strokeLinecap="round"/>
+          <text x="70" y="211" fill="currentColor" fontSize="13">2 мкм</text><text x="590" y="211" textAnchor="end" fill="currentColor" fontSize="13">8 мкм</text>
+        </svg>
+        <div className="browser-demo-panel__legend"><span>R: 47.30–53.14%</span><span>T: 43.12–52.31%</span><span>A: 0.19–5.40%</span></div>
+        <p>{isRu ? 'Числа взяты из сохранённого отчёта examples/cases/a05/report.md. Кривые на схеме иллюстративные, не являются точным графиком из CSV.' : 'Values are taken from examples/cases/a05/report.md. The curves are illustrative, not the exact CSV plot.'}</p>
+      </div>
+    </section>
+  );
+}
+
+function ClaimSchemaBrowserDemo({ language, onClose }) {
+  const isRu = language === 'ru';
+  const [active, setActive] = useState('claim');
+  const sections = {
+    claim: { title: isRu ? '1. Утверждение' : '1. Claim', body: isRu ? 'Текст утверждения, тип и исходный предлагаемый статус.' : 'Claim text, type, and proposed status.' },
+    evidence: { title: isRu ? '2. Доказательства' : '2. Evidence', body: isRu ? 'Ссылки на код, конфигурацию, тесты или CI: файл, commit, строки и контрольные хеши.' : 'References to code, configuration, tests, or CI: file, commit, lines, and hashes.' },
+    verification: { title: isRu ? '3. Проверка' : '3. Verification', body: isRu ? 'Результат проверки, применённый метод и список того, что осталось неизвестным.' : 'Check result, method used, and a list of what remains unknown.' },
+    result: { title: isRu ? '4. Итог' : '4. Result', body: isRu ? 'verification_status, policy_flags и publication_allowed. Это решение правил, а не автоматическая публикация.' : 'verification_status, policy_flags, and publication_allowed. This is a policy result, not automatic publication.' }
+  };
+  return (
+    <section className="browser-demo-panel" aria-label={isRu ? 'Схема проверки утверждений' : 'Claim verification schema'}>
+      <div className="browser-demo-panel__heading">
+        <div>
+          <h3>{isRu ? 'Как проверяется утверждение ИИ' : 'How an AI claim is verified'}</h3>
+          <p>{isRu ? 'Выберите этап, чтобы посмотреть его роль в процессе.' : 'Select a stage to see its role in the process.'}</p>
+        </div>
+        <button type="button" onClick={onClose}>{isRu ? 'Закрыть' : 'Close'} ×</button>
+      </div>
+      <div className="claim-schema-demo__steps">
+        {Object.entries(sections).map(([key, item]) => (
+          <button type="button" key={key} className={active === key ? 'is-active' : ''} onClick={() => setActive(key)}>{item.title}</button>
+        ))}
+      </div>
+      <div className="claim-schema-demo__detail">
+        <strong>{sections[active].title}</strong>
+        <p>{sections[active].body}</p>
+      </div>
+      <p className="browser-demo-panel__note">{isRu ? 'Инструмент принимает готовые записи и проверяет их. Он не вызывает LLM и не публикует результат.' : 'The tool validates supplied records. It does not call an LLM or publish results.'}</p>
+    </section>
+  );
+}
+
 export default function PortfolioShowcase() {
   const [language, setLanguage] = useState('ru');
   const [showOrdersDemo, setShowOrdersDemo] = useState(false);
@@ -725,7 +789,7 @@ export default function PortfolioShowcase() {
               )}
               {project.number === '09' && (
                 <button type="button" className="lego-project-link" onClick={() => setShowFilmDemo((open) => !open)} aria-expanded={showFilmDemo}>
-                  {showFilmDemo ? (language === 'ru' ? 'Скрыть браузерное демо' : 'Hide browser demo') : (language === 'ru' ? 'Запустить в браузере' : 'Run in browser')} ↗
+                  {showFilmDemo ? (language === 'ru' ? 'Скрыть браузерное демо' : 'Hide browser demo') : (language === 'ru' ? 'Показать пример расчёта' : 'View calculation example')} ↗
                 </button>
               )}
               {project.number === '10' && (
