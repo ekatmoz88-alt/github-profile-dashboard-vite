@@ -37,8 +37,12 @@ const PROJECTS = {
       subtitle: 'Исследование компонентов, данных и интерфейсов',
       illustration: 'territory-city',
       alt: 'Город из LEGO с соединёнными зданиями и дорогами',
-      intro: 'Исследование программного комплекса и отдельного рабочего места: границы подсистем, структуры Oracle, SOAP-интерфейсы, локальное хранилище SQLite и сценарии работы с электронными досье.',
-      tasks: ['Исследую компоненты и границы подсистем.', 'Описываю структуру реляционных данных и справочников Oracle.', 'Анализирую SOAP-интерфейсы и потоки обмена.', 'Исследую локальное хранилище SQLite и сценарии работы клиентского приложения.', 'Разделяю факты, подтверждённые кодом, сведения из документации и открытые вопросы.'],
+      intro: 'Большой аудит legacy-комплекса и рабочего места: границы подсистем, Oracle, SOAP-интерфейсы, SQLite и сценарии работы с электронными досье. В состав исследования входят восстановление SOAP-контракта, документация операций, локальный Python mock и контрактные тесты.',
+      tasks: ['Исследую компоненты и границы подсистем.', 'Описываю структуру данных и справочников Oracle.', 'Восстанавливаю legacy SOAP-контракт по историческому .NET proxy и Java-байткоду.', 'Документирую девять SOAP-операций и XML-структуры.', 'Исследую локальное хранилище SQLite и сценарии работы клиентского приложения.', 'Учитываю ограничения локального mock: production-сеть не вызывается, совместимость с production не заявляется.', 'Разделяю факты, подтверждённые кодом, сведения из документации и открытые вопросы.'],
+      relatedLinks: [
+        { label: 'SOAP Reference — документация', url: 'https://umms-soap-reference.vercel.app/' },
+        { label: 'SOAP Local Mock Stand — репозиторий', url: 'https://github.com/ekatmoz88-alt/umms-local-stand' },
+      ],
       plain: 'Восстанавливаю устройство системы по коду, данным и интерфейсам, не подменяя пробелы догадками.',
     },
     {
@@ -75,18 +79,6 @@ const PROJECTS = {
       intro: 'Инструмент для визуального представления программной архитектуры. Позволяет размещать элементы системы, показывать связи между ними и рассматривать структуру на уровнях C4.',
       tasks: ['Представляю компоненты системы отдельными элементами.', 'Задаю связи и направления взаимодействия.', 'Использую уровни C4 для разных архитектурных представлений.', 'Делаю структуру и зависимости наглядными.'],
       plain: 'Собираю архитектурную картину из компонентов и связей.',
-    },
-    {
-      number: '07',
-      title: 'Legacy SOAP Integration & Local Mock Stand',
-      url: 'https://umms-soap-reference.vercel.app/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand',
-      subtitle: 'Восстановление SOAP-контракта и локальный тестовый стенд',
-      illustration: 'api-exchange',
-      alt: 'Схема обмена данными между SOAP-клиентом и сервисом',
-      intro: 'Восстанавливаю структуру legacy SOAP-контракта по историческому .NET proxy и Java-байткоду. Дополняю справочник изолированным Python mock-сервером SOAP 1.1 и локальными контрактными тестами.',
-      tasks: ['Восстановила структуру девяти операций по generated proxy.', 'Реализован локальный SOAP 1.1 mock на Python для выбранных сценариев.', 'Четыре теста проверяют XML-структуру и синтетические ответы.', 'Рабочая сеть не вызывается; совместимость с production-сервисом не заявляется.'],
-      plain: 'Документирую найденные SOAP-операции и явно отмечаю, что пока не подтверждено.',
     },
     {
       number: '08',
@@ -149,8 +141,12 @@ const PROJECTS = {
       subtitle: 'Комплекс обработки документов и клиентское рабочее место',
       illustration: 'territory-city',
       alt: 'Connected LEGO city with buildings and roads',
-      intro: 'An investigation of an enterprise software suite and a separate workstation: subsystem boundaries, Oracle structures, SOAP interfaces, local SQLite storage, and electronic dossier workflows.',
-      tasks: ['Map components and subsystem boundaries.', 'Document relational data structures and Oracle reference catalogs.', 'Analyze SOAP interfaces and data-exchange paths.', 'Investigate local SQLite storage and client application workflows.', 'Separate code-confirmed facts, documentation-only statements, and open questions.'],
+      intro: 'A broad legacy-system and workstation audit: subsystem boundaries, Oracle, SOAP interfaces, SQLite, and electronic dossier workflows. The investigation also includes SOAP contract reconstruction, operation reference documentation, a local Python mock, and contract tests.',
+      tasks: ['Map components and subsystem boundaries.', 'Document Oracle data structures and reference catalogs.', 'Reconstruct the legacy SOAP contract from the historical .NET proxy and Java bytecode.', 'Document nine SOAP operations and their XML structures.', 'Investigate local SQLite storage and client application workflows.', 'Keep mock limitations explicit: it does not call the production network or claim production compatibility.', 'Separate code-confirmed facts, documentation-only statements, and open questions.'],
+      relatedLinks: [
+        { label: 'SOAP Reference documentation', url: 'https://umms-soap-reference.vercel.app/' },
+        { label: 'SOAP Local Mock Stand repository', url: 'https://github.com/ekatmoz88-alt/umms-local-stand' },
+      ],
       plain: 'I reconstruct system behavior from code, data, and interfaces without filling evidence gaps with assumptions.',
     },
     {
@@ -187,18 +183,6 @@ const PROJECTS = {
       intro: 'A tool for visualizing software architecture. It lets users place system elements, show their relationships, and represent the system at C4 levels.',
       tasks: ['Represent system components as separate elements.', 'Define relationships and interaction directions.', 'Use C4 levels for different architecture views.', 'Make system structure and dependencies visible.'],
       plain: 'I build an architecture view from system components and relationships.',
-    },
-    {
-      number: '07',
-      title: 'Legacy SOAP Integration & Local Mock Stand',
-      url: 'https://umms-soap-reference.vercel.app/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand',
-      subtitle: 'Legacy SOAP contract reconstruction and local test stand',
-      illustration: 'api-exchange',
-      alt: 'Diagram of data exchange between a SOAP client and service',
-      intro: 'I reconstruct a legacy SOAP contract from a historical .NET proxy and Java bytecode. The reference is complemented by an isolated Python SOAP 1.1 mock server and local contract tests.',
-      tasks: ['Reconstructed the structure of nine operations from the generated proxy.', 'Built a local Python SOAP 1.1 mock for selected scenarios.', 'Added four tests for XML structure and synthetic responses.', 'The production network is not called; production compatibility is not claimed.'],
-      plain: 'I document the SOAP operations found and clearly mark what remains unverified.',
     },
     {
       number: '08',
@@ -583,6 +567,11 @@ export default function PortfolioShowcase() {
                   {language === 'ru' ? 'Результат CI' : 'CI result'} ↗
                 </a>
               )}
+              {project.relatedLinks?.map((link) => (
+                <a className="lego-project-link" href={link.url} target="_blank" rel="noopener noreferrer" key={link.url}>
+                  {link.label} ↗
+                </a>
+              ))}
             </div>
           </article>
         ))}
