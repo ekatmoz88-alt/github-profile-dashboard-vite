@@ -39,8 +39,8 @@ check(
   'Film Optics Analyzer release link must exist in both language versions',
 );
 check(
-  showcase.includes("section: 'Практические проекты'") &&
-  showcase.includes("section: 'Practical Projects'"),
+  showcase.includes("section: '11 проектов — системный анализ, API и проверка ИИ'") &&
+  showcase.includes("section: '11 projects — systems analysis, APIs, and AI verification'"),
   'Showcase section labels must match the current RU and EN portfolio',
 );
 check(
@@ -107,7 +107,7 @@ check(rolePortfolio.includes('agentic-ai-workbench'), 'AI work section is missin
 check(showcase.includes('Репозиторий GitHub') && showcase.includes('GitHub repository'), 'Showcase cards are missing explicit GitHub repository links in both languages');
 check(!app.includes('FINAL_RESEARCH_REPORT'), 'Dashboard still links to missing FINAL_RESEARCH_REPORT files');
 check(
-  rolePortfolio.includes('https://ekatmoz88-alt.github.io/territory-descriptor-unified/'),
+  showcase.includes("url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/'"),
   'Territory card does not link to the Territory documentation site',
 );
 check(
