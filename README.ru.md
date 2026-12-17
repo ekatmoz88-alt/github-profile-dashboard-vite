@@ -34,8 +34,9 @@
 
 ### Agentic AI Workbench
 - Прототип с пятью специализированными ролями: Analyst, Architect, Developer, Technical Writer и QA.
-- Передача типизированных артефактов между этапами.
-- Детерминированный демонстрационный режим, локальная Ollama и поддержка удалённых LLM API.
+- Строгая Pydantic-валидация контракта вердикта QAVerdict: PASS запрещён без evidence или при наличии critical замечаний.
+- Изоляция сбоев и fail-closed оркестрация: пайплайн останавливается при сбое любого upstream-агента; входной WorkflowRequest валидируется перед выполнением.
+- Docs-as-Code конвейер: YAML Frontmatter, проверка ссылок, автогенерация docs/generated/docs-index.json.
 - AI Evaluation Lab для оценки ответов; автоматическая оценка не заменяет ручную проверку.
 
 [Репозиторий](https://github.com/ekatmoz88-alt/agentic-ai-workbench)

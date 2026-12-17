@@ -82,9 +82,9 @@ const PROJECTS = {
       subtitle: 'Прототип многоэтапного AI-agent workflow',
       illustration: 'agent-workbench',
       alt: 'LEGO-блоки Analyst, Architect, Developer, Technical Writer и QA соединены в команду AI-агентов',
-      intro: 'Прототип рабочего процесса с пятью ролями: Analyst, Architect, Developer, Technical Writer и QA. Результаты этапов передаются дальше в виде типизированных артефактов.',
-      tasks: ['Реализованы пять ролей: Analyst, Architect, Developer, Technical Writer и QA.', 'Поддерживаются детерминированный demo-режим, локальная Ollama и удалённый LLM API.', 'Между этапами передаются типизированные артефакты.', 'AI Evaluation Lab помогает оценивать ответы на тестовых задачах.', 'Автоматическая оценка не заменяет проверку человеком.'],
-      plain: 'Прототип показывает, как организовать работу нескольких ИИ-агентов и проверять их результаты по этапам.',
+      intro: 'Прототип рабочего процесса с пятью ролями: Analyst, Architect, Developer, Technical Writer и QA. Включает строгую Pydantic-валидацию контракта вердикта QAVerdict (запрет PASS без evidence или при critical замечаниях), изоляцию сбоев и fail-closed оркестрацию (остановка пайплайна при сбое upstream-агентов, валидация входного WorkflowRequest), а также Docs-as-Code конвейер с YAML Frontmatter, проверкой ссылок и автогенерацией docs/generated/docs-index.json.',
+      tasks: ['Реализованы пять ролей: Analyst, Architect, Developer, Technical Writer и QA.', 'Pydantic-модель QAVerdict блокирует PASS при отсутствии evidence и при presence critical замечаний.', 'Fail-closed оркестрация останавливает пайплайн при сбое любого upstream-агента; входной WorkflowRequest валидируется перед выполнением.', 'Docs-as-Code конвейер: YAML Frontmatter, проверка ссылок, автогенерация docs/generated/docs-index.json.', 'AI Evaluation Lab помогает оценивать ответы на тестовых задачах.', 'Автоматическая оценка не заменяет проверку человеком.'],
+      plain: 'Прототип показывает, как организовать работу нескольких ИИ-агентов с валидацией вердиктов, изоляцией сбоев и документированием как кодом.',
       
     },
 
@@ -182,9 +182,9 @@ const PROJECTS = {
       subtitle: 'Multi-stage AI-agent workflow prototype',
       illustration: 'agent-workbench',
       alt: 'LEGO blocks representing Analyst, Architect, Developer, Technical Writer and QA agents',
-      intro: 'A workflow prototype with five roles: Analyst, Architect, Developer, Technical Writer, and QA. Outputs are passed between stages as typed artifacts.',
-      tasks: ['Implements five roles: Analyst, Architect, Developer, Technical Writer, and QA.', 'Supports deterministic demo, local Ollama, and remote LLM API modes.', 'Passes typed artifacts between workflow stages.', 'Includes an AI Evaluation Lab for test-task evaluation.', 'Automated scoring does not replace human review.'],
-      plain: 'A prototype showing how multiple AI agents can work in stages and have their outputs evaluated.',
+      intro: 'A workflow prototype with five roles: Analyst, Architect, Developer, Technical Writer, and QA. Includes strict Pydantic validation of the QAVerdict contract (PASS forbidden without evidence or when critical remarks are present), fail-closed orchestration with failure isolation (pipeline stops on upstream agent failure, input WorkflowRequest validation), and a Docs-as-Code pipeline with YAML Frontmatter, link checking, and auto-generation of docs/generated/docs-index.json.',
+      tasks: ['Implements five roles: Analyst, Architect, Developer, Technical Writer, and QA.', 'Pydantic QAVerdict model blocks PASS when evidence is missing or critical remarks are present.', 'Fail-closed orchestration stops the pipeline on any upstream agent failure; input WorkflowRequest is validated before execution.', 'Docs-as-Code pipeline: YAML Frontmatter, link checking, auto-generation of docs/generated/docs-index.json.', 'AI Evaluation Lab helps evaluate responses on test tasks.', 'Automated scoring does not replace human review.'],
+      plain: 'A prototype showing how multiple AI agents can work in stages with verdict validation, failure isolation, and documentation as code.',
       
     },
 
