@@ -34,8 +34,9 @@ My primary role is Systems Analyst. I investigate software systems by analyzing 
 
 ### Agentic AI Workbench
 - A prototype with five specialist roles: Analyst, Architect, Developer, Technical Writer, and QA.
-- Typed artifacts passed between workflow stages.
-- Deterministic demo mode, local Ollama, and support for remote LLM APIs.
+- Strict Pydantic validation of the QAVerdict contract: PASS is forbidden without evidence or when critical remarks are present.
+- Fail-closed orchestration with failure isolation: the pipeline stops on any upstream agent failure; the input WorkflowRequest is validated before execution.
+- Docs-as-Code pipeline: YAML Frontmatter, link checking, and auto-generation of docs/generated/docs-index.json.
 - An AI Evaluation Lab for response evaluation; automated scoring does not replace manual review.
 
 [Repository](https://github.com/ekatmoz88-alt/agentic-ai-workbench)
