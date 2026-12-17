@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import './PortfolioShowcase.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -257,8 +256,7 @@ const COPY = {
   },
 };
 
-export default function PortfolioShowcase() {
-  const [language, setLanguage] = useState('ru');
+export default function PortfolioShowcase({ language = 'ru' }) {
   const copy = COPY[language];
 
   return (
@@ -268,10 +266,7 @@ export default function PortfolioShowcase() {
           <h2 id="lego-portfolio-title">{copy.title}</h2>
           
         </div>
-        <div className="lego-language-switch" role="group" aria-label="Portfolio language">
-          <button type="button" className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => setLanguage('ru')}>Русский</button>
-          <button type="button" className={language === 'en' ? 'active' : ''} aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>English</button>
-        </div>
+
       </div>
 
       <div className="lego-project-grid">
@@ -570,12 +565,12 @@ export default function PortfolioShowcase() {
                 <p>{project.plain}</p>
               </div>
               {project.url ? (
-                <a className="lego-project-link" href={project.url} target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'Открыть живой проект' : 'Open live project'} ↗</a>
+                <a className="lego-project-link" href={project.url} target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'Открыть проект' : 'Open project'} ↗</a>
               ) : null}
 
               {project.repoUrl && (
                 <a className="lego-project-link" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-                  {language === 'ru' ? 'Репозиторий GitHub' : 'GitHub repository'} ↗
+                  {language === 'ru' ? 'GitHub' : 'GitHub'} ↗
                 </a>
               )}
               {project.ciUrl && (
