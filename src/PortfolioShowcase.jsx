@@ -31,14 +31,14 @@ const PROJECTS = {
     },
     {
       number: '03',
-      title: 'ППО «Территория» и АРМ «Дешифратор»',
+      title: 'Territory Descriptor Unified',
       url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/',
       repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
       subtitle: 'Исследование компонентов, данных и интерфейсов',
       illustration: 'territory-city',
       alt: 'Город из LEGO с соединёнными зданиями и дорогами',
       intro: 'Исследование программного комплекса и отдельного рабочего места: границы подсистем, структуры Oracle, SOAP-интерфейсы, локальное хранилище SQLite и сценарии работы с электронными досье.',
-      tasks: ['Исследую состав компонентов и границы подсистем.', 'Сопоставляю структуры Oracle и назначение таблиц CORE_*.', 'Анализирую SOAP-интерфейсы и потоки обмена.', 'Отдельно исследую локальную БД SQLite и работу АРМ с электронными досье.', 'Разделяю подтверждённое кодом, сведения из документации и открытые вопросы.'],
+      tasks: ['Исследую компоненты и границы подсистем.', 'Описываю структуру реляционных данных и справочников Oracle.', 'Анализирую SOAP-интерфейсы и потоки обмена.', 'Исследую локальное хранилище SQLite и сценарии работы клиентского приложения.', 'Разделяю факты, подтверждённые кодом, сведения из документации и открытые вопросы.'],
       plain: 'Восстанавливаю устройство системы по коду, данным и интерфейсам, не подменяя пробелы догадками.',
     },
     {
@@ -78,14 +78,14 @@ const PROJECTS = {
     },
     {
       number: '07',
-      title: 'UMMS SOAP Reference',
+      title: 'Legacy SOAP Integration & Local Mock Stand',
       url: 'https://umms-soap-reference.vercel.app/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
-      subtitle: 'Исследование legacy SOAP-контракта',
+      repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand',
+      subtitle: 'Восстановление SOAP-контракта и локальный тестовый стенд',
       illustration: 'api-exchange',
       alt: 'Схема обмена данными между SOAP-клиентом и сервисом',
-      intro: 'Исследую исторический .NET SOAP proxy UMMS и оформляю структуру доступных операций в справочник. Выводы ограничены тем, что удалось подтвердить по generated proxy и локальным проверкам.',
-      tasks: ['Разобрала девять операций по generated proxy.', 'Подтвердила операцию getCountryDictionary и связанный тип dictionary.', 'Отделила поля-маркеры от самостоятельных справочников.', 'Проверила сборку .NET 8 клиента и создание клиента с локальным тестовым endpoint.', 'Не заявляю успешный вызов реального сервиса: он не подтверждён.'],
+      intro: 'Восстанавливаю структуру legacy SOAP-контракта по историческому .NET proxy и Java-байткоду. Дополняю справочник изолированным Python mock-сервером SOAP 1.1 и локальными контрактными тестами.',
+      tasks: ['Восстановила структуру девяти операций по generated proxy.', 'Реализован локальный SOAP 1.1 mock на Python для выбранных сценариев.', 'Четыре теста проверяют XML-структуру и синтетические ответы.', 'Рабочая сеть не вызывается; совместимость с production-сервисом не заявляется.'],
       plain: 'Документирую найденные SOAP-операции и явно отмечаю, что пока не подтверждено.',
     },
     {
@@ -98,7 +98,7 @@ const PROJECTS = {
       intro: 'Прототип рабочего процесса с пятью ролями: Analyst, Architect, Developer, Technical Writer и QA. Результаты этапов передаются дальше в виде типизированных артефактов.',
       tasks: ['Реализованы пять ролей: Analyst, Architect, Developer, Technical Writer и QA.', 'Поддерживаются детерминированный demo-режим, локальная Ollama и удалённый LLM API.', 'Между этапами передаются типизированные артефакты.', 'AI Evaluation Lab помогает оценивать ответы на тестовых задачах.', 'Автоматическая оценка не заменяет проверку человеком.'],
       plain: 'Прототип показывает, как организовать работу нескольких ИИ-агентов и проверять их результаты по этапам.',
-      status: 'Прототип реализован · в разработке',
+      
     },
 
 
@@ -143,14 +143,14 @@ const PROJECTS = {
     },
     {
       number: '03',
-      title: 'PPO Territory & ARM Deshifrator',
+      title: 'Territory Descriptor Unified',
       url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/',
       repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
       subtitle: 'Как устроена большая система',
       illustration: 'territory-city',
       alt: 'Connected LEGO city with buildings and roads',
       intro: 'An investigation of an enterprise software suite and a separate workstation: subsystem boundaries, Oracle structures, SOAP interfaces, local SQLite storage, and electronic dossier workflows.',
-      tasks: ['Map components and subsystem boundaries.', 'Compare Oracle structures and CORE_* table roles.', 'Analyze SOAP interfaces and data-exchange paths.', 'Investigate the workstation local SQLite database and dossier workflows.', 'Separate code-confirmed facts, documentation-only statements, and open questions.'],
+      tasks: ['Map components and subsystem boundaries.', 'Document relational data structures and Oracle reference catalogs.', 'Analyze SOAP interfaces and data-exchange paths.', 'Investigate local SQLite storage and client application workflows.', 'Separate code-confirmed facts, documentation-only statements, and open questions.'],
       plain: 'I reconstruct system behavior from code, data, and interfaces without filling evidence gaps with assumptions.',
     },
     {
@@ -192,12 +192,12 @@ const PROJECTS = {
       number: '07',
       title: 'UMMS SOAP Reference',
       url: 'https://umms-soap-reference.vercel.app/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
-      subtitle: 'Legacy SOAP contract investigation',
+      repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand',
+      subtitle: 'Legacy SOAP contract reconstruction and local test stand',
       illustration: 'api-exchange',
       alt: 'Diagram of data exchange between a SOAP client and service',
-      intro: 'I investigate the historical UMMS .NET SOAP proxy and document the available operations in a focused reference. Conclusions are limited to what was confirmed from the generated proxy and local checks.',
-      tasks: ['Reviewed nine operations in the generated proxy.', 'Confirmed the getCountryDictionary operation and its dictionary type.', 'Distinguished marker fields from standalone dictionaries.', 'Checked .NET 8 client compilation and creation with a local test endpoint.', 'A live call to the actual service is not claimed as verified.'],
+      intro: 'I reconstruct a legacy SOAP contract from a historical .NET proxy and Java bytecode. The reference is complemented by an isolated Python SOAP 1.1 mock server and local contract tests.',
+      tasks: ['Reconstructed the structure of nine operations from the generated proxy.', 'Built a local Python SOAP 1.1 mock for selected scenarios.', 'Added four tests for XML structure and synthetic responses.', 'The production network is not called; production compatibility is not claimed.'],
       plain: 'I document the SOAP operations found and clearly mark what remains unverified.',
     },
     {
@@ -210,7 +210,7 @@ const PROJECTS = {
       intro: 'A workflow prototype with five roles: Analyst, Architect, Developer, Technical Writer, and QA. Outputs are passed between stages as typed artifacts.',
       tasks: ['Implements five roles: Analyst, Architect, Developer, Technical Writer, and QA.', 'Supports deterministic demo, local Ollama, and remote LLM API modes.', 'Passes typed artifacts between workflow stages.', 'Includes an AI Evaluation Lab for test-task evaluation.', 'Automated scoring does not replace human review.'],
       plain: 'A prototype showing how multiple AI agents can work in stages and have their outputs evaluated.',
-      status: 'Prototype implemented · in development',
+      
     },
 
 
@@ -310,21 +310,23 @@ export default function PortfolioShowcase() {
       <div className="lego-project-grid">
         {PROJECTS[language].map((project) => (
           <article
-            className={project.action ? 'lego-project-card is-action' : project.url ? 'lego-project-card' : 'lego-project-card is-concept'}
+            className={project.action ? 'lego-project-card is-action' : (project.url || project.repoUrl) ? 'lego-project-card' : 'lego-project-card is-concept'}
             key={project.number}
-            tabIndex={project.url ? 0 : -1}
-            role={project.url ? 'link' : undefined}
-            aria-label={project.url ? `Open live project: ${project.title}` : project.title}
+            tabIndex={project.url || project.repoUrl ? 0 : -1}
+            role={project.url || project.repoUrl ? 'link' : undefined}
+            aria-label={(project.url || project.repoUrl) ? `Open project: ${project.title}` : project.title}
 
             onClick={(event) => {
-              if (!project.url || event.target.closest('a, button')) return;
-              window.open(project.url, '_blank', 'noopener,noreferrer');
+              const destination = project.url || project.repoUrl;
+              if (!destination || event.target.closest('a, button')) return;
+              window.open(destination, '_blank', 'noopener,noreferrer');
             }}
             onKeyDown={(event) => {
-              if (!project.url || event.target !== event.currentTarget) return;
+              const destination = project.url || project.repoUrl;
+              if (!destination || event.target !== event.currentTarget) return;
               if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
-                window.open(project.url, '_blank', 'noopener,noreferrer');
+                window.open(destination, '_blank', 'noopener,noreferrer');
               }
             }}
           >
@@ -565,12 +567,12 @@ export default function PortfolioShowcase() {
                   <path d="M250 175 L390 175" stroke="#37474f" strokeWidth="8" strokeDasharray="8 6"/>
                   <g transform="translate(65 80)" stroke="#1b4332" strokeWidth="2">
                     <rect x="0" y="24" width="185" height="155" rx="10" fill="#2d6a4f"/>
-                    <text x="92" y="95" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">ППО «ТЕРРИТОРИЯ»</text>
-                    <text x="92" y="120" textAnchor="middle" fill="#d8f3dc" stroke="none" fontSize="11" fontWeight="800">ORACLE · CORE_* · SOAP</text>
+                    <text x="92" y="95" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">DOCUMENT SYSTEM</text>
+                    <text x="92" y="120" textAnchor="middle" fill="#d8f3dc" stroke="none" fontSize="11" fontWeight="800">ORACLE · SOAP · SQLITE</text>
                   </g>
                   <g transform="translate(390 105)" stroke="#1a237e" strokeWidth="2">
                     <rect x="0" y="24" width="185" height="130" rx="10" fill="#283593"/>
-                    <text x="92" y="88" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">АРМ «ДЕШИФРАТОР»</text>
+                    <text x="92" y="88" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">CLIENT WORKSTATION</text>
                     <text x="92" y="112" textAnchor="middle" fill="#c5cae9" stroke="none" fontSize="11" fontWeight="800">WPF · SQLITE · MRZ</text>
                   </g>
                   <text x="320" y="34" textAnchor="middle" fill="#1b4332" fontSize="12" fontWeight="900">ENTERPRISE CONTOUR &amp; WORKSTATION</text>
@@ -602,9 +604,7 @@ export default function PortfolioShowcase() {
               </div>
               {project.url ? (
                 <a className="lego-project-link" href={project.url} target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'Открыть живой проект' : 'Open live project'} ↗</a>
-              ) : (
-                <span className="lego-project-link lego-project-status">{project.status}</span>
-              )}
+              ) : null}
 
               {project.repoUrl && (
                 <a className="lego-project-link" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
