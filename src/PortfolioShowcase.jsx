@@ -32,7 +32,7 @@ const PROJECTS = {
     {
       number: '03',
       title: 'Territory Descriptor Unified',
-      url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/',
+      url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/#/',
       repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
       subtitle: 'Исследование компонентов, данных и интерфейсов',
       illustration: 'territory-city',
@@ -136,7 +136,7 @@ const PROJECTS = {
     {
       number: '03',
       title: 'Territory Descriptor Unified',
-      url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/',
+      url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/#/',
       repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
       subtitle: 'Комплекс обработки документов и клиентское рабочее место',
       illustration: 'territory-city',
