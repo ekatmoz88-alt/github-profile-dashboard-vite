@@ -233,8 +233,8 @@ const PROJECTS = {
 const COPY = {
   ru: {
     eyebrow: 'СИСТЕМНЫЙ АНАЛИЗ · АРХИТЕКТУРА · ДАННЫЕ · ИНТЕГРАЦИИ',
-    title: 'Исследую программные системы и их связи.',
-    intro: 'Анализирую архитектуру, компоненты, данные и интеграции программных систем. Сопоставляю требования и техническую документацию с исходным кодом, API-контрактами и доступными результатами тестов. Техническое писательство использую для фиксации выводов, а ИИ — как вспомогательный инструмент исследования и проверки.',
+    title: 'Реализованные проекты и исследования',
+    intro: 'Девять проектов по системному анализу, архитектуре, данным, API и интеграциям.',
     section: '9 проектов — системный анализ, архитектура и интеграции',
 
     note: 'Девять проектов показывают работу с архитектурой, данными, интерфейсами и интеграциями. Техническая документация помогает фиксировать результаты исследования; ИИ используется как вспомогательный инструмент, а не как отдельная специализация.',
@@ -245,8 +245,8 @@ const COPY = {
   },
   en: {
     eyebrow: 'SYSTEMS ANALYSIS · ARCHITECTURE · DATA · INTEGRATIONS',
-    title: 'I investigate software systems and how they fit together.',
-    intro: 'I analyze software architecture, components, data, and integrations. I compare requirements and technical documentation with source code, API contracts, and available test results. Technical writing helps me document findings; AI is a supporting tool for investigation and verification.',
+    title: 'Selected projects and investigations',
+    intro: 'Nine projects covering systems analysis, architecture, data, APIs, and integrations.',
     section: '9 projects — systems analysis, architecture, and integrations',
 
     note: 'The nine projects demonstrate work with architecture, data, interfaces, and integrations. Technical writing documents the investigation; AI is a supporting tool, not the primary specialization.',
@@ -265,47 +265,14 @@ export default function PortfolioShowcase() {
     <section className="lego-portfolio" aria-labelledby="lego-portfolio-title">
       <div className="lego-portfolio-heading">
         <div>
-          <p className="lego-eyebrow">{copy.eyebrow}</p>
           <h2 id="lego-portfolio-title">{copy.title}</h2>
-          <p className="lego-intro">{copy.intro}</p>
+          
         </div>
         <div className="lego-language-switch" role="group" aria-label="Portfolio language">
           <button type="button" className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => setLanguage('ru')}>Русский</button>
           <button type="button" className={language === 'en' ? 'active' : ''} aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>English</button>
         </div>
       </div>
-
-      <div className="lego-section-title">
-        <h3>{copy.section}</h3>
-        <p>{copy.note}</p>
-      </div>
-
-      <a className="lego-audit-card" href={`${BASE}portfolio-audit.html`}>
-        <span className="lego-audit-mark" aria-hidden="true">⌘</span>
-        <span className="lego-audit-copy">
-          <strong>{language === 'ru' ? 'Аудит структуры GitHub' : 'GitHub repository audit'}</strong>
-          <span>{language === 'ru' ? 'Карта основных репозиториев, объединённых проектов и сохранённых границ.' : 'A map of canonical repositories, consolidated projects, and preserved boundaries.'}</span>
-        </span>
-        <span className="lego-audit-arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <section className="validation-method" aria-labelledby="validation-method-title">
-        <h3 id="validation-method-title">{language === 'ru' ? 'Моя методика проверки' : 'My validation method'}</h3>
-        <p>{language === 'ru' ? 'Проверка проходит по четырём слоям. Если данных недостаточно, это отмечается отдельно — пробелы не заполняются догадками.' : 'The review follows four layers. If evidence is missing, the gap is reported rather than filled with assumptions.'}</p>
-        <ol>
-          {(language === 'ru' ? [
-            ['01 · Структура системы', 'Компоненты, границы ответственности, интерфейсы и потоки данных.'],
-            ['02 · Код, API и тесты', 'Сверка реализации с OpenAPI/SOAP-контрактами, примерами и результатами тестов.'],
-            ['03 · Проверка выводов ИИ', 'Поиск подтверждений в коде и документации, выявление противоречий и неподтверждённых утверждений.'],
-            ['04 · Findings и риски', 'Фиксация доказательств, ограничений проверки, влияния и уровня риска.']
-          ] : [
-            ['01 · System structure', 'Components, responsibility boundaries, interfaces, and data flows.'],
-            ['02 · Code, APIs, and tests', 'Compare implementation with OpenAPI/SOAP contracts, examples, and test results.'],
-            ['03 · AI-output verification', 'Find evidence in code and documentation; identify contradictions and unsupported claims.'],
-            ['04 · Findings and risks', 'Record evidence, validation limits, impact, and risk level.']
-          ]).map(([title, description]) => <li key={title}><strong>{title}</strong><span>{description}</span></li>)}
-        </ol>
-      </section>
 
       <div className="lego-project-grid">
         {PROJECTS[language].map((project) => (
@@ -593,7 +560,7 @@ export default function PortfolioShowcase() {
               <span>{project.number}</span>
             </div>
             <div className="lego-project-content">
-              <h4>{project.url ? <a href={project.url} target="_blank" rel="noopener noreferrer">{project.title} ↗</a> : project.title}</h4>
+              <h4>{(project.url || project.repoUrl) ? <a href={project.url || project.repoUrl} target="_blank" rel="noopener noreferrer">{project.title} ↗</a> : project.title}</h4>
               <h5>{project.subtitle}</h5>
               <p className="lego-project-intro">{project.intro}</p>
               <h6>{copy.tasks}</h6>
@@ -620,6 +587,35 @@ export default function PortfolioShowcase() {
           </article>
         ))}
       </div>
+
+      <p className="lego-intro lego-intro-after-grid">{copy.note}</p>
+
+      <a className="lego-audit-card" href={`${BASE}portfolio-audit.html`}>
+        <span className="lego-audit-mark" aria-hidden="true">⌘</span>
+        <span className="lego-audit-copy">
+          <strong>{language === 'ru' ? 'Аудит структуры GitHub' : 'GitHub repository audit'}</strong>
+          <span>{language === 'ru' ? 'Карта основных репозиториев, объединённых проектов и сохранённых границ.' : 'A map of canonical repositories, consolidated projects, and preserved boundaries.'}</span>
+        </span>
+        <span className="lego-audit-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <section className="validation-method" aria-labelledby="validation-method-title">
+        <h3 id="validation-method-title">{language === 'ru' ? 'Моя методика проверки' : 'My validation method'}</h3>
+        <p>{language === 'ru' ? 'Проверка проходит по четырём слоям. Если данных недостаточно, это отмечается отдельно — пробелы не заполняются догадками.' : 'The review follows four layers. If evidence is missing, the gap is reported rather than filled with assumptions.'}</p>
+        <ol>
+          {(language === 'ru' ? [
+            ['01 · Структура системы', 'Компоненты, границы ответственности, интерфейсы и потоки данных.'],
+            ['02 · Код, API и тесты', 'Сверка реализации с OpenAPI/SOAP-контрактами, примерами и результатами тестов.'],
+            ['03 · Проверка выводов ИИ', 'Поиск подтверждений в коде и документации, выявление противоречий и неподтверждённых утверждений.'],
+            ['04 · Findings и риски', 'Фиксация доказательств, ограничений проверки, влияния и уровня риска.']
+          ] : [
+            ['01 · System structure', 'Components, responsibility boundaries, interfaces, and data flows.'],
+            ['02 · Code, APIs, and tests', 'Compare implementation with OpenAPI/SOAP contracts, examples, and test results.'],
+            ['03 · AI-output verification', 'Find evidence in code and documentation; identify contradictions and unsupported claims.'],
+            ['04 · Findings and risks', 'Record evidence, validation limits, impact, and risk level.']
+          ]).map(([title, description]) => <li key={title}><strong>{title}</strong><span>{description}</span></li>)}
+        </ol>
+      </section>
 
       <div className="lego-closing">
         <h3>{copy.closingTitle}</h3>
