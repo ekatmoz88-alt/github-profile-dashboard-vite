@@ -590,32 +590,9 @@ export default function PortfolioShowcase() {
 
       <p className="lego-intro lego-intro-after-grid">{copy.note}</p>
 
-      <a className="lego-audit-card" href={`${BASE}portfolio-audit.html`}>
-        <span className="lego-audit-mark" aria-hidden="true">⌘</span>
-        <span className="lego-audit-copy">
-          <strong>{language === 'ru' ? 'Аудит структуры GitHub' : 'GitHub repository audit'}</strong>
-          <span>{language === 'ru' ? 'Карта основных репозиториев, объединённых проектов и сохранённых границ.' : 'A map of canonical repositories, consolidated projects, and preserved boundaries.'}</span>
-        </span>
-        <span className="lego-audit-arrow" aria-hidden="true">↗</span>
-      </a>
 
-      <section className="validation-method" aria-labelledby="validation-method-title">
-        <h3 id="validation-method-title">{language === 'ru' ? 'Моя методика проверки' : 'My validation method'}</h3>
-        <p>{language === 'ru' ? 'Проверка проходит по четырём слоям. Если данных недостаточно, это отмечается отдельно — пробелы не заполняются догадками.' : 'The review follows four layers. If evidence is missing, the gap is reported rather than filled with assumptions.'}</p>
-        <ol>
-          {(language === 'ru' ? [
-            ['01 · Структура системы', 'Компоненты, границы ответственности, интерфейсы и потоки данных.'],
-            ['02 · Код, API и тесты', 'Сверка реализации с OpenAPI/SOAP-контрактами, примерами и результатами тестов.'],
-            ['03 · Проверка выводов ИИ', 'Поиск подтверждений в коде и документации, выявление противоречий и неподтверждённых утверждений.'],
-            ['04 · Findings и риски', 'Фиксация доказательств, ограничений проверки, влияния и уровня риска.']
-          ] : [
-            ['01 · System structure', 'Components, responsibility boundaries, interfaces, and data flows.'],
-            ['02 · Code, APIs, and tests', 'Compare implementation with OpenAPI/SOAP contracts, examples, and test results.'],
-            ['03 · AI-output verification', 'Find evidence in code and documentation; identify contradictions and unsupported claims.'],
-            ['04 · Findings and risks', 'Record evidence, validation limits, impact, and risk level.']
-          ]).map(([title, description]) => <li key={title}><strong>{title}</strong><span>{description}</span></li>)}
-        </ol>
-      </section>
+
+
 
       <div className="lego-closing">
         <h3>{copy.closingTitle}</h3>
