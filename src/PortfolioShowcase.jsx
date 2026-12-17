@@ -266,7 +266,7 @@ export default function PortfolioShowcase() {
       <div className="lego-portfolio-heading">
         <div>
           <h2 id="lego-portfolio-title">{copy.title}</h2>
-          <p className="lego-intro">{copy.intro}</p>
+          
         </div>
         <div className="lego-language-switch" role="group" aria-label="Portfolio language">
           <button type="button" className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => setLanguage('ru')}>Русский</button>
@@ -588,12 +588,7 @@ export default function PortfolioShowcase() {
         ))}
       </div>
 
-      <div className="lego-section-title">
-        <h3>{copy.section}</h3>
-        <p>{copy.note}</p>
-      </div>
-
-      <p className="lego-intro lego-intro-after-grid">{copy.intro}</p>
+      <p className="lego-intro lego-intro-after-grid">{copy.note}</p>
 
       <a className="lego-audit-card" href={`${BASE}portfolio-audit.html`}>
         <span className="lego-audit-mark" aria-hidden="true">⌘</span>
