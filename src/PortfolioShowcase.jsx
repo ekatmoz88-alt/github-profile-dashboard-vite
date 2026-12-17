@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import './PortfolioShowcase.css';
 
+const BASE = import.meta.env.BASE_URL;
+
 const PROJECTS = {
   ru: [
     {
@@ -98,33 +100,10 @@ const PROJECTS = {
       plain: 'Прототип показывает, как организовать работу нескольких ИИ-агентов и проверять их результаты по этапам.',
       status: 'Прототип реализован · в разработке',
     },
+
+
     {
       number: '09',
-      title: 'AI Claim Verification',
-      repoUrl: 'https://github.com/ekatmoz88-alt/ai-claim-verification',
-      subtitle: 'Проверка технических утверждений ИИ по источникам',
-      illustration: 'claim-verification',
-      alt: 'LEGO-модель: утверждение ИИ сопоставляется с кодом, конфигурацией и тестами',
-      intro: 'Инструмент принимает структурированные утверждения ИИ и проверяет, есть ли для них подтверждения в материалах проекта: исходном коде, конфигурации, OpenAPI, тестах и CI.',
-      tasks: ['Проверяю утверждения по конкретной версии проекта.', 'Сверяю Git-якоря, commit и blob SHA, а также диапазоны строк.', 'Разделяю подтверждённое, опровергнутое и неустановленное.', 'Фиксирую evidence, policy flags и ограничения проверки.', 'Не считаю отсутствие доказательства доказательством ошибки.'],
-      plain: 'Помогаю проверить, не выдумал ли ИИ факт о программном проекте.',
-      status: 'CLI-инструмент · без вызова LLM',
-    },
-    {
-      number: '10',
-      title: 'UMMS Local SOAP Stand',
-      repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand',
-      ciUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand/actions/runs/49795737841',
-      subtitle: 'Исследование legacy SOAP и локальный mock-сервер',
-      illustration: 'api-exchange',
-      alt: 'LEGO-модель обмена SOAP-сообщениями между клиентом и локальным mock-сервером',
-      intro: 'Исследование legacy SOAP-интеграции: декомпиляция C#-клиента, анализ Java-байткода, восстановление контракта и локальный SOAP 1.1 mock. Рабочий сервис не вызывается.',
-      tasks: ['Восстановила девять операций по C# SOAP proxy.', 'Реализовала mock только для searchPersonFile, processS3 и rollbackS3.', 'Проверяю структуру SOAP-сообщений и порядок полей.', 'Покрыла локальный стенд четырьмя тестами.', 'Использую синтетические данные; mock не предназначен для рабочей сети.'],
-      plain: 'Проверяю устройство старого SOAP-интерфейса на локальном тестовом стенде.',
-      status: 'Локальный mock · CI passed (run #74)',
-    },
-    {
-      number: '11',
       title: 'Film Optics Analyzer',
       url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
       repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
@@ -233,33 +212,10 @@ const PROJECTS = {
       plain: 'A prototype showing how multiple AI agents can work in stages and have their outputs evaluated.',
       status: 'Prototype implemented · in development',
     },
+
+
     {
       number: '09',
-      title: 'AI Claim Verification',
-      repoUrl: 'https://github.com/ekatmoz88-alt/ai-claim-verification',
-      subtitle: 'Verification of AI-generated technical claims against evidence',
-      illustration: 'claim-verification',
-      alt: 'LEGO model matching an AI claim against source code, configuration, and tests',
-      intro: 'A tool that accepts structured AI-generated claims and checks them against project evidence: source code, configuration, OpenAPI contracts, tests, and CI results.',
-      tasks: ['Verify claims against a specific project version.', 'Check Git anchors, commit and blob SHAs, and line ranges.', 'Distinguish supported, refuted, and unconfirmed claims.', 'Record evidence, policy flags, and verification limits.', 'Do not treat missing evidence as proof that a claim is false.'],
-      plain: 'Helps check whether an AI has invented a fact about a software project.',
-      status: 'CLI tool · does not call an LLM',
-    },
-    {
-      number: '10',
-      title: 'UMMS Local SOAP Stand',
-      repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand',
-      ciUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand/actions/runs/49795737841',
-      subtitle: 'Legacy SOAP investigation and local mock server',
-      illustration: 'api-exchange',
-      alt: 'LEGO model of SOAP message exchange between a client and a local mock server',
-      intro: 'An investigation of a legacy SOAP integration: decompiling the C# client, inspecting Java bytecode, reconstructing the contract, and building a local SOAP 1.1 mock. The production service is not called.',
-      tasks: ['Reconstructed nine operations from the C# SOAP proxy.', 'Implemented a mock for searchPersonFile, processS3, and rollbackS3 only.', 'Check SOAP message structure and field ordering.', 'Covered the local stand with four tests.', 'Use synthetic data; the mock is not intended for production networks.'],
-      plain: 'Investigates a legacy SOAP interface using a local test stand.',
-      status: 'Local mock · CI passed (run #74)',
-    },
-    {
-      number: '11',
       title: 'Film Optics Analyzer',
       url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
       repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
@@ -276,28 +232,28 @@ const PROJECTS = {
 
 const COPY = {
   ru: {
-    eyebrow: 'СИСТЕМНЫЙ АНАЛИЗ · ТЕХНИЧЕСКАЯ ДОКУМЕНТАЦИЯ · ПРОВЕРКА ИИ',
-    title: 'Анализирую системы. Проверяю технические выводы ИИ.',
-    intro: 'Специализируюсь на анализе программных систем, технической документации и проверке результатов работы ИИ. Работаю с исходным кодом, API-контрактами (OpenAPI) и тестами: превращаю размытые требования в структурированные спецификации, а ИИ-выводы — в документированные findings с подтверждениями и оценкой рисков.',
-    section: '11 проектов — системный анализ, API и проверка ИИ',
+    eyebrow: 'СИСТЕМНЫЙ АНАЛИЗ · АРХИТЕКТУРА · ДАННЫЕ · ИНТЕГРАЦИИ',
+    title: 'Исследую программные системы и их связи.',
+    intro: 'Анализирую архитектуру, компоненты, данные и интеграции программных систем. Сопоставляю требования и техническую документацию с исходным кодом, API-контрактами и доступными результатами тестов. Техническое писательство использую для фиксации выводов, а ИИ — как вспомогательный инструмент исследования и проверки.',
+    section: '9 проектов — системный анализ, архитектура и интеграции',
 
-    note: 'Проекты показывают разные стороны работы с программными системами: анализ кода и данных, API-контракты, архитектуру, техническую документацию и проверку ИИ. Не каждый проект является аудитом ИИ.',
+    note: 'Девять проектов показывают работу с архитектурой, данными, интерфейсами и интеграциями. Техническая документация помогает фиксировать результаты исследования; ИИ используется как вспомогательный инструмент, а не как отдельная специализация.',
     tasks: 'Что я делаю в проекте',
     plain: 'Простыми словами',
-    closingTitle: 'Как я проверяю технические выводы',
-    closing: 'Требование → спецификация → анализ системы и исходного кода → сверка API-контрактов и тестов → проверка вывода ИИ по источникам → findings и оценка рисков. Если доказательств недостаточно, это фиксируется как ограничение, а не заменяется догадкой.',
+    closingTitle: 'Как я исследую программные системы',
+    closing: 'Требования → компоненты и границы системы → архитектура и данные → интерфейсы и интеграции → сверка документации с кодом и тестами → выводы и риски. ИИ может помогать в исследовании, но его результаты проверяются по доступным техническим источникам.',
   },
   en: {
-    eyebrow: 'SYSTEMS ANALYSIS · TECHNICAL DOCUMENTATION · AI OUTPUT REVIEW',
-    title: 'I analyze systems and verify AI-generated findings.',
-    intro: 'I specialize in software systems analysis, technical documentation, and verification of AI-generated outputs. I work with source code, OpenAPI contracts, and tests: turning ambiguous requirements into structured specifications and AI outputs into documented findings with evidence and risk assessment.',
-    section: '11 projects — systems analysis, APIs, and AI verification',
+    eyebrow: 'SYSTEMS ANALYSIS · ARCHITECTURE · DATA · INTEGRATIONS',
+    title: 'I investigate software systems and how they fit together.',
+    intro: 'I analyze software architecture, components, data, and integrations. I compare requirements and technical documentation with source code, API contracts, and available test results. Technical writing helps me document findings; AI is a supporting tool for investigation and verification.',
+    section: '9 projects — systems analysis, architecture, and integrations',
 
-    note: 'These projects demonstrate different aspects of software systems work: code and data analysis, API contracts, architecture, technical documentation, and AI-output review. Not every project is an AI audit.',
+    note: 'The nine projects demonstrate work with architecture, data, interfaces, and integrations. Technical writing documents the investigation; AI is a supporting tool, not the primary specialization.',
     tasks: 'What I do in each project',
     plain: 'In simple terms',
-    closingTitle: 'How I verify technical findings',
-    closing: 'Requirement → specification → system and source-code analysis → API contract and test review → AI-output verification against sources → findings and risk assessment. Missing evidence is reported as a limitation, not replaced with assumptions.'
+    closingTitle: 'How I investigate software systems',
+    closing: 'Requirements → system components and boundaries → architecture and data → interfaces and integrations → compare documentation with code and tests → findings and risks. AI can support the investigation, but its output is checked against available technical sources.'
   },
 };
 
@@ -323,6 +279,15 @@ export default function PortfolioShowcase() {
         <h3>{copy.section}</h3>
         <p>{copy.note}</p>
       </div>
+
+      <a className="lego-audit-card" href={`${BASE}portfolio-audit.html`}>
+        <span className="lego-audit-mark" aria-hidden="true">⌘</span>
+        <span className="lego-audit-copy">
+          <strong>{language === 'ru' ? 'Аудит структуры GitHub' : 'GitHub repository audit'}</strong>
+          <span>{language === 'ru' ? 'Карта основных репозиториев, объединённых проектов и сохранённых границ.' : 'A map of canonical repositories, consolidated projects, and preserved boundaries.'}</span>
+        </span>
+        <span className="lego-audit-arrow" aria-hidden="true">↗</span>
+      </a>
 
       <section className="validation-method" aria-labelledby="validation-method-title">
         <h3 id="validation-method-title">{language === 'ru' ? 'Моя методика проверки' : 'My validation method'}</h3>

@@ -1,17 +1,18 @@
-# Systems Analysis & Software Audit — Portfolio
+# Systems Analyst — Software Systems Investigation & Audit
 
 <p align="center">
   <a href="README.md">English</a> · <a href="README.ru.md">Русский</a>
 </p>
 
-A portfolio focused on systems analysis, technical documentation, software auditing, and verification of AI-generated outputs.
+A systems analyst portfolio focused on software-system investigation, architecture, data, integrations, and technical audit.
 
 **Portfolio dashboard:** https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/  
+**GitHub repository audit:** https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/portfolio-audit.html  
 **GitHub:** https://github.com/ekatmoz88-alt
 
 ## Professional focus
 
-I specialize in software systems analysis, technical documentation, and verification of AI-generated outputs. I work with source code, API contracts (OpenAPI and SOAP), and tests: turning ambiguous requirements into structured specifications and AI outputs into documented findings with evidence and risk assessment.
+My primary role is Systems Analyst. I investigate software systems by analyzing architecture, components, data, interfaces, and integrations. I compare requirements and documentation with source code, API contracts (OpenAPI and SOAP), and available test results. Technical writing is an additional competency; AI is a supporting tool for investigation and verification.
 
 ## Working approach
 
@@ -48,7 +49,7 @@ I specialize in software systems analysis, technical documentation, and verifica
 
 ## Additional work
 
-The dashboard also features API documentation, architecture analysis, network models, technical documentation, and Film Optics Analyzer.
+The dashboard features nine selected projects covering systems analysis, architecture, data, APIs, and integrations. Additional research tools and materials remain available in separate GitHub repositories.
 
 ## Evidence standard
 

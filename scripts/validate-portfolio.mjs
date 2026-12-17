@@ -20,8 +20,8 @@ for (const [, target] of skillLinks) {
   check(skillTargets.has(target), `Resume skill link has no matching project: #${target}`);
 }
 for (const [label, target] of [
-  ['Анализ исходного кода', 'project-ai-claim'],
-  ['Docs-as-Code · CI', 'project-api-docs'],
+  ['Проверка выводов ИИ', 'project-ai-claim'],
+  ['Техническая документация', 'project-api-docs'],
 ]) {
   check(
     skillLinks.some(([, href, text]) => href === target && text === label),
@@ -39,30 +39,17 @@ check(
   'Film Optics Analyzer release link must exist in both language versions',
 );
 check(
-  showcase.includes("section: '11 проектов — системный анализ, API и проверка ИИ'") &&
-  showcase.includes("section: '11 projects — systems analysis, APIs, and AI verification'"),
+  showcase.includes("section: '9 проектов — системный анализ, архитектура и интеграции'") &&
+  showcase.includes("section: '9 projects — systems analysis, architecture, and integrations'"),
   'Showcase section labels must match the current RU and EN portfolio',
 );
 check(
-  (showcase.match(/title: 'AI Claim Verification'/g) || []).length === 2,
-  'AI Claim Verification must have both RU and EN showcase cards',
+  (showcase.match(/title: '/g) || []).length === 18,
+  'The showcase must contain exactly nine RU and nine EN project cards',
 );
 check(
-  (showcase.match(/title: 'UMMS Local SOAP Stand[^']*'/g) || []).length === 2,
-  'UMMS Local SOAP Stand must have both RU and EN showcase cards',
-);
-check(
-  showcase.includes("repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand'") &&
-  showcase.includes('/actions/runs/49795737841'),
-  'UMMS Local SOAP Stand repository and CI result links are missing',
-);
-check(
-  showcase.includes("repoUrl: 'https://github.com/ekatmoz88-alt/ai-claim-verification'"),
-  'AI Claim Verification repository link is missing',
-);
-check(
-  (showcase.match(/project\.illustration === 'claim-verification'/g) || []).length === 1,
-  'AI Claim Verification LEGO illustration is missing or duplicated',
+  showcase.includes('portfolio-audit.html') && showcase.includes('Аудит структуры GitHub') && showcase.includes('GitHub repository audit'),
+  'Repository audit card must link to portfolio-audit.html in both languages',
 );
 
 check(
