@@ -98,9 +98,6 @@ export default function RolePortfolio() {
           <section className="featured-projects" aria-labelledby="featured-projects-title">
           <div className="featured-heading-row">
             <h2 className="featured-projects-heading" id="featured-projects-title">Featured Projects</h2>
-            <span className="data-status">
-              {githubData?.generatedAt ? `Снимок GitHub · ${formatDate(githubData.generatedAt)}` : dataError ? 'Данные GitHub недоступны' : 'Загрузка данных GitHub…'}
-            </span>
           </div>
           {featuredRepositories.length ? (
             <div className="featured-project-grid">
@@ -121,6 +118,9 @@ export default function RolePortfolio() {
           ) : (
             <p className="empty-state">{dataError ? 'Не удалось загрузить снимок GitHub.' : 'Список проектов загружается из public/data/github.json.'}</p>
           )}
+          <div className="data-status">
+            {githubData?.generatedAt ? `Снимок GitHub · ${formatDate(githubData.generatedAt)}` : dataError ? 'Данные GitHub недоступны' : 'Загрузка данных GitHub…'}
+          </div>
           </section>
 
           <aside className="side-column">
