@@ -100,6 +100,31 @@ const PROJECTS = {
     },
     {
       number: '09',
+      title: 'AI Claim Verification',
+      repoUrl: 'https://github.com/ekatmoz88-alt/ai-claim-verification',
+      subtitle: 'Проверка технических утверждений ИИ по источникам',
+      illustration: 'claim-verification',
+      alt: 'LEGO-модель: утверждение ИИ сопоставляется с кодом, конфигурацией и тестами',
+      intro: 'Инструмент принимает структурированные утверждения ИИ и проверяет, есть ли для них подтверждения в материалах проекта: исходном коде, конфигурации, OpenAPI, тестах и CI.',
+      tasks: ['Проверяю утверждения по конкретной версии проекта.', 'Сверяю Git-якоря, commit и blob SHA, а также диапазоны строк.', 'Разделяю подтверждённое, опровергнутое и неустановленное.', 'Фиксирую evidence, policy flags и ограничения проверки.', 'Не считаю отсутствие доказательства доказательством ошибки.'],
+      plain: 'Помогаю проверить, не выдумал ли ИИ факт о программном проекте.',
+      status: 'CLI-инструмент · без вызова LLM',
+    },
+    {
+      number: '10',
+      title: 'UMMS Local SOAP Stand',
+      repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand',
+      ciUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand/actions/runs/49795737841',
+      subtitle: 'Исследование legacy SOAP и локальный mock-сервер',
+      illustration: 'api-exchange',
+      alt: 'LEGO-модель обмена SOAP-сообщениями между клиентом и локальным mock-сервером',
+      intro: 'Исследование legacy SOAP-интеграции: декомпиляция C#-клиента, анализ Java-байткода, восстановление контракта и локальный SOAP 1.1 mock. Рабочий сервис не вызывается.',
+      tasks: ['Восстановила девять операций по C# SOAP proxy.', 'Реализовала mock только для searchPersonFile, processS3 и rollbackS3.', 'Проверяю структуру SOAP-сообщений и порядок полей.', 'Покрыла локальный стенд четырьмя тестами.', 'Использую синтетические данные; mock не предназначен для рабочей сети.'],
+      plain: 'Проверяю устройство старого SOAP-интерфейса на локальном тестовом стенде.',
+      status: 'Локальный mock · CI passed (run #74)',
+    },
+    {
+      number: '11',
       title: 'Film Optics Analyzer',
       url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
       repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
@@ -210,6 +235,31 @@ const PROJECTS = {
     },
     {
       number: '09',
+      title: 'AI Claim Verification',
+      repoUrl: 'https://github.com/ekatmoz88-alt/ai-claim-verification',
+      subtitle: 'Verification of AI-generated technical claims against evidence',
+      illustration: 'claim-verification',
+      alt: 'LEGO model matching an AI claim against source code, configuration, and tests',
+      intro: 'A tool that accepts structured AI-generated claims and checks them against project evidence: source code, configuration, OpenAPI contracts, tests, and CI results.',
+      tasks: ['Verify claims against a specific project version.', 'Check Git anchors, commit and blob SHAs, and line ranges.', 'Distinguish supported, refuted, and unconfirmed claims.', 'Record evidence, policy flags, and verification limits.', 'Do not treat missing evidence as proof that a claim is false.'],
+      plain: 'Helps check whether an AI has invented a fact about a software project.',
+      status: 'CLI tool · does not call an LLM',
+    },
+    {
+      number: '10',
+      title: 'UMMS Local SOAP Stand',
+      repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand',
+      ciUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand/actions/runs/49795737841',
+      subtitle: 'Legacy SOAP investigation and local mock server',
+      illustration: 'api-exchange',
+      alt: 'LEGO model of SOAP message exchange between a client and a local mock server',
+      intro: 'An investigation of a legacy SOAP integration: decompiling the C# client, inspecting Java bytecode, reconstructing the contract, and building a local SOAP 1.1 mock. The production service is not called.',
+      tasks: ['Reconstructed nine operations from the C# SOAP proxy.', 'Implemented a mock for searchPersonFile, processS3, and rollbackS3 only.', 'Check SOAP message structure and field ordering.', 'Covered the local stand with four tests.', 'Use synthetic data; the mock is not intended for production networks.'],
+      plain: 'Investigates a legacy SOAP interface using a local test stand.',
+      status: 'Local mock · CI passed (run #74)',
+    },
+    {
+      number: '11',
       title: 'Film Optics Analyzer',
       url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
       repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
@@ -480,6 +530,39 @@ export default function PortfolioShowcase() {
                     <text x="320" y="300" textAnchor="middle">R(λ) · T(λ) · A(λ)</text>
                   </g>
                 </svg>
+              ) : project.illustration === 'claim-verification' ? (
+                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
+                  <rect width="640" height="360" fill="#f3eee4"/>
+                  <path d="M145 174 H495" stroke="#64748b" strokeWidth="12" strokeLinecap="round" strokeDasharray="12 10"/>
+                  <g stroke="#573c2b" strokeWidth="3">
+                    <g transform="translate(38 92)">
+                      <rect x="0" y="30" width="160" height="118" rx="12" fill="#f2b632"/>
+                      <rect x="15" y="12" width="30" height="24" rx="9" fill="#ffd66b"/><rect x="65" y="12" width="30" height="24" rx="9" fill="#ffd66b"/><rect x="115" y="12" width="30" height="24" rx="9" fill="#ffd66b"/>
+                      <text x="80" y="82" textAnchor="middle" fill="#3e3426" stroke="none" fontSize="16" fontWeight="900">AI CLAIM</text>
+                      <text x="80" y="108" textAnchor="middle" fill="#3e3426" stroke="none" fontSize="12" fontWeight="800">"IT WORKS"</text>
+                    </g>
+                    <g transform="translate(250 55)">
+                      <rect x="0" y="25" width="145" height="78" rx="10" fill="#2878b8"/>
+                      <rect x="12" y="8" width="28" height="22" rx="8" fill="#58a3d8"/><rect x="58" y="8" width="28" height="22" rx="8" fill="#58a3d8"/><rect x="104" y="8" width="28" height="22" rx="8" fill="#58a3d8"/>
+                      <text x="72" y="72" textAnchor="middle" fill="#fff" stroke="none" fontSize="13" fontWeight="900">SOURCE CODE</text>
+                    </g>
+                    <g transform="translate(250 205)">
+                      <rect x="0" y="25" width="145" height="78" rx="10" fill="#2f914d"/>
+                      <rect x="12" y="8" width="28" height="22" rx="8" fill="#65bd7b"/><rect x="58" y="8" width="28" height="22" rx="8" fill="#65bd7b"/><rect x="104" y="8" width="28" height="22" rx="8" fill="#65bd7b"/>
+                      <text x="72" y="72" textAnchor="middle" fill="#fff" stroke="none" fontSize="13" fontWeight="900">TESTS / CI</text>
+                    </g>
+                    <g transform="translate(445 108)">
+                      <rect x="0" y="28" width="155" height="112" rx="12" fill="#7a54a3"/>
+                      <rect x="14" y="10" width="28" height="22" rx="8" fill="#a88bc6"/><rect x="63" y="10" width="28" height="22" rx="8" fill="#a88bc6"/><rect x="112" y="10" width="28" height="22" rx="8" fill="#a88bc6"/>
+                      <text x="77" y="78" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">EVIDENCE</text>
+                      <text x="77" y="101" textAnchor="middle" fill="#eee5f7" stroke="none" fontSize="11" fontWeight="800">SUPPORTED?</text>
+                    </g>
+                  </g>
+                  <g fill="#4a5568" fontSize="12" fontWeight="900">
+                    <text x="320" y="25" textAnchor="middle">CLAIM → SOURCE → VERIFICATION</text>
+                    <text x="320" y="335" textAnchor="middle">EVIDENCE · TRACEABILITY · LIMITS</text>
+                  </g>
+                </svg>
               ) : project.illustration === 'api-exchange' ? (
                 <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
                   <rect width="640" height="360" fill="#e8f1f8"/>
@@ -561,6 +644,11 @@ export default function PortfolioShowcase() {
               {project.repoUrl && (
                 <a className="lego-project-link" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
                   {language === 'ru' ? 'Репозиторий GitHub' : 'GitHub repository'} ↗
+                </a>
+              )}
+              {project.ciUrl && (
+                <a className="lego-project-link" href={project.ciUrl} target="_blank" rel="noopener noreferrer">
+                  {language === 'ru' ? 'Результат CI' : 'CI result'} ↗
                 </a>
               )}
             </div>
