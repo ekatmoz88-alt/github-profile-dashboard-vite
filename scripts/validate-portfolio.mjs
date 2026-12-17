@@ -103,7 +103,7 @@ for (const value of liveUrls) {
 }
 
 check(!app.includes('dbstationary-architecture-docs'), 'Dashboard still lists the unavailable DBStationary repository');
-check(rolePortfolio.includes('agentic-ai-workbench'), 'AI work section is missing the Agentic AI Workbench repository');
+check(showcase.includes("repoUrl: 'https://github.com/ekatmoz88-alt/agentic-ai-workbench'"), 'Agentic AI Workbench showcase card is missing its repository link');
 check(showcase.includes('Репозиторий GitHub') && showcase.includes('GitHub repository'), 'Showcase cards are missing explicit GitHub repository links in both languages');
 check(!app.includes('FINAL_RESEARCH_REPORT'), 'Dashboard still links to missing FINAL_RESEARCH_REPORT files');
 check(
