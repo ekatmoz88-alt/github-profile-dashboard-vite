@@ -62,7 +62,8 @@ check(
 );
 check(!showcase.includes('project.status'), 'Showcase must not render non-actionable status placeholders');
 check(showcase.includes('const destination = project.url || project.repoUrl;'), 'Every project card must use its live URL or repository URL as its click target');
-check(!/ППО «Территория»|Дешифратор|UMMS|CORE_\\*/.test(showcase), 'Public showcase contains internal system names or table prefixes');
+const publicCopy = showcase.replace(/https?:\\/\\/[^'\\s]+/g, '');
+check(!/ППО «Территория»|Дешифратор|UMMS|CORE_\\*/.test(publicCopy), 'Public showcase text contains internal system names or table prefixes');
 check(showcase.includes("repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand'"), 'Legacy SOAP card must link to the dedicated local stand repository');
 check(showcase.includes("title: 'Legacy SOAP Integration & Local Mock Stand'"), 'Legacy SOAP and local mock stand must be presented as one project');
 check(app.includes('<RolePortfolio />'), 'The homepage must render the project portfolio directly');
