@@ -13,7 +13,7 @@ export default function RolePortfolio() {
         <section className="role-hero">
           <p className="role-eyebrow">SYSTEMS ANALYSIS · ARCHITECTURE · DATA · INTEGRATIONS</p>
           <h1>Системный аналитик</h1>
-          <p className="role-intro">Исследую программные системы: анализирую архитектуру, компоненты, данные, интерфейсы и интеграции.</p>
+          <p className="role-intro">Провожу техническое исследование и аудит программных систем: анализирую архитектуру, компоненты, данные, интерфейсы и интеграции.</p>
           <p className="role-focus">Дополнительная компетенция — техническое писательство. Искусственный интеллект использую как инструмент исследования и проверки технических выводов.</p>
         </section>
         <PortfolioShowcase />
