@@ -190,7 +190,7 @@ const PROJECTS = {
     },
     {
       number: '07',
-      title: 'UMMS SOAP Reference',
+      title: 'Legacy SOAP Integration & Local Mock Stand',
       url: 'https://umms-soap-reference.vercel.app/',
       repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand',
       subtitle: 'Legacy SOAP contract reconstruction and local test stand',
