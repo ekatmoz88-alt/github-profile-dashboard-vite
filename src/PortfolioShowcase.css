@@ -144,3 +144,75 @@
 .lego-audit-copy span { color:#b7c5ca; font-size:11px; line-height:1.45; }
 .lego-audit-arrow { color:#00e5ff; font-size:20px; font-weight:800; }
 @media (max-width:680px) { .lego-audit-card { grid-template-columns:auto 1fr; padding:14px; } .lego-audit-arrow { display:none; } }
+
+
+/* Minimal light portfolio cards: short summaries, clear actions, no dense task lists. */
+.lego-portfolio {
+  max-width: 1280px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.lego-portfolio-heading { margin-bottom: 20px; }
+.lego-portfolio-heading h2 { font-size: clamp(22px, 2.4vw, 29px); }
+.lego-project-grid { max-width: 1220px; gap: 20px; }
+.lego-project-card {
+  display: flex;
+  flex-direction: column;
+  border-color: #e7e5e2;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(30, 35, 40, .035);
+}
+.lego-project-card:hover {
+  border-color: #c9c3bc;
+  box-shadow: 0 8px 22px rgba(30, 35, 40, .08);
+}
+.lego-project-content { display: flex; flex: 1; flex-direction: column; padding: 17px; }
+.lego-project-content h4 { font-size: 15px; }
+.lego-project-content h5 { margin-bottom: 9px; font-size: 12px; }
+.lego-project-intro {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 14px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.lego-project-content h6, .lego-project-content ul, .lego-plain { display: none; }
+.lego-project-link {
+  align-self: flex-start;
+  margin-top: auto;
+  margin-right: 7px;
+  padding: 8px 11px;
+  border: 1px solid #e5e1dc;
+  border-radius: 7px;
+  color: #51463f;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.lego-project-link + .lego-project-link { margin-top: 8px; margin-left: 0; }
+.lego-project-link:hover { border-color: #a45b3e; color: #a45b3e; text-decoration: none; }
+.lego-audit-card {
+  border: 1px solid #e5e1dc;
+  border-left: 3px solid #a45b3e;
+  border-radius: 10px;
+  color: #292521;
+  background: #fff;
+  box-shadow: none;
+}
+.lego-audit-card:hover { border-color: #c9b8aa; box-shadow: 0 4px 14px rgba(30,35,40,.05); }
+.lego-audit-mark { color: #fff; background: #a45b3e; }
+.lego-audit-copy strong { color: #292521; }
+.lego-audit-copy span { color: #716a64; }
+.lego-audit-arrow { color: #a45b3e; }
+.validation-method { background: #faf9f7; border-color: #e8e4df; }
+.lego-closing { color: #34302c; background: #f3f0ec; }
+.lego-closing p { color: #625c56; }
+@media (max-width: 1024px) { .lego-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) {
+  .lego-project-grid { grid-template-columns: 1fr; }
+  .lego-project-content { padding: 15px; }
+}
