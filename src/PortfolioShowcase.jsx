@@ -110,7 +110,7 @@ const PROJECTS = {
       subtitle: 'Python-инструмент для расчёта тонкоплёночной оптики',
       illustration: 'optics',
       alt: 'Свет проходит через несколько тонких оптических слоёв',
-      intro: 'Open-source Python-приложение под лицензией MIT для расчёта оптических характеристик многослойных тонкоплёночных структур. Включает CLI, обработку файлов FilmMgr и настольный GUI. Repository: Репозирий GitHub',
+      intro: 'Open-source Python-приложение под лицензией MIT для расчёта оптических характеристик многослойных тонкоплёночных структур. Включает CLI, обработку файлов FilmMgr и настольный GUI. Репозиторий GitHub',
       tasks: ['Читаю и разбираю файлы FilmMgr формата .dan.', 'Рассчитываю спектральные коэффициенты отражения R, пропускания T и поглощения A.', 'Сверяю результаты с контрольными примерами.', 'Поддерживаю CLI и графическое приложение.', 'Публикую Python-дистрибутивы и сборки GUI для Linux и Windows.'],
       plain: 'Программа рассчитывает отражение, пропускание и поглощение света в многослойной структуре.',
     }
@@ -588,7 +588,7 @@ export default function PortfolioShowcase({ language = 'ru' }) {
       <a className="lego-audit-card" href={`${BASE}portfolio-audit.html`}>
         <span className="lego-audit-mark" aria-hidden="true">⌘</span>
         <span className="lego-audit-copy">
-          <strong>{language === 'ru' ? 'Репозирий GitHub : Аудит структуры GitHub' : 'GitHub repository audit'}</strong>
+          <strong>{language === 'ru' ? 'Репозиторий GitHub : Аудит структуры GitHub' : 'GitHub repository audit'}</strong>
           <span>{language === 'ru' ? 'Карта основных репозиториев, объединённых проектов и сохранённых границ.' : 'A map of canonical repositories, consolidated projects, and preserved boundaries.'}</span>
         </span>
         <span className="lego-audit-arrow" aria-hidden="true">↗</span>
