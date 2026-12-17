@@ -60,8 +60,14 @@ check(
   showcase.includes("repoUrl: 'https://github.com/ekatmoz88-alt/agentic-ai-workbench'"),
   'Agentic AI Workbench repository link is missing',
 );
-check(showcase.includes("status: 'Прототип реализован · в разработке'"), 'Russian agentic AI card must reflect the implemented prototype status');
-check(showcase.includes("status: 'Prototype implemented · in development'"), 'English agentic AI card must reflect the implemented prototype status');
+check(!showcase.includes('project.status'), 'Showcase must not render non-actionable status placeholders');
+check(showcase.includes('const destination = project.url || project.repoUrl;'), 'Every project card must use its live URL or repository URL as its click target');
+const publicCopy = showcase.replaceAll('https://umms-soap-reference.vercel.app/', '').replaceAll('https://github.com/ekatmoz88-alt/umms-local-stand', '');
+check(!publicCopy.includes('UMMS') && !publicCopy.includes('ППО «Территория»') && !publicCopy.includes('Дешифратор') && !publicCopy.includes('CORE_*'), 'Public showcase text contains internal system names or table prefixes');
+check(showcase.includes("repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand'"), 'Legacy SOAP card must link to the dedicated local stand repository');
+check(showcase.includes("title: 'Legacy SOAP Integration & Local Mock Stand'"), 'Legacy SOAP and local mock stand must be presented as one project');
+check(app.includes('<RolePortfolio />'), 'The homepage must render the project portfolio directly');
+check(!app.includes('showProjects'), 'The homepage must not hide project cards behind a separate projects route');
 
 const repositoryUrls = [...showcase.matchAll(/repoUrl:\s*'([^']+)'/g)].map((match) => match[1]);
 check(repositoryUrls.length > 0, 'No repository links were found in the showcase');

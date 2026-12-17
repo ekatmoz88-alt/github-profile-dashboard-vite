@@ -24,7 +24,7 @@
 .lego-section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0 0 15px; }
 .lego-section-title h3 { margin: 0; color: #252d35; font-size: 19px; letter-spacing: -.3px; }
 .lego-section-title p { margin: 0; color: #7a7f84; font-size: 11px; }
-.lego-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.lego-project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; width: 100%; max-width: 1240px; margin: 0 auto; }
 .lego-project-card { min-width: 0; overflow: hidden; background: #fff; border: 1px solid #e5e0da; border-radius: 9px; cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease; }
 .lego-project-card:hover { border-color: #a45b3e; box-shadow: 0 5px 18px #202a3512; }
 .lego-project-card:focus-visible { outline: 3px solid #a45b3e; outline-offset: 3px; }

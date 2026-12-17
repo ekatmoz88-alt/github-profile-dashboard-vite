@@ -364,3 +364,45 @@ h1, h2 { font-family: inherit; }
 .home-section-card p { margin: 0 0 22px; color: var(--muted, #6b6b6b); font-size: 14px; line-height: 1.6; }
 .home-card-link { margin-top: auto; color: #c74634; font-size: 13px; font-weight: 700; }
 @media (max-width: 680px) { .home-main { padding: 42px 18px 54px; } .home-sections { grid-template-columns: 1fr; } .home-section-card { min-height: 200px; } }
+
+
+/* Cyberpunk Laboratory shell for the systems-analysis portfolio */
+.role-page { min-height: 100vh; display: flex; flex-direction: column; color: #e8f1f7; background: radial-gradient(ellipse at 12% 0%, #172b3b 0, transparent 38%), radial-gradient(ellipse at 90% 8%, #301a38 0, transparent 34%), #090f17; }
+.role-header { width: 100%; min-height: 66px; padding: 12px max(5vw, calc((100vw - 1240px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid #00d9f033; background: #0c141eeb; }
+.role-brand { color: #f4f8fc; font-size: 13px; font-weight: 900; letter-spacing: .12em; }
+.role-brand span { color: #00d9f0; }
+.role-header-link, .role-footer a { color: #00d9f0; font-size: 12px; font-weight: 800; }
+.role-main { width: min(100%, 1320px); margin: 0 auto; padding: 42px 28px 54px; flex: 1; }
+.role-hero { max-width: 1040px; margin: 0 auto 28px; padding: 26px 30px; border: 1px solid #00d9f044; border-left: 4px solid #ff35b8; border-radius: 10px; background: linear-gradient(110deg, #111e2bfa, #171827f5); box-shadow: 0 0 26px #00d9f014; }
+.role-eyebrow { margin: 0 0 12px; color: #00d9f0; font-size: 10px; font-weight: 900; letter-spacing: .17em; }
+.role-hero h1 { margin: 0 0 12px; color: #fff; font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -.04em; }
+.role-intro, .role-focus { max-width: 850px; margin: 0 0 9px; color: #c4d0da; font-size: 14px; line-height: 1.65; }
+.role-focus { margin-bottom: 0; color: #f1b6df; }
+.role-page .lego-portfolio { margin: 0 auto; padding: 26px; border: 1px solid #00d9f033; border-radius: 10px; color: #e7eef5; background: linear-gradient(145deg, #101923, #151d29); box-shadow: 0 0 30px #00d9f00d; }
+.role-page .lego-eyebrow { color: #ff63c8; }
+.role-page .lego-portfolio-heading h2 { color: #f5f8fc; }
+.role-page .lego-intro, .role-page .lego-section-title p { color: #aebdca; }
+.role-page .lego-section-title h3 { color: #eaf5fb; }
+.role-page .lego-language-switch { background: #101923; border-color: #314252; }
+.role-page .lego-language-switch button { color: #c3d0db; }
+.role-page .lego-language-switch button.active { color: #08121b; background: #00d9f0; }
+.role-page .lego-project-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.role-page .lego-project-card { border-color: #314252; background: #172330; box-shadow: 0 4px 18px #0005; }
+.role-page .lego-project-card:hover { border-color: #00d9f0; box-shadow: 0 0 20px #00d9f022; transform: translateY(-3px); }
+.role-page .lego-project-content h4 { color: #f3f7fb; }
+.role-page .lego-project-content h5 { color: #ff70c9; }
+.role-page .lego-project-intro, .role-page .lego-project-content ul { color: #c2cfda; }
+.role-page .lego-project-content h6 { color: #00d9f0; }
+.role-page .lego-plain { background: #0d1722; border: 1px solid #2a4051; }
+.role-page .lego-plain span { color: #00d9f0; }
+.role-page .lego-plain p { color: #e1eaf1; }
+.role-page .lego-project-link { color: #00d9f0; }
+.role-page .validation-method { border-color: #314252; color: #e8f1f7; background: #111d29; }
+.role-page .validation-method h3 { color: #f3f7fb; }
+.role-page .validation-method > p { color: #b6c4d0; }
+.role-page .validation-method li { border-color: #314252; background: #172330; }
+.role-page .validation-method li strong { color: #00d9f0; }
+.role-page .validation-method li span { color: #c2cfda; }
+.role-page .lego-closing { border: 1px solid #ff35b855; background: #101a25; }
+.role-page .role-footer { display: flex; justify-content: space-between; gap: 14px; width: min(100%, 1320px); margin: 0 auto; padding: 16px 28px 22px; border-top: 1px solid #00d9f033; color: #8193a3; font-size: 11px; }
+@media (max-width: 680px) { .role-main { padding: 25px 14px 36px; } .role-hero { padding: 20px 18px; } .role-page .lego-portfolio { padding: 18px 14px; } .role-page .lego-project-grid { grid-template-columns: 1fr; } .role-footer { padding-right: 14px; padding-left: 14px; } }
