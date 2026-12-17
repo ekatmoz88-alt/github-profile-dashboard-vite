@@ -104,13 +104,13 @@ const PROJECTS = {
     {
       number: '09',
       title: 'Film Optics Analyzer',
-      url: './film-optics-analyzer.html',
+      url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
       repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
       urlLabel: 'Скачать программу (v1.0.0)',
       subtitle: 'Python-инструмент для расчёта тонкоплёночной оптики',
       illustration: 'optics',
       alt: 'Свет проходит через несколько тонких оптических слоёв',
-      intro: 'Open-source Python-приложение под лицензией MIT для расчёта оптических характеристик многослойных тонкоплёночных структур. Включает CLI, обработку файлов FilmMgr и настольный GUI.',
+      intro: 'Open-source Python-приложение под лицензией MIT для расчёта оптических характеристик многослойных тонкоплёночных структур. Включает CLI, обработку файлов FilmMgr и настольный GUI. Repository: Репозирий GitHub',
       tasks: ['Читаю и разбираю файлы FilmMgr формата .dan.', 'Рассчитываю спектральные коэффициенты отражения R, пропускания T и поглощения A.', 'Сверяю результаты с контрольными примерами.', 'Поддерживаю CLI и графическое приложение.', 'Публикую Python-дистрибутивы и сборки GUI для Linux и Windows.'],
       plain: 'Программа рассчитывает отражение, пропускание и поглощение света в многослойной структуре.',
     }
@@ -222,7 +222,7 @@ const PROJECTS = {
       subtitle: 'Python tool for thin-film optical calculations',
       illustration: 'optics',
       alt: 'Light passing through several thin optical layers',
-      intro: 'An open-source Python application under the MIT license for calculating optical properties of multilayer thin-film structures. It includes a CLI, FilmMgr file handling, and a desktop GUI.',
+      intro: 'An open-source Python application under the MIT license for calculating optical properties of multilayer thin-film structures. It includes a CLI, FilmMgr file handling, and a desktop GUI. GitHub repository',
       tasks: ['Parse FilmMgr .dan project files.', 'Calculate spectral reflectance R, transmittance T, and absorption A.', 'Compare results with reference cases.', 'Provide a CLI and desktop GUI.', 'Publish Python distributions and GUI builds for Linux and Windows.'],
       plain: 'The application calculates reflection, transmission, and absorption in multilayer structures.',
     }
@@ -588,7 +588,7 @@ export default function PortfolioShowcase({ language = 'ru' }) {
       <a className="lego-audit-card" href={`${BASE}portfolio-audit.html`}>
         <span className="lego-audit-mark" aria-hidden="true">⌘</span>
         <span className="lego-audit-copy">
-          <strong>{language === 'ru' ? 'Аудит структуры GitHub' : 'GitHub repository audit'}</strong>
+          <strong>{language === 'ru' ? 'Репозирий GitHub : Аудит структуры GitHub' : 'GitHub repository audit'}</strong>
           <span>{language === 'ru' ? 'Карта основных репозиториев, объединённых проектов и сохранённых границ.' : 'A map of canonical repositories, consolidated projects, and preserved boundaries.'}</span>
         </span>
         <span className="lego-audit-arrow" aria-hidden="true">↗</span>
