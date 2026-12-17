@@ -68,14 +68,14 @@ export default function RolePortfolio() {
           <div className="profile-identity">
             <img className="profile-avatar" src="https://avatars.githubusercontent.com/u/334588904?v=4" alt="Kate Motsar" />
             <div className="profile-copy">
-              <p className="eyebrow">SYSTEMS ANALYSIS · TECHNICAL DOCUMENTATION</p>
+              <p className="eyebrow">SYSTEMS ANALYSIS · SOFTWARE & AI SYSTEMS VERIFICATION</p>
               <p className="profile-name">Kate Motsar</p>
-              <h1>Системный аналитик · Архитектор технической документации</h1>
-              <p className="hero-subtitle">Исследую программные системы, их компоненты, данные, API и интеграции. Строю понятную техническую картину по коду и документации; использую ИИ как помощника, а его выводы проверяю по источникам.</p>
+              <h1>Системный аналитик · Проверка программных систем и ИИ</h1>
+              <p className="hero-subtitle">Исследую программные системы и проверяю их поведение по коду, API-контрактам, тестам и другим доступным доказательствам. Проверяю технические утверждения и результаты ИИ, фиксирую подтверждения, ограничения и риски.</p>
               <div className="profile-metrics">
                 <span>9 проектов</span>
-                <span>OpenAPI · SOAP</span>
-                <span>SQL · C4 · интеграции</span>
+                <span>Software · AI verification</span>
+                <span>API · SQL · C4 · integrations</span>
               </div>
             </div>
           </div>
@@ -141,7 +141,7 @@ export default function RolePortfolio() {
       </main>
 
       <footer className="footer">
-        <span>Портфолио системного аналитика · ekatmoz88-alt</span>
+        <span>Портфолио: системный анализ и проверка ПО/ИИ · ekatmoz88-alt</span>
         <a href="https://www.linkedin.com/in/kate-motsar-b56974267/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </footer>
     </div>
