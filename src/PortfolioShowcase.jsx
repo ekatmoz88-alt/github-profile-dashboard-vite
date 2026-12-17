@@ -279,7 +279,7 @@ const COPY = {
     eyebrow: 'СИСТЕМНЫЙ АНАЛИЗ · ТЕХНИЧЕСКАЯ ДОКУМЕНТАЦИЯ · ПРОВЕРКА ИИ',
     title: 'Анализирую системы. Проверяю технические выводы ИИ.',
     intro: 'Специализируюсь на анализе программных систем, технической документации и проверке результатов работы ИИ. Работаю с исходным кодом, API-контрактами (OpenAPI) и тестами: превращаю размытые требования в структурированные спецификации, а ИИ-выводы — в документированные findings с подтверждениями и оценкой рисков.',
-    section: '9 проектов — системный анализ, API и проверка ИИ',
+    section: '11 проектов — системный анализ, API и проверка ИИ',
 
     note: 'Проекты показывают разные стороны работы с программными системами: анализ кода и данных, API-контракты, архитектуру, техническую документацию и проверку ИИ. Не каждый проект является аудитом ИИ.',
     tasks: 'Что я делаю в проекте',
@@ -291,7 +291,7 @@ const COPY = {
     eyebrow: 'SYSTEMS ANALYSIS · TECHNICAL DOCUMENTATION · AI OUTPUT REVIEW',
     title: 'I analyze systems and verify AI-generated findings.',
     intro: 'I specialize in software systems analysis, technical documentation, and verification of AI-generated outputs. I work with source code, OpenAPI contracts, and tests: turning ambiguous requirements into structured specifications and AI outputs into documented findings with evidence and risk assessment.',
-    section: '9 projects — systems analysis, APIs, and AI verification',
+    section: '11 projects — systems analysis, APIs, and AI verification',
 
     note: 'These projects demonstrate different aspects of software systems work: code and data analysis, API contracts, architecture, technical documentation, and AI-output review. Not every project is an AI audit.',
     tasks: 'What I do in each project',
