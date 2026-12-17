@@ -44,7 +44,7 @@ check(
   'Showcase section labels must match the current RU and EN portfolio',
 );
 check(
-  (showcase.match(/number: '\\d+'/g) || []).length === 18,
+  (showcase.match(/number: '[0-9]+'/g) || []).length === 18,
   'The showcase must contain exactly nine RU and nine EN project cards',
 );
 check(
