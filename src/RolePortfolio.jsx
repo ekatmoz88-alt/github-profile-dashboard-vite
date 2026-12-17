@@ -75,7 +75,8 @@ export default function RolePortfolio() {
           <PortfolioShowcase />
         </div>
 
-        <section className="featured-projects" aria-labelledby="featured-projects-title">
+        <section className="portfolio-data-footer" aria-label="GitHub repository information">
+          <section className="featured-projects" aria-labelledby="featured-projects-title">
           <div className="featured-heading-row">
             <h2 className="featured-projects-heading" id="featured-projects-title">Featured Projects</h2>
             <span className="data-status">
@@ -101,9 +102,9 @@ export default function RolePortfolio() {
           ) : (
             <p className="empty-state">{dataError ? 'Не удалось загрузить снимок GitHub.' : 'Список проектов загружается из public/data/github.json.'}</p>
           )}
-        </section>
+          </section>
 
-        <aside className="side-column">
+          <aside className="side-column">
           <section className="panel" aria-labelledby="languages-title">
             <div className="panel-heading">
               <h2 id="languages-title">Languages</h2>
@@ -116,7 +117,8 @@ export default function RolePortfolio() {
               </div>
             )) : <p className="empty-state">Статистика появится после загрузки данных GitHub.</p>}
           </section>
-        </aside>
+          </aside>
+        </section>
       </main>
 
       <footer className="footer">
