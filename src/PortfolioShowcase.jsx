@@ -146,7 +146,7 @@ const PROJECTS = {
       title: 'Territory Descriptor Unified',
       url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/',
       repoUrl: 'https://github.com/ekatmoz88-alt/territory-descriptor-unified',
-      subtitle: 'Как устроена большая система',
+      subtitle: 'Комплекс обработки документов и клиентское рабочее место',
       illustration: 'territory-city',
       alt: 'Connected LEGO city with buildings and roads',
       intro: 'An investigation of an enterprise software suite and a separate workstation: subsystem boundaries, Oracle structures, SOAP interfaces, local SQLite storage, and electronic dossier workflows.',
