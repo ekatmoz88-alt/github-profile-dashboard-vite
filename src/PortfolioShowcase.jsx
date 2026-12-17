@@ -266,31 +266,13 @@ export default function PortfolioShowcase() {
       <div className="lego-portfolio-heading">
         <div>
           <h2 id="lego-portfolio-title">{copy.title}</h2>
+          <p className="lego-intro">{copy.intro}</p>
         </div>
         <div className="lego-language-switch" role="group" aria-label="Portfolio language">
           <button type="button" className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => setLanguage('ru')}>Русский</button>
           <button type="button" className={language === 'en' ? 'active' : ''} aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>English</button>
         </div>
       </div>
-
-      <div className="lego-project-grid">
-        {PROJECTS[language].map((project) => (
-        <h3 id="validation-method-title">{language === 'ru' ? 'Моя методика проверки' : 'My validation method'}</h3>
-        <p>{language === 'ru' ? 'Проверка проходит по четырём слоям. Если данных недостаточно, это отмечается отдельно — пробелы не заполняются догадками.' : 'The review follows four layers. If evidence is missing, the gap is reported rather than filled with assumptions.'}</p>
-        <ol>
-          {(language === 'ru' ? [
-            ['01 · Структура системы', 'Компоненты, границы ответственности, интерфейсы и потоки данных.'],
-            ['02 · Код, API и тесты', 'Сверка реализации с OpenAPI/SOAP-контрактами, примерами и результатами тестов.'],
-            ['03 · Проверка выводов ИИ', 'Поиск подтверждений в коде и документации, выявление противоречий и неподтверждённых утверждений.'],
-            ['04 · Findings и риски', 'Фиксация доказательств, ограничений проверки, влияния и уровня риска.']
-          ] : [
-            ['01 · System structure', 'Components, responsibility boundaries, interfaces, and data flows.'],
-            ['02 · Code, APIs, and tests', 'Compare implementation with OpenAPI/SOAP contracts, examples, and test results.'],
-            ['03 · AI-output verification', 'Find evidence in code and documentation; identify contradictions and unsupported claims.'],
-            ['04 · Findings and risks', 'Record evidence, validation limits, impact, and risk level.']
-          ]).map(([title, description]) => <li key={title}><strong>{title}</strong><span>{description}</span></li>)}
-        </ol>
-      </section>
 
       <div className="lego-project-grid">
         {PROJECTS[language].map((project) => (
