@@ -1,10 +1,10 @@
-# Systems Analyst — Software Systems Investigation & Audit
+# Systems Analyst | Software & AI Systems Verification
 
 <p align="center">
   <a href="README.md">English</a> · <a href="README.ru.md">Русский</a>
 </p>
 
-A systems analyst portfolio focused on software-system investigation, architecture, data, integrations, and technical audit.
+A systems analyst portfolio focused on investigating software systems and verifying software and AI system behavior against source code, API contracts, test results, and traceable evidence.
 
 **Portfolio dashboard:** https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/  
 **GitHub repository audit:** https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/portfolio-audit.html  
@@ -12,7 +12,7 @@ A systems analyst portfolio focused on software-system investigation, architectu
 
 ## Professional focus
 
-My primary role is Systems Analyst. I investigate software systems by analyzing architecture, components, data, interfaces, and integrations. I compare requirements and documentation with source code, API contracts (OpenAPI and SOAP), and available test results. Technical writing is an additional competency; AI is a supporting tool for investigation and verification.
+My primary role is Systems Analyst, with a focus on software and AI systems verification. I investigate architecture, components, data, interfaces, and integrations; compare requirements and documentation with source code, API contracts (OpenAPI and SOAP), and test results; and record evidence, limitations, and risks. Technical writing is an additional competency. AI is a subject of verification as well as a supporting investigation tool.
 
 ## Working approach
 
