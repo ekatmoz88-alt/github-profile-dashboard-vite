@@ -127,3 +127,14 @@
   .validation-method { padding: 17px; }
   .validation-method ol { grid-template-columns: 1fr; }
 }
+
+
+/* Repository audit link — a supporting dashboard card, not a tenth project. */
+.lego-audit-card { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:14px; margin:0 0 20px; padding:16px 18px; border:1px solid #00cfe8; border-left:5px solid #ff35b8; border-radius:9px; color:#eef7f7; background:linear-gradient(110deg,#151d25,#202a35); text-decoration:none; box-shadow:0 0 18px #00cfe822; }
+.lego-audit-card:hover { border-color:#ff35b8; box-shadow:0 0 22px #ff35b833; }
+.lego-audit-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:7px; color:#111820; background:#dfff35; font-size:19px; font-weight:900; }
+.lego-audit-copy { display:grid; gap:3px; }
+.lego-audit-copy strong { color:#fff; font-size:14px; }
+.lego-audit-copy span { color:#b7c5ca; font-size:11px; line-height:1.45; }
+.lego-audit-arrow { color:#00e5ff; font-size:20px; font-weight:800; }
+@media (max-width:650px) { .lego-audit-card { grid-template-columns:auto 1fr; } .lego-audit-arrow { display:none; } }
