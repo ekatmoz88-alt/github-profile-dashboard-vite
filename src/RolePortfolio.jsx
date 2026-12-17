@@ -71,11 +71,13 @@ export default function RolePortfolio() {
           </div>
         </section>
 
+        {/* The nine project cards and their methodology come first. */}
         <div className="portfolio-showcase">
           <PortfolioShowcase />
         </div>
 
-        <section className="portfolio-data-footer" aria-label="GitHub repository information">
+        {/* GitHub repository list and language statistics stay below the portfolio showcase. */}
+        <section className="portfolio-data-footer" aria-label="Featured GitHub repositories and languages">
           <section className="featured-projects" aria-labelledby="featured-projects-title">
           <div className="featured-heading-row">
             <h2 className="featured-projects-heading" id="featured-projects-title">Featured Projects</h2>
