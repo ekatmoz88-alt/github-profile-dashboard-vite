@@ -10,6 +10,7 @@ function formatDate(value) {
 }
 
 export default function RolePortfolio() {
+  const [language, setLanguage] = useState('ru');
   const [githubData, setGithubData] = useState(null);
   const [dataError, setDataError] = useState(false);
 
@@ -63,17 +64,33 @@ export default function RolePortfolio() {
       </header>
 
       <main className="dashboard">
-        <section className="hero">
-          <div>
-            <p className="eyebrow">СИСТЕМНЫЙ АНАЛИЗ · АРХИТЕКТУРА ПО · API И ИНТЕГРАЦИИ</p>
-            <h1>Системный аналитик</h1>
-            <p className="hero-subtitle">Исследую устройство программных систем: компоненты, архитектуру, данные, API и интеграции. Техническое писательство помогает фиксировать результаты, а ИИ — исследовать и проверять технические выводы.</p>
+        <section className="hero profile-hero">
+          <div className="profile-identity">
+            <img className="profile-avatar" src="https://avatars.githubusercontent.com/u/334588904?v=4" alt="Kate Motsar" />
+            <div className="profile-copy">
+              <p className="eyebrow">SYSTEMS ANALYSIS · TECHNICAL DOCUMENTATION</p>
+              <p className="profile-name">Kate Motsar</p>
+              <h1>Системный аналитик · Архитектор технической документации</h1>
+              <p className="hero-subtitle">Исследую программные системы, их компоненты, данные, API и интеграции. Строю понятную техническую картину по коду и документации; использую ИИ как помощника, а его выводы проверяю по источникам.</p>
+              <div className="profile-metrics">
+                <span>9 проектов</span>
+                <span>OpenAPI · SOAP</span>
+                <span>SQL · C4 · интеграции</span>
+              </div>
+            </div>
+          </div>
+          <div className="hero-controls">
+            <div className="hero-language-switch" role="group" aria-label="Portfolio language">
+              <button type="button" className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => setLanguage('ru')}>Русский</button>
+              <button type="button" className={language === 'en' ? 'active' : ''} aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>English</button>
+            </div>
+            <a className="github-link" href={PROFILE_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </section>
 
         {/* The nine project cards and their methodology come first. */}
         <div className="portfolio-showcase">
-          <PortfolioShowcase />
+          <PortfolioShowcase language={language} />
         </div>
 
         {/* GitHub repository list and language statistics stay below the portfolio showcase. */}
