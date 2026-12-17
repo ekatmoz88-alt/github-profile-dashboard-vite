@@ -30,16 +30,6 @@ export default function RolePortfolio() {
     return () => { active = false; };
   }, []);
 
-  const featuredRepositories = useMemo(() => {
-    if (!githubData?.repositories || !githubData?.repositoryData) return [];
-    const trackedNames = Object.keys(githubData.repositoryData);
-    return trackedNames
-      .map((name) => githubData.repositories.find((repository) => repository.name.toLowerCase() === name.toLowerCase()))
-      .filter((repository) => repository && !repository.private)
-      .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
-      .slice(0, 6);
-  }, [githubData]);
-
   const languages = useMemo(() => {
     if (!githubData?.repositories) return [];
     const counts = githubData.repositories.reduce((result, repository) => {
@@ -94,35 +84,7 @@ export default function RolePortfolio() {
         </div>
 
         {/* GitHub repository list and language statistics stay below the portfolio showcase. */}
-        <section className="portfolio-data-footer" aria-label="Featured GitHub repositories and languages">
-          <section className="featured-projects" aria-labelledby="featured-projects-title">
-          <div className="featured-heading-row">
-            <h2 className="featured-projects-heading" id="featured-projects-title">Featured Projects</h2>
-          </div>
-          {featuredRepositories.length ? (
-            <div className="featured-project-grid">
-              {featuredRepositories.map((repository) => (
-                <article className="repo-item" key={repository.id}>
-                  <div className="repo-main">
-                    <a href={repository.html_url} target="_blank" rel="noopener noreferrer">{repository.name} ↗</a>
-                    <p>{repository.description || 'Публичный репозиторий с материалами проекта и техническими артефактами.'}</p>
-                    <div className="repo-meta">
-                      {repository.language && <span className="language-name">{repository.language}</span>}
-                      <span>Обновлён: {formatDate(repository.updated_at)}</span>
-                    </div>
-                  </div>
-                  <span className="visibility">Public</span>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <p className="empty-state">{dataError ? 'Не удалось загрузить снимок GitHub.' : 'Список проектов загружается из public/data/github.json.'}</p>
-          )}
-          <div className="data-status">
-            {githubData?.generatedAt ? `Снимок GitHub · ${formatDate(githubData.generatedAt)}` : dataError ? 'Данные GitHub недоступны' : 'Загрузка данных GitHub…'}
-          </div>
-          </section>
-
+        <section className="portfolio-data-footer" aria-label="GitHub language statistics">
           <aside className="side-column">
           <section className="panel" aria-labelledby="languages-title">
             <div className="panel-heading">
