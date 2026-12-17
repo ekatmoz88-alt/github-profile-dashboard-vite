@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         main: 'index.html',
         architectureCaseStudies: 'architecture-case-studies.html',
+        filmOpticsAnalyzer: 'film-optics-analyzer.html',
       },
     },
   },
