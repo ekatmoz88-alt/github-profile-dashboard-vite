@@ -65,7 +65,7 @@ check(showcase.includes('const destination = project.url || project.repoUrl;'), 
 const publicCopy = showcase.replaceAll('https://umms-soap-reference.vercel.app/', '').replaceAll('https://github.com/ekatmoz88-alt/umms-local-stand', '');
 check(!publicCopy.includes('UMMS') && !publicCopy.includes('ППО «Территория»') && !publicCopy.includes('Дешифратор') && !publicCopy.includes('CORE_*'), 'Public showcase text contains internal system names or table prefixes');
 check(showcase.includes("repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand'"), 'Legacy SOAP card must link to the dedicated local stand repository');
-check(showcase.includes("title: 'Legacy SOAP Integration & Local Mock Stand'"), 'Legacy SOAP and local mock stand must be presented as one project');
+check(showcase.includes("title: 'SOAP API Documentation & Local Test Stand'") && showcase.includes("title: 'SOAP API: документация и локальный тестовый стенд'"), 'SOAP API project must use the approved clear title in both languages');
 check(app.includes('<RolePortfolio />'), 'The homepage must render the project portfolio directly');
 check(!app.includes('showProjects'), 'The homepage must not hide project cards behind a separate projects route');
 
