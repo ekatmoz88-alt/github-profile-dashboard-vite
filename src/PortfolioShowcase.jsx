@@ -233,8 +233,8 @@ const PROJECTS = {
 const COPY = {
   ru: {
     eyebrow: 'СИСТЕМНЫЙ АНАЛИЗ · АРХИТЕКТУРА · ДАННЫЕ · ИНТЕГРАЦИИ',
-    title: 'Исследую программные системы и их связи.',
-    intro: 'Анализирую архитектуру, компоненты, данные и интеграции программных систем. Сопоставляю требования и техническую документацию с исходным кодом, API-контрактами и доступными результатами тестов. Техническое писательство использую для фиксации выводов, а ИИ — как вспомогательный инструмент исследования и проверки.',
+    title: 'Реализованные проекты и исследования',
+    intro: 'Девять проектов по системному анализу, архитектуре, данным, API и интеграциям.',
     section: '9 проектов — системный анализ, архитектура и интеграции',
 
     note: 'Девять проектов показывают работу с архитектурой, данными, интерфейсами и интеграциями. Техническая документация помогает фиксировать результаты исследования; ИИ используется как вспомогательный инструмент, а не как отдельная специализация.',
@@ -245,8 +245,8 @@ const COPY = {
   },
   en: {
     eyebrow: 'SYSTEMS ANALYSIS · ARCHITECTURE · DATA · INTEGRATIONS',
-    title: 'I investigate software systems and how they fit together.',
-    intro: 'I analyze software architecture, components, data, and integrations. I compare requirements and technical documentation with source code, API contracts, and available test results. Technical writing helps me document findings; AI is a supporting tool for investigation and verification.',
+    title: 'Selected projects and investigations',
+    intro: 'Nine projects covering systems analysis, architecture, data, APIs, and integrations.',
     section: '9 projects — systems analysis, architecture, and integrations',
 
     note: 'The nine projects demonstrate work with architecture, data, interfaces, and integrations. Technical writing documents the investigation; AI is a supporting tool, not the primary specialization.',
@@ -265,7 +265,6 @@ export default function PortfolioShowcase() {
     <section className="lego-portfolio" aria-labelledby="lego-portfolio-title">
       <div className="lego-portfolio-heading">
         <div>
-          <p className="lego-eyebrow">{copy.eyebrow}</p>
           <h2 id="lego-portfolio-title">{copy.title}</h2>
           <p className="lego-intro">{copy.intro}</p>
         </div>
@@ -593,7 +592,7 @@ export default function PortfolioShowcase() {
               <span>{project.number}</span>
             </div>
             <div className="lego-project-content">
-              <h4>{project.url ? <a href={project.url} target="_blank" rel="noopener noreferrer">{project.title} ↗</a> : project.title}</h4>
+              <h4>{(project.url || project.repoUrl) ? <a href={project.url || project.repoUrl} target="_blank" rel="noopener noreferrer">{project.title} ↗</a> : project.title}</h4>
               <h5>{project.subtitle}</h5>
               <p className="lego-project-intro">{project.intro}</p>
               <h6>{copy.tasks}</h6>
