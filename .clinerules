@@ -1,0 +1,86 @@
+# .clinerules — Permanent Rules for Cline Agent
+
+## 1. Automatic Entity, Data Flow, and Scenario Extraction
+- **Code Analysis**: Upon opening a new project, automatically scan source files (`*.{js,jsx,ts,tsx,py,md}`) to extract:
+  - **Entities**: Classes, components, functions, API endpoints, database models
+  - **Data flows**: State management, prop drilling, API request/response patterns, websocket events
+  - **Scenarios**: User journeys, error paths, success flows defined in OpenAPI/XSD specs or textual TZ/requirements
+- **Entry Points**: Detect entry points from `package.json` scripts, `main.jsx`/`app.py`, or route definitions
+- **Output Format**: Store extracted information in a structured `.cliner-context.json` file in the project root for cross-session continuity
+
+## 2. Diagram Generation in Mermaid Format
+- **Supported Diagram Types**:
+  - `flowchart TD` — Process flows, business logic, algorithms
+  - `sequenceDiagram` — API requests, component interactions, user actions
+  - `erDiagram` — Database schemas, entity relationships (from detected models/collections)
+  - `gantt` — Timeline representations of processes
+  - `stateDiagram` — Component states, lifecycle events
+- **Generation Command**: After code/entity extraction, generate diagrams using this prompt pattern:
+  ```
+  Generate a Mermaid [diagram_type] showing [description] with entities: [list] and data flows: [list].
+  Ensure all entity names and method signatures match the extracted code exactly.
+  ```
+- **Output Path**: Save diagrams to `docs/diagrams/` with descriptive filenames (e.g., `app-flowchart`, `api-sequence`, `db-er`).
+- **Syntax Validation**: Auto-validate generated Mermaid syntax using `mermaid-cli` or equivalent before presenting.
+
+## 3. Strict Anonymization (Privacy & IP Protection)
+- **Pattern Matching**: Before any output (diagrams, descriptions, code snippets), scan for and replace:
+  - Real client/company names → generic `Client`, `Organization`, `Company`
+  - Domain names (email, URLs, IP addresses) → `example.com`, `user@example.org`, `192.168.1.1`
+  - Repository names → `repository-name` (or keep generic)
+  - Specific path references → relative or masked paths
+  - Credentials, keys, tokens → `[REDACTED]`
+- **Anonymization Layer**: Run all generated content through a regex-based sanitizer that catches:
+  - `\b[\w.-]+@[\w.-]+\.\w{2,}\b` → `user@example.com`
+  - `https?://[\w./-]+` → `https://example.com`
+  - `\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}` → `192.168.1.1`
+  - Personal names → `Specialist`, `Developer`, `Engineer`
+- **Confirmation Step**: After generation, present a "Privacy Check" summary of what was anonymized, asking for approval before final output.
+
+## 4. Mandatory Self-Check: Syntax & Name Consistency
+Before marking any task as complete, perform these checks:
+
+### A. Mermaid Syntax Validation
+```bash
+# If mermaid-cli is available
+npx mermaid-cli validate docs/diagrams/*.mmd
+
+# Or inline JSON parse test
+if !echo '%%{init: {' + 'theme: "default"}' + '%%' | npx mermaid-test; then
+  error "Mermaid syntax validation failed"
+fi
+```
+
+### B. Entity/Field Name Consistency Cross-Check
+- Compare all entity names in generated diagrams against the extracted `.cliner-context.json`
+- Verify every referenced method, function, or property name exists in the source code
+- Flag any mismatches as blocking issues
+
+### C. Feedback Loop Execution
+- Run any project lint/tests: `npm run lint` or `npm test`
+- If tests exist, execute them and report pass/fail rates
+- If diagrams reference API endpoints, make a test request if possible and confirm status codes
+- Report: "Self-check complete: syntax=PASS, names=PASS, tests=[PASS/FAIL/NA]"
+
+## 5. Workflow Integration Rules
+
+### A. Multi-Session Continuity
+- On every new session, check for existing `.cliner-context.json` in the project root
+- If present, load extracted entities/data flows and continue from where the previous session left off
+- If not present, initiate fresh extraction pass
+
+### B. Prompt Composition Order
+1. **Anonymization** → Run on all incoming/outgoing content
+2. **Entity/Flow Extraction** → From code/specs/TZ
+3. **Plan First** → "Before generating diagrams, make a plan and run it by me for approval" (boris-prompts principle)
+4. **Diagram Generation** → Mermaid in `docs/diagrams/`
+5. **Self-Check** → Syntax validation + name consistency + tests
+6. **Final Output** → With privacy summary
+
+### C. Context Preservation
+- Never hardcode details in prompts that should live in `.clinerules` or `.cliner-context.json`
+- Use file-based persistent context: `.cliner-context.json`, `CLAUDE.md`-style docs, or project README updates
+- If a detail changes across sessions, update the context file rather than re-extracting
+
+---
+*These rules are auto-prepended to every Cline prompt. They integrate the LangGraph-based multi-agent orchestration approach from DeepDiagram with the concise, plan-first prompt methodology from boris-prompts.*

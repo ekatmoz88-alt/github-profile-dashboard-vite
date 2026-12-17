@@ -1,0 +1,13 @@
+%%{init: {'theme': 'default', 'themeVariables': { 'primaryColor': '#17283d', 'secondaryColor': '#f4f7fb' }}}%%
+flowchart TD
+    A[App Shell] --> B[PortfolioShowcase]
+    A --> C[Role Portfolio]
+    B --> D[GitHub API Fetch]
+    C --> E[API Routes]
+    D -->|JSON Data| F[useState Hooks]
+    E -->|REST Endpoints| F
+    F --> G[Language Panel]
+    F --> H[Activity Panel]
+    F --> I[Language Switcher]
+    G -->|Locale State| J[Header Component]
+    H -->|Event State| K[Footer Component]
