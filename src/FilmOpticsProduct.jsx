@@ -13,6 +13,7 @@ const COPY = {
     back: '← Все проекты портфолио',
     eyebrow: 'ENGINEERING SOFTWARE · OPEN SOURCE',
     title: 'Film Optics Analyzer',
+    positioning: 'Системный аналитик | Верификация API и ИИ-систем',
     subtitle: 'Инженерное ПО для моделирования, оптимизации и анализа стабильности многослойных оптических покрытий.',
     badges: ['Релиз v1.0.0', 'Python 3.11 / 3.12', 'PySide6 Desktop GUI', '55 тестов в CI'],
     download: 'Скачать релиз · Linux / Windows',
@@ -59,6 +60,7 @@ const COPY = {
     back: '← All portfolio projects',
     eyebrow: 'ENGINEERING SOFTWARE · OPEN SOURCE',
     title: 'Film Optics Analyzer',
+    positioning: 'Systems Analyst | API & AI Systems Verification',
     subtitle: 'Engineering software for modeling, optimizing, and analyzing the stability of multilayer optical coatings.',
     badges: ['v1.0.0 Release', 'Python 3.11 / 3.12', 'PySide6 Desktop GUI', '55 CI tests'],
     download: 'Download release · Linux / Windows',
@@ -127,6 +129,7 @@ export default function FilmOpticsProduct() {
           <div className="fo-hero-copy">
             <p className="fo-eyebrow">{t.eyebrow}</p>
             <h1>{t.title}</h1>
+            <p className="fo-positioning">{t.positioning}</p>
             <p className="fo-lead">{t.subtitle}</p>
             <div className="fo-badges">{t.badges.map((badge) => <span key={badge}>{badge}</span>)}</div>
             <div className="fo-cta">
