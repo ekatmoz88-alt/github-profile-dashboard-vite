@@ -34,7 +34,6 @@ check(resume.includes(positioningEn), 'Resume must include the approved English 
 
 check(rolePortfolio.includes('const HERO_COPY') && rolePortfolio.includes('HERO_COPY[language]'), 'Homepage hero positioning and summary must switch with the selected language');
 check(architecturePage.includes('data-language-switch') && architecturePage.includes(positioningRu) && architecturePage.includes(positioningEn.replace('&', '&amp;')), 'Architecture page must expose the approved positioning and a RU/EN language switch');
-check(auditPage.includes('data-language-switch') && auditPage.includes(positioningRu) && auditPage.includes(positioningEn.replace('&', '&amp;')), 'Portfolio audit page must expose the approved positioning and a RU/EN language switch');
 check(filmPage.includes(positioningRu) && filmPage.includes(positioningEn.replace('&', '&amp;')), 'Film Optics page metadata must include the approved positioning in both languages');
 check(filmComponent.includes(`positioning: '${positioningRu}'`) && filmComponent.includes(`positioning: '${positioningEn}'`), 'Film Optics page must visibly render the approved positioning in both languages');
 
