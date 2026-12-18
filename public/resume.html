@@ -113,6 +113,11 @@
     '37 тестов и CI fixture.': '37 tests and a CI fixture.',
     'не вызывает LLM, не загружает внешние URL и не публикует в GitHub.': 'It does not call an LLM, fetch external URLs, or publish to GitHub.',
     'Показать детали': 'Show details',
+    'AGENT WORKFLOW': 'AGENT WORKFLOW',
+    'SOAP / CONTRACT': 'SOAP / CONTRACT',
+    'LOCAL TEST STAND': 'LOCAL TEST STAND',
+    'API DOCUMENTATION': 'API DOCUMENTATION',
+    'OPTICS / PYTHON': 'OPTICS / PYTHON',
     'утверждение': 'claim',
     'источник': 'source',
     'проверка': 'verification',
@@ -146,7 +151,10 @@
     'Релиз v1.0.0': 'v1.0.0 release',
     'Отчёт a05': 'a05 report',
     'График': 'Chart',
-    'Верификация API · ИИ-системы · утверждения сопровождаются доказательствами и границами проверки': 'API verification · AI systems · claims are supported by evidence and verification boundaries'
+    'Верификация API · ИИ-системы · утверждения сопровождаются доказательствами и границами проверки': 'API verification · AI systems · claims are supported by evidence and verification boundaries',
+    'Профессиональный фокус': 'Professional focus',
+    'Схема проверки утверждения': 'Claim verification diagram',
+    'Путь тестового запроса через локальную заглушку': 'Test request flow through local mock'
   };
   const buttons = document.querySelectorAll('[data-lang]');
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -164,6 +172,10 @@
       } else {
         node.nodeValue = value;
       }
+    });
+    document.querySelectorAll('[aria-label]').forEach(element => {
+      if (language === 'en' && element.getAttribute('aria-label') === 'Профессиональный фокус') element.setAttribute('aria-label', 'Professional focus');
+      if (language === 'ru' && element.getAttribute('aria-label') === 'Professional focus') element.setAttribute('aria-label', 'Профессиональный фокус');
     });
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
     document.title = language === 'ru'
