@@ -36,6 +36,67 @@
         footer: "CI badges are served by GitHub Actions and reflect each repository's workflow status for the main branch. Artifact links open the corresponding source documents in GitHub.",
         theme: 'Theme', light: 'Light', dark: 'Yellow dark'
       }
+    },
+    audit: {
+      ru: {
+        theme:'Тема',light:'Светлая',dark:'Жёлтая тёмная',
+        eyebrow:'ПОРТФОЛИО GITHUB · АУДИТ РЕПОЗИТОРИЕВ · 6 ДЕКАБРЯ 2026',
+        title:'Аудит консолидации репозиториев',
+        intro:'Реестр отражает консолидированную структуру портфолио. Для каждого реального проекта или проектного контура используется один канонический репозиторий. Уникальные материалы перенесены в основной репозиторий; точные копии удалены из прежних репозиториев.',
+        headings:['Канонические репозитории проектов','Независимые проекты портфолио — сохранены отдельно','Архив исходных материалов','Статус консолидации'],
+        tableHeaders:['Проект','Канонический репозиторий','Область и сохранённые границы','Работа с архивом'],
+        tableScope:[
+          'Единый связанный контур проекта. PPO Territory, Deshifrator и UMMS сохраняют отдельные системные, прикладные и runtime-границы. «Дискриптор» — историческое название Deshifrator, а не отдельный продукт. В хабе собраны Oracle inventory, анализ API и исходного кода, спецификация рабочей станции, обзор SQLite, материалы SOAP и редактируемые схемы Draw.io.',
+          'Независимый проект Oracle Global 11g. Содержит реляционную модель, словарь данных, workflow проектирования измерений, доказательства Cube_1111, каталог метаданных DMRS и отдельную черновую ветку claim-domain. Артефакты REST/SOAP для claim-domain остаются черновиками, а не подтверждёнными развёрнутыми контрактами.',
+          'Канонический портфель документации REST/OpenAPI 3.1. MCP connector — связанный интеграционный адаптер, а не второй набор документации.',
+          'Каноническая двуязычная документация оборудования для проекта Cobalt / Oracle; не относится к PPO Territory или Global11. Полная версия сохраняет распиновку разъёмов, электрические ограничения и материалы руководства.',
+          'Канонический исходный код дашборда, карточки проектов, индекс репозиториев и страница аудита. Материалы SQLite теперь находятся в документационном хабе Deshifrator.'
+        ],
+        archive:[
+          'Прежний ppo-territory-archive отсутствует в текущем списке репозиториев GitHub. Основная документация поддерживается в territory-descriptor-unified; доступность старого URL архива не подтверждена.',
+          'Ссылка на legacy-архив сохранена на GitHub для исторических URL; архив исключён из актуального портфолио.',
+          'Ссылка на прежнюю документацию сохранена на GitHub; отдельный MCP-адаптер остаётся самостоятельным интеграционным компонентом.',
+          'Старая редактируемая копия сохранена на GitHub для исторических URL; она исключена из актуального портфолио.',
+          'Ссылка на прежний дашборд сохранена на GitHub для исторических URL; материалы SQLite перенесены в документационный хаб Deshifrator.'
+        ],
+        cards:[
+          'Независимые примеры API-контрактов и кейсы корпоративной архитектуры; не являются развёрнутым Orders API.',
+          'Отдельный Docs-as-Code CI workflow для проверки OpenAPI, Markdown и ссылок.',
+          'Анонимизированная операционная документация для консоли крипто-onramp оператора.',
+          'Документация компонентов C++ на основе исходного кода.',
+          'Исследование архитектуры CCSDS SOIS; отдельный демонстрационный кейс.',
+          'Санитизированная архитектурная документация реального проекта.',
+          'Спецификация технического мониторинга и XML/WSDL-интерфейс; граница MCP-адаптера сохранена.',
+          'Документация топологии сети, передачи пакетов и расписания временных слотов на основе доказательств.',
+          'Прототип оркестрации нескольких агентов с пятью специализированными агентами, детерминированным демо, локальным Ollama, удалёнными LLM и набором оценочных тестов. Публичный сайт документации пока не указан.',
+          'Отдельный проект инструмента архитектурного моделирования.',
+          'Независимый проект AutoLISP и экспорта координат.'
+        ],
+        archiveTitle:'Исходный архив',
+        archiveText:['Исходные документы сохранены в приватном архиве для внутреннего использования. Архив не входит в публичное портфолио; публичные материалы размещены в соответствующих канонических репозиториях.','Дубликаты удалялись с сохранением оригинальных исходных артефактов. Публичная документация и ссылки на проекты ведут только в канонические репозитории.'],
+        status:[
+          'Уникальное содержимое перенесено: инвентаризация таблиц Oracle и заметки по API/исходному коду; факты архива PPO Territory; спецификация Deshifrator, обзор приложения, наблюдения по скриншотам и анализ SQLite; английский обзор UMMS и руководство по печати; каталог DMRS Global11, SQL-извлечения и черновики claim-domain.',
+          'Канонические ссылки обновлены в дашборде и индексах проектов.',
+          'Содержимое дубликатов удалено из прежних репозиториев; README-файлы оставлены как указатели для исторических URL.'
+        ],
+        statusNote:'Старые репозитории сохранены как redirect-указатели для исторических ссылок. Удаление самих репозиториев — отдельное действие в аккаунте GitHub; дублирующее содержимое удалено из их основных веток.'
+      },
+      en: {
+        theme:'Theme',light:'Light',dark:'Yellow dark',
+        eyebrow:'GITHUB PORTFOLIO · REPOSITORY AUDIT · 06 DEC 2026',
+        title:'Repository consolidation audit',
+        intro:'This registry reflects the consolidated portfolio structure. The rule is one canonical repository per real project or project contour. Unique material has been merged into the canonical repository; exact copies have been removed from the former repositories.',
+        headings:['Canonical project repositories','Independent portfolio projects — retained separately','Source archive','Consolidation status'],
+        tableHeaders:['Project','Canonical repository','Scope and preserved boundaries','Archive handling'],
+        tableScope:[],archive:[],cards:[],archiveTitle:'Source archive',
+        archiveText:['Original source documents are retained in a private archive for internal reference. The archive is not part of the public portfolio; public project materials are maintained in their respective canonical repositories.','Duplicate cleanup was performed while preserving original source artifacts. Public-facing documentation and project references point to canonical repositories only.'],
+        status:[
+          'Unique content merged: Oracle table inventory and source-code/API notes; PPO Territory archive facts; Deshifrator project specification, application review, screenshot observations and SQLite review; UMMS English overview and printing guide; Global11 DMRS catalogue, extraction SQL and claim-domain drafts.',
+          'Canonical links updated in the dashboard and project indexes.',
+          'Duplicate file contents removed from former repositories; their README files remain as pointers for historical URLs.'
+        ],
+        statusNote:'The former repository shells are retained as redirect pointers for historical links. Repository-level deletion is a separate GitHub account action; the duplicate content has been removed from their default branches.'
+      }
     }
   };
   const controls = document.querySelector('.portfolio-page-controls');
@@ -46,6 +107,27 @@
     const t = dictionaries[page] && dictionaries[page][language];
     if (!t) return;
     document.documentElement.lang = language;
+    if (page === 'audit') {
+      document.querySelector('.intro .muted').textContent = t.eyebrow;
+      document.querySelector('h1').textContent = t.title;
+      document.querySelector('.intro p:not(.muted)').textContent = t.intro;
+      document.querySelectorAll('h2').forEach((el,i) => { if (t.headings[i]) el.textContent = t.headings[i]; });
+      document.querySelectorAll('thead th').forEach((el,i) => { if (t.tableHeaders[i]) el.textContent = t.tableHeaders[i]; });
+      document.querySelectorAll('tbody tr').forEach((row,i) => {
+        if (t.tableScope[i]) row.cells[2].textContent = t.tableScope[i];
+        if (t.archive[i]) row.cells[3].textContent = t.archive[i];
+      });
+      document.querySelectorAll('.card p:first-of-type').forEach((el,i) => { if (t.cards[i]) el.textContent = t.cards[i]; });
+      const panels = document.querySelectorAll('.panel');
+      if (panels[0]) {
+        panels[0].querySelectorAll('p').forEach((el,i) => { if (t.archiveText[i]) el.textContent = t.archiveText[i]; });
+      }
+      if (panels[1]) {
+        panels[1].querySelectorAll('li').forEach((el,i) => { if (t.status[i]) el.textContent = t.status[i]; });
+        const note = panels[1].querySelector('.muted');
+        if (note) note.textContent = t.statusNote;
+      }
+    }
     if (page === 'architecture') {
       document.querySelector('.back').textContent = t.back;
       document.querySelector('.eyebrow').textContent = t.eyebrow;
