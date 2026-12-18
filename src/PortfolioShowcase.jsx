@@ -3,8 +3,6 @@ import PROJECTS from './data/portfolioProjects.js';
 
 const BASE = import.meta.env.BASE_URL;
 
-;
-
 const COPY = {
   ru: {
     eyebrow: 'СИСТЕМНЫЙ АНАЛИЗ · АРХИТЕКТУРА · ДАННЫЕ · ИНТЕГРАЦИИ',
