@@ -216,3 +216,25 @@
   .lego-project-grid { grid-template-columns: 1fr; }
   .lego-project-content { padding: 15px; }
 }
+
+
+:root[data-theme="dark"] .lego-portfolio { background: #201f1b; border-color: #514a37; }
+:root[data-theme="dark"] .lego-portfolio-heading h2,
+:root[data-theme="dark"] .lego-section-title h3,
+:root[data-theme="dark"] .lego-project-content h4,
+:root[data-theme="dark"] .lego-project-content ul,
+:root[data-theme="dark"] .lego-plain p { color: #f3eee2; }
+:root[data-theme="dark"] .lego-intro,
+:root[data-theme="dark"] .lego-project-intro,
+:root[data-theme="dark"] .lego-section-title p { color: #c3bcae; }
+:root[data-theme="dark"] .lego-project-card,
+:root[data-theme="dark"] .lego-project-content { background: #292720; border-color: #514a37; }
+:root[data-theme="dark"] .lego-plain { background: #39321b; }
+:root[data-theme="dark"] .lego-plain span,
+:root[data-theme="dark"] .lego-project-content h5,
+:root[data-theme="dark"] .lego-project-link { color: #ffd43b; }
+:root[data-theme="dark"] .lego-closing { background: #39321b; color: #fff3bd; }
+:root[data-theme="dark"] .lego-closing p { color: #e6dcae; }
+:root[data-theme="dark"] .validation-method { background: #24231f; border-color: #514a37; color: #f3eee2; }
+:root[data-theme="dark"] .validation-method p,
+:root[data-theme="dark"] .validation-method li span { color: #c3bcae; }

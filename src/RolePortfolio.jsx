@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import PortfolioShowcase from './PortfolioShowcase';
+import { applyTheme, getStoredLanguage, getStoredTheme, saveLanguage } from './shared/preferences';
+
+const PAGE_COPY = {
+  ru: { eyebrow: 'СИСТЕМНЫЙ АНАЛИЗ · API · ВЕРИФИКАЦИЯ ИИ', title: 'Системный аналитик | Верификация API и ИИ-систем', subtitle: 'Анализирую API-контракты и архитектуру, проверяю поведение программных и ИИ-систем по коду, тестам и доступным доказательствам. Фиксирую подтверждения, ограничения и риски.', projects: '9 проектов', focus: 'Software · AI verification', stack: 'API · SQL · C4 · integrations', languages: 'Языки', languageNote: 'Языки репозиториев GitHub · доля по числу репозиториев, не по строкам кода.', loading: 'Статистика появится после загрузки данных GitHub.', footer: 'Портфолио: системный анализ и проверка ПО/ИИ · ekatmoz88-alt', theme: 'Тема', light: 'Светлая', dark: 'Жёлтая тёмная' },
+  en: { eyebrow: 'SYSTEMS ANALYSIS · API · AI VERIFICATION', title: 'Systems Analyst | API & AI Systems Verification', subtitle: 'I analyze API contracts and architecture, and verify software and AI systems against source code, tests, and available evidence. I document findings, limitations, and risks.', projects: '9 projects', focus: 'Software · AI verification', stack: 'API · SQL · C4 · integrations', languages: 'Languages', languageNote: 'Languages used in public GitHub repositories · share by repository count, not lines of code.', loading: 'Statistics will appear after GitHub data loads.', footer: 'Portfolio: systems analysis and software/AI verification · ekatmoz88-alt', theme: 'Theme', light: 'Light', dark: 'Yellow dark' }
+};
 
 const BASE = import.meta.env.BASE_URL;
 const PROFILE_URL = 'https://github.com/ekatmoz88-alt';
@@ -10,9 +16,12 @@ function formatDate(value) {
 }
 
 export default function RolePortfolio() {
-  const [language, setLanguage] = useState('ru');
+  const [language, setLanguage] = useState(() => getStoredLanguage());
+  const [theme, setTheme] = useState(() => getStoredTheme());
+  const copy = PAGE_COPY[language];
   const [githubData, setGithubData] = useState(null);
-  const [dataError, setDataError] = useState(false);
+
+  useEffect(() => { applyTheme(theme); }, [theme]);
 
   useEffect(() => {
     let active = true;
@@ -25,7 +34,7 @@ export default function RolePortfolio() {
         if (active) setGithubData(data);
       })
       .catch(() => {
-        if (active) setDataError(true);
+        // Keep the empty-state fallback when GitHub data is unavailable.
       });
     return () => { active = false; };
   }, []);
@@ -49,6 +58,7 @@ export default function RolePortfolio() {
       <header className="topbar">
         <a className="brand" href={BASE}>PORTFOLIO <span>／ SYSTEMS ANALYSIS</span></a>
         <div className="topbar-right">
+          <button type="button" className="theme-toggle" onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{copy.theme}: {theme === "light" ? copy.light : copy.dark}</button>
           <a className="github-link" href={PROFILE_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
       </header>
@@ -58,21 +68,21 @@ export default function RolePortfolio() {
           <div className="profile-identity">
             <img className="profile-avatar" src="https://avatars.githubusercontent.com/u/334588904?v=4" alt="Kate Motsar" />
             <div className="profile-copy">
-              <p className="eyebrow">SYSTEMS ANALYSIS · SOFTWARE & AI SYSTEMS VERIFICATION</p>
+              <p className="eyebrow">{copy.eyebrow}</p>
               <p className="profile-name">Kate Motsar</p>
-              <h1>Системный аналитик · Проверка программных систем и ИИ</h1>
-              <p className="hero-subtitle">Исследую программные системы и проверяю их поведение по коду, API-контрактам, тестам и другим доступным доказательствам. Проверяю технические утверждения и результаты ИИ, фиксирую подтверждения, ограничения и риски.</p>
+              <h1>{copy.title}</h1>
+              <p className="hero-subtitle">{copy.subtitle}</p>
               <div className="profile-metrics">
-                <span>9 проектов</span>
-                <span>Software · AI verification</span>
-                <span>API · SQL · C4 · integrations</span>
+                <span>{copy.projects}</span>
+                <span>{copy.focus}</span>
+                <span>{copy.stack}</span>
               </div>
             </div>
           </div>
           <div className="hero-controls">
             <div className="hero-language-switch" role="group" aria-label="Portfolio language">
-              <button type="button" className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => setLanguage('ru')}>Русский</button>
-              <button type="button" className={language === 'en' ? 'active' : ''} aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>English</button>
+              <button type="button" className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => setLanguage(saveLanguage('ru'))}>Русский</button>
+              <button type="button" className={language === 'en' ? 'active' : ''} aria-pressed={language === 'en'} onClick={() => setLanguage(saveLanguage('en'))}>English</button>
             </div>
             <a className="github-link" href={PROFILE_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
@@ -88,22 +98,22 @@ export default function RolePortfolio() {
           <aside className="side-column">
           <section className="panel" aria-labelledby="languages-title">
             <div className="panel-heading">
-              <h2 id="languages-title">Languages</h2>
+              <h2 id="languages-title">{copy.languages}</h2>
             </div>
-            <p className="panel-note">Языки репозиториев GitHub · доля по числу репозиториев, не по строкам кода.</p>
+            <p className="panel-note">{copy.languageNote}</p>
             {languages.length ? languages.map((language) => (
               <div className="language-row" key={language.name}>
                 <div><span>{language.name}</span><strong>{language.percent}% · {language.count}</strong></div>
                 <div className="bar-track"><span style={{ width: `${language.percent}%` }} /></div>
               </div>
-            )) : <p className="empty-state">Статистика появится после загрузки данных GitHub.</p>}
+            )) : <p className="empty-state">{copy.loading}</p>}
           </section>
           </aside>
         </section>
       </main>
 
       <footer className="footer">
-        <span>Портфолио: системный анализ и проверка ПО/ИИ · ekatmoz88-alt</span>
+        <span>{copy.footer}</span>
         <a href="https://www.linkedin.com/in/kate-motsar-b56974267/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </footer>
     </div>

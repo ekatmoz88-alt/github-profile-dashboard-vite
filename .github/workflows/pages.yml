@@ -1,7 +1,7 @@
 name: Build and deploy Vite dashboard
 on:
   push:
-    branches: [main, docs-update, fix/dashboard-portfolio-links, fix/systems-analyst-homepage-cards, feat/agentic-ai-lego-card, action/film-optics-refractiveindex-lego-card, restore-light-two-column-dashboard, redesign/minimal-light-analyst-hero]
+    branches: [main, docs-update, fix/dashboard-portfolio-links, fix/systems-analyst-homepage-cards, feat/agentic-ai-lego-card, action/film-optics-refractiveindex-lego-card, restore-light-two-column-dashboard, redesign/minimal-light-analyst-hero, test/portfolio-red-requirements]
     paths:
       - "src/**"
       - "docs/**"

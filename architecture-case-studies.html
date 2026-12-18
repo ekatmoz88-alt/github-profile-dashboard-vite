@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbf9f8">
-  <title>Architecture Case Studies | Systems Analysis Portfolio</title>
+  <meta name="description" content="Systems Analyst | API & AI Systems Verification. Source-based architecture case studies and technical evidence.">
+  <title>Systems Analyst | API & AI Systems Verification | Architecture Case Studies</title>
   <style>
     :root {
       color-scheme: light;
@@ -42,15 +43,29 @@
     .ci-label { color: #77716c; font-size: 10px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
     .ci img { display: block; width: auto; max-width: 100%; height: 20px; }
     footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); color: #89827c; font-size: 10px; line-height: 1.5; }
+
+    .portfolio-page-controls{display:flex;align-items:center;gap:6px;margin-left:auto}
+    .portfolio-page-controls button{padding:7px 10px;border:1px solid #625b50;border-radius:6px;background:transparent;color:#fff;font-size:11px;cursor:pointer}
+    .portfolio-page-controls button.active{background:#fff;color:#201d18}
+    :root[data-theme="dark"]{color-scheme:dark;--ink:#f3eee2;--muted:#c3bcae;--line:#514a37;--accent:#ffd43b;--surface:#24231f;--canvas:#171714;--soft:#39321b}
+    :root[data-theme="dark"] body{background:var(--canvas);color:var(--ink)}
+    :root[data-theme="dark"] h1,:root[data-theme="dark"] h2{color:#f3eee2}
+    :root[data-theme="dark"] .case{background:var(--surface);border-color:var(--line)}
+    :root[data-theme="dark"] .artifacts-label,:root[data-theme="dark"] .ci-label{color:#c3bcae}
+    :root[data-theme="dark"] .artifacts a{background:#39321b;border-color:#514a37;color:#ffd43b}
+    :root[data-theme="dark"] .back{background:#24231f;border-color:#514a37;color:#ffd43b}
+    :root[data-theme="dark"] footer{border-color:#514a37;color:#c3bcae}
+
     @media (max-width: 720px) { main { padding-top: 28px; } .grid { grid-template-columns: 1fr; } .description { min-height: 0; } }
   </style>
 </head>
-<body>
-  <header class="topbar"><a class="brand" href="./">Systems Analysis Portfolio</a></header>
+<body data-portfolio-page="architecture">
+  <header class="topbar"><a class="brand" href="./">Systems Analysis Portfolio</a><div class="portfolio-page-controls"><button type="button" data-language="ru">RU</button><button type="button" data-language="en">EN</button><button type="button" data-theme-toggle>Тема</button></div></header>
   <main>
     <a class="back" href="./">← Back to Portfolio Dashboard</a>
     <p class="eyebrow">Architecture &amp; Systems Engineering</p>
     <h1>Source-Based System Architecture Case Studies</h1>
+    <p class="positioning-line" data-positioning>Systems Analyst | API &amp; AI Systems Verification</p>
     <p class="intro">Repository-based studies of software architecture and technical interfaces. Each case links to its source repository, supporting documentation, and available CI status.</p>
 
     <section class="grid" aria-label="Architecture case studies">
@@ -114,5 +129,6 @@
     </section>
     <footer>CI badges are served by GitHub Actions and reflect each repository's workflow status for the main branch. Artifact links open the corresponding source documents in GitHub.</footer>
   </main>
+<script src="./portfolio-page-controls.js"></script>
 </body>
 </html>

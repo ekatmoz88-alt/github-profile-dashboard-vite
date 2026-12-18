@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GitHub Portfolio — Repository Consolidation Audit</title>
+<meta name="description" content="Systems Analyst | API & AI Systems Verification. Evidence-based audit of portfolio repositories and project boundaries.">
+<title>Systems Analyst | API & AI Systems Verification — Repository Consolidation Audit</title>
 <style>
 :root{color-scheme:light;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#17283d;background:#f4f7fb}
 *{box-sizing:border-box}body{margin:0;padding:28px;line-height:1.6}main{max-width:1120px;margin:auto}
@@ -16,13 +17,30 @@ code{background:#eef2f6;padding:2px 5px;border-radius:4px;font-size:.92em}
 .status{font-weight:600;color:#17634b}.archive{color:#6c5b20;font-weight:600}
 ul{padding-left:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .card{background:#fff;border:1px solid #dce4ee;border-radius:12px;padding:16px}.card h3{margin:0 0 6px;font-size:17px}
+
+.portfolio-page-controls{display:flex;justify-content:flex-end;gap:6px;margin-bottom:12px}
+.portfolio-page-controls button{padding:7px 10px;border:1px solid #9aa8b7;border-radius:6px;background:#fff;color:#17283d;font-size:11px;cursor:pointer}
+.portfolio-page-controls button.active{background:#1769aa;color:#fff}
+:root[data-theme="dark"]{color-scheme:dark;font-family:Inter,system-ui,sans-serif;color:#f3eee2;background:#171714}
+:root[data-theme="dark"] body{background:#171714;color:#f3eee2}
+:root[data-theme="dark"] .intro,:root[data-theme="dark"] .panel,:root[data-theme="dark"] .card,:root[data-theme="dark"] table{background:#24231f;border-color:#514a37}
+:root[data-theme="dark"] th{background:#39321b;color:#ffe58a}
+:root[data-theme="dark"] .status{color:#8fd7b5}
+:root[data-theme="dark"] td,:root[data-theme="dark"] p{color:#d2cbbb}
+:root[data-theme="dark"] a{color:#ffd43b}
+:root[data-theme="dark"] code{background:#39321b;color:#ffe58a}
+:root[data-theme="dark"] .portfolio-page-controls button{background:#24231f;border-color:#514a37;color:#f3eee2}
+:root[data-theme="dark"] .portfolio-page-controls button.active{background:#ffd43b;color:#201d12}
+
 @media(max-width:700px){body{padding:14px}table{display:block;overflow-x:auto;white-space:normal}}
 </style>
 </head>
-<body><main>
+<body data-portfolio-page="audit"><main>
 <div class="intro">
+<div class="portfolio-page-controls"><button type="button" data-language="ru">RU</button><button type="button" data-language="en">EN</button><button type="button" data-theme-toggle>Theme</button></div>
 <p class="muted">GITHUB PORTFOLIO · REPOSITORY AUDIT · 06 DEC 2026</p>
 <h1>Repository consolidation audit</h1>
+<p class="positioning-line" data-positioning>Systems Analyst | API & AI Systems Verification</p>
 <p>This registry reflects the consolidated portfolio structure. The rule is one canonical repository per real project or project contour. Unique material has been merged into the canonical repository; exact copies have been removed from the former repositories.</p>
 <p><a href="https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/">Live dashboard</a> · <a href="https://github.com/ekatmoz88-alt">GitHub profile</a></p>
 </div>
@@ -69,4 +87,4 @@ ul{padding-left:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,mi
 </ul>
 <p class="muted">The former repository shells are retained as redirect pointers for historical links. Repository-level deletion is a separate GitHub account action; the duplicate content has been removed from their default branches.</p>
 </div>
-</main></body></html>
+</main><script src="./portfolio-page-controls.js"></script></body></html>
