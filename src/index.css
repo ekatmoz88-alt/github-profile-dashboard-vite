@@ -453,3 +453,25 @@ h1, h2 { font-family: inherit; }
   .profile-hero h1 { font-size: 25px; }
   .profile-hero .hero-subtitle { font-size: 12px; }
 }
+
+
+/* Shared portfolio theme: light is the default, dark uses a warm yellow accent. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f3eee2;
+  --muted: #c3bcae;
+  --line: #514a37;
+  --accent: #ffd43b;
+  --surface: #24231f;
+  background: #171714;
+  color: var(--ink);
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .app-shell { background: #171714; color: var(--ink); }
+:root[data-theme="dark"] .dashboard,
+:root[data-theme="dark"] .hero h1 { color: var(--ink); }
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .github-link,
+:root[data-theme="dark"] .refresh-button { background: #24231f; color: var(--ink); border-color: #514a37; }
+:root[data-theme="dark"] .theme-toggle { padding: 8px 11px; border: 1px solid #ffd43b; border-radius: 6px; background: #ffd43b; color: #201d12; cursor: pointer; font-size: 12px; font-weight: 700; }
+.theme-toggle { padding: 8px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; font-size: 12px; }
