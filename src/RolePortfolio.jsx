@@ -31,10 +31,15 @@ function formatDate(value) {
 }
 
 export default function RolePortfolio() {
-  const [language, setLanguage] = useState('ru');
+  const [language, setLanguage] = useState(() => localStorage.getItem('portfolio-language') || 'ru');
   const [githubData, setGithubData] = useState(null);
   const [dataError, setDataError] = useState(false);
   const hero = HERO_COPY[language];
+
+  const changeLanguage = (nextLanguage) => {
+    localStorage.setItem('portfolio-language', nextLanguage);
+    setLanguage(nextLanguage);
+  };
 
   useEffect(() => {
     let active = true;
@@ -97,8 +102,8 @@ export default function RolePortfolio() {
           </div>
           <div className="hero-controls">
             <div className="hero-language-switch" role="group" aria-label={language === 'ru' ? 'Язык портфолио' : 'Portfolio language'}>
-              <button type="button" className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => setLanguage('ru')}>Русский</button>
-              <button type="button" className={language === 'en' ? 'active' : ''} aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>English</button>
+              <button type="button" className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => changeLanguage('ru')}>Русский</button>
+              <button type="button" className={language === 'en' ? 'active' : ''} aria-pressed={language === 'en'} onClick={() => changeLanguage('en')}>English</button>
             </div>
             <a className="github-link" href={PROFILE_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
