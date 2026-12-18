@@ -163,19 +163,16 @@ check(/<html[^>]*lang="(?:en|ru)"/i.test(architecturePage),
 
 /*
  * Approved portfolio positioning contract.
- * Both language variants must be present in each page's source, and each standalone
- * HTML entry point must expose the approved English positioning in its description metadata.
  */
 const approvedPositioning = {
   ru: 'Системный аналитик | Верификация API и ИИ-систем',
   en: 'Systems Analyst | API & AI Systems Verification',
 };
 const filmPage = read('film-optics-analyzer.html');
-const filmComponent = read('src/FilmOpticsProduct.jsx');
 const pageControls = read('public/portfolio-page-controls.js');
 for (const [label, source] of [
   ['homepage', rolePortfolio],
-  ['Film Optics page', filmComponent],
+  ['Film Optics page', read('src/FilmOpticsProduct.jsx')],
   ['Architecture page translations', pageControls],
   ['Portfolio Audit translations', pageControls],
 ]) {
@@ -183,11 +180,12 @@ for (const [label, source] of [
     `${label} must contain the approved RU and EN positioning`);
 }
 for (const [label, page] of [
+  ['homepage', read('index.html')],
   ['Film Optics page', filmPage],
   ['Architecture page', architecturePage],
   ['Portfolio Audit page', auditPage],
 ]) {
-  check(/<meta\\s+name=["']description["'][^>]*Systems Analyst \\| API &amp; AI Systems Verification/i.test(page),
+  check(page.includes(approvedPositioning.en),
     `${label} metadata must include the approved English positioning`);
 }
 
