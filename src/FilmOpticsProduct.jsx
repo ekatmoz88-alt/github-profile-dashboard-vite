@@ -9,6 +9,7 @@ const CI = `${REPO}/actions/workflows/ci.yml`
 
 const COPY = {
   ru: {
+    positioning: 'Системный аналитик | Верификация API и ИИ-систем',
     back: '← Все проекты портфолио',
     eyebrow: 'ENGINEERING SOFTWARE · OPEN SOURCE',
     title: 'Film Optics Analyzer',
@@ -55,6 +56,7 @@ const COPY = {
     footer: 'Film Optics Analyzer · инженерное приложение для тонкоплёночной оптики',
   },
   en: {
+    positioning: 'Systems Analyst | API & AI Systems Verification',
     back: '← All portfolio projects',
     eyebrow: 'ENGINEERING SOFTWARE · OPEN SOURCE',
     title: 'Film Optics Analyzer',
@@ -128,6 +130,7 @@ export default function FilmOpticsProduct() {
           <div className="fo-hero-copy">
             <p className="fo-eyebrow">{t.eyebrow}</p>
             <h1>{t.title}</h1>
+            <p className="fo-positioning">{t.positioning}</p>
             <p className="fo-lead">{t.subtitle}</p>
             <div className="fo-badges">{t.badges.map((badge) => <span key={badge}>{badge}</span>)}</div>
             <div className="fo-cta">
