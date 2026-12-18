@@ -10,6 +10,9 @@ const resume = read('public/resume.html');
 const readmeEn = read('README.md');
 const readmeRu = read('README.ru.md');
 const homepage = read('index.html');
+const filmPage = read('film-optics-analyzer.html');
+const architecturePage = read('architecture-case-studies.html');
+const auditPage = read('public/portfolio-audit.html');
 
 const errors = [];
 const check = (condition, message) => {
@@ -33,6 +36,9 @@ for (const [label, source] of [
   ['index.html', homepage],
   ['src/RolePortfolio.jsx', rolePortfolio],
   ['public/resume.html', resume],
+  ['film-optics-analyzer.html', filmPage],
+  ['architecture-case-studies.html', architecturePage],
+  ['public/portfolio-audit.html', auditPage],
 ]) {
   check(!legacyPositioning.test(source), `Legacy positioning remains in ${label}`);
 }
