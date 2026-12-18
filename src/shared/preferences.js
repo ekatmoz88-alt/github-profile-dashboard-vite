@@ -17,7 +17,6 @@ export function saveLanguage(language) {
   } catch {
     // The current page still updates when storage is unavailable.
   }
-  window.dispatchEvent(new Event('portfolio-preferences-change'));
   return value;
 }
 
@@ -38,6 +37,5 @@ export function applyTheme(theme) {
   } catch {
     // The current page still updates when storage is unavailable.
   }
-  window.dispatchEvent(new Event('portfolio-preferences-change'));
   return value;
 }
