@@ -35,7 +35,11 @@ const COPY = {
       ['GUI и CLI', 'Настольный интерфейс PySide6 + pyqtgraph, консольный запуск и экспорт данных в CSV/SVG.'],
     ],
     interfaceTitle: 'Интерфейс программы',
-    interfaceNote: 'Галерея реальных экранов будет добавлена после получения скриншотов приложения. Визуализация интерфейса здесь намеренно не заменена макетом.',
+    screenshots: [
+      ['./images/film-optics/01-structure-rt.png', 'Структура покрытия и расчёт R/T', 'Интерактивная таблица слоёв, графики отражения/пропускания и локальная оптимизация толщин.'],
+      ['./images/film-optics/02-materials-db.png', 'База оптических материалов (98 материалов)', 'Просмотр дисперсионных кривых n(λ) и k(λ), импорт Material.dat и библиотек YAML.'],
+      ['./images/film-optics/03-monte-carlo.png', 'Анализ допусков методом Монте-Карло', 'Производные функции качества по толщинам и статистическое моделирование производственных отклонений.'],
+    ],
     qaTitle: 'Проверка и верификация',
     qa: [
       ['Регрессионная сверка', '99 точек эталонного проекта FilmMgr 22.dan; расхождение в пределах точности округления экспорта ≤ 0,0015%.'],
@@ -82,7 +86,11 @@ const COPY = {
       ['GUI and CLI', 'PySide6 + pyqtgraph desktop interface, command-line execution, and CSV/SVG export.'],
     ],
     interfaceTitle: 'Application interface',
-    interfaceNote: 'Real application screenshots will be added when the original captures are available. No mock interface image is substituted here.',
+    screenshots: [
+      ['./images/film-optics/01-structure-rt.png', 'Coating Stack & R/T Simulation', 'Interactive layer builder, reflectance/transmittance plots, and local thickness optimization.'],
+      ['./images/film-optics/02-materials-db.png', 'Optical Materials Database (98 Materials)', 'Dispersion curves n(λ) and k(λ) inspection, Delphi Material.dat and YAML library import.'],
+      ['./images/film-optics/03-monte-carlo.png', 'Monte Carlo Tolerance & Sensitivity Analysis', 'Quality-function derivatives and statistical modeling of manufacturing thickness deviations.'],
+    ],
     qaTitle: 'Verification and quality',
     qa: [
       ['Regression comparison', '99 reference points from FilmMgr project 22.dan; deviation within export rounding tolerance ≤ 0.0015%.'],
@@ -167,7 +175,19 @@ export default function FilmOpticsProduct() {
 
         <section className="fo-section fo-interface">
           <div className="fo-section-heading"><p>03 / UI SHOWCASE</p><h2>{t.interfaceTitle}</h2></div>
-          <p>{t.interfaceNote}</p>
+          <div className="fo-feature-grid">
+            {t.screenshots.map(([src, title, caption]) => (
+              <figure key={src} style={{ margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
+                <a href={src} target="_blank" rel="noreferrer">
+                  <img src={src} alt={title} loading="lazy" style={{ width: "100%", borderRadius: "8px", border: "1px solid rgba(128, 128, 128, 0.25)", display: "block" }} />
+                </a>
+                <figcaption>
+                  <strong style={{ display: "block", marginBottom: "4px" }}>{title}</strong>
+                  <span style={{ fontSize: "0.9em", opacity: 0.85 }}>{caption}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
 
         <section className="fo-section">
