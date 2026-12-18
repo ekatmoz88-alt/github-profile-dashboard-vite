@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const REPO = 'https://github.com/ekatmoz88-alt/film-optics-analyzer'
 const RELEASE = `${REPO}/releases/tag/v1.0.0`
@@ -103,16 +103,21 @@ const COPY = {
 }
 
 export default function FilmOpticsProduct() {
-  const [language, setLanguage] = useState('ru')
+  const [language, setLanguage] = useState(() => localStorage.getItem('portfolio-language') || 'ru')
   const t = COPY[language]
+  const changeLanguage = (nextLanguage) => {
+    localStorage.setItem('portfolio-language', nextLanguage)
+    setLanguage(nextLanguage)
+  }
+  useEffect(() => { document.documentElement.lang = language }, [language])
   return (
     <div className="fo-page">
       <header className="fo-topbar">
         <a href="./" className="fo-brand">PORTFOLIO <span>/ PRODUCT</span></a>
         <div className="fo-top-actions">
-          <div className="fo-language" aria-label="Page language">
-            <button className={language === 'ru' ? 'active' : ''} onClick={() => setLanguage('ru')}>RU</button>
-            <button className={language === 'en' ? 'active' : ''} onClick={() => setLanguage('en')}>EN</button>
+          <div className="fo-language" role="group" aria-label={language === 'ru' ? 'Язык страницы' : 'Page language'}>
+            <button className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => changeLanguage('ru')}>RU</button>
+            <button className={language === 'en' ? 'active' : ''} aria-pressed={language === 'en'} onClick={() => changeLanguage('en')}>EN</button>
           </div>
           <a href="./" className="fo-back">{t.back}</a>
         </div>
