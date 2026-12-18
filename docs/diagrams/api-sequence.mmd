@@ -1,1 +1,17 @@
-%%{init: {'theme': 'default'}}%%\nsequenceDiagram\n    participant User as User/Client\n    participant UI as React UI\n    participant S as useState/\n    participant A as GitHub API\n    participant R as Routes\n    UI -->|Interaction| S\n    S -->|API Calls| A\n    A -->|REST Endpoints| R\n    R -->|JSON Data| S\n    note right of UI: State updates drive\n    note right of UI: component re-renders\n    note left of A: Rate limited at 5000/hr\n    note left of A: Auth via token\n    note right of R: CORS headers\n    note left of R: API version v3\nn
+%%{init: {'theme': 'default'}}%%
+sequenceDiagram
+    participant User as User/Client
+    participant UI as React UI
+    participant S as useState
+    participant A as GitHub API
+    participant R as Routes
+    UI -->|Interaction| S
+    S -->|API Calls| A
+    A -->|REST Endpoints| R
+    R -->|JSON Data| S
+    note right of UI: State updates drive
+    note right of UI: component re-renders
+    note left of A: Rate limited at 5000/hr
+    note left of A: Auth via token
+    note right of R: CORS headers
+    note left of R: API version v3
