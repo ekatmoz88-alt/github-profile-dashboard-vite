@@ -149,6 +149,14 @@ check(!rolePortfolio.includes("tags: ['System analysis', 'PostgreSQL'"), 'Techni
 check(workflow.includes('architecture-case-studies.html'), 'Workflow does not track architecture-case-studies.html');
 check(workflow.includes('npm run check:portfolio'), 'Workflow does not run portfolio validation');
 
+
+check(resume.includes('data-language-switch') && resume.includes('data-ru=') && resume.includes('data-en='), 'Resume must provide a functional RU/EN switch for visible content');
+check(resume.includes('localStorage') && resume.includes('portfolio-language'), 'Resume must persist the selected language across pages');
+check(filmPage.includes('data-language-switch') && filmPage.includes('portfolio-language'), 'Film Optics page must expose and persist the selected language');
+check(architecturePage.includes('portfolio-language'), 'Architecture page must persist the selected language');
+check(rolePortfolio.includes('portfolio-language'), 'Dashboard must persist the selected language across pages');
+check(showcase.includes('language === \'ru\'') && showcase.includes('PROJECTS[language]'), 'Dashboard project cards must use the selected language dataset');
+
 if (errors.length) {
   console.error('Portfolio validation failed:');
   for (const error of errors) console.error(`- ${error}`);
