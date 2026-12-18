@@ -88,7 +88,34 @@
         intro:'This registry reflects the consolidated portfolio structure. The rule is one canonical repository per real project or project contour. Unique material has been merged into the canonical repository; exact copies have been removed from the former repositories.',
         headings:['Canonical project repositories','Independent portfolio projects — retained separately','Source archive','Consolidation status'],
         tableHeaders:['Project','Canonical repository','Scope and preserved boundaries','Archive handling'],
-        tableScope:[],archive:[],cards:[],archiveTitle:'Source archive',
+        tableScope:[
+          'One connected project contour. PPO Territory, Deshifrator and UMMS retain distinct system, application and runtime boundaries. “Дискриптор” is a historical label for Deshifrator, not another product. The hub contains Oracle inventory, API/source analysis, workstation specification, SQLite review, SOAP materials and editable Draw.io diagrams.',
+          'Independent Oracle Global 11g project. Contains relational model, data dictionary, dimensional-design workflow, Cube_1111 evidence, DMRS metadata catalogue and a separate claim-domain draft track. Claim-domain REST/SOAP artifacts remain drafts, not verified deployed contracts.',
+          'Canonical REST/OpenAPI 3.1 documentation portfolio. The MCP connector is a related integration adapter, not a second documentation set.',
+          'Canonical bilingual hardware documentation for the Cobalt / Oracle freelance project track, not PPO Territory or Global11. The fuller version retains connector pinouts, electrical restrictions and operating-manual evidence.',
+          'Canonical dashboard source, curated project cards, repository index and audit page. SQLite review content now lives in the Deshifrator documentation hub.'
+        ],
+        archive:[
+          'The former ppo-territory-archive is not present in the current GitHub repository list. The canonical project documentation is maintained in territory-descriptor-unified; availability of the former archive URL is unconfirmed.',
+          'Legacy archive pointer retained on GitHub for historical URLs; excluded from the live portfolio.',
+          'Legacy documentation pointer retained on GitHub; the separate MCP adapter remains a distinct integration component.',
+          'Legacy editable copy retained on GitHub for historical URLs; excluded from the live portfolio.',
+          'Legacy dashboard pointer retained on GitHub for historical URLs; excluded from the live portfolio.'
+        ],
+        cards:[
+          'Independent sample API contract and enterprise architecture case studies; not the deployed Orders API.',
+          'Separate Docs-as-Code CI workflow for OpenAPI, Markdown and link validation.',
+          'Anonymized operational documentation for a crypto-onramp operator console.',
+          'Source-based C++ component documentation.',
+          'CCSDS SOIS architecture study; separate demonstration case.',
+          'Sanitized architecture documentation for a real project.',
+          'Technical monitoring specification and XML/WSDL interface; MCP adapter boundary preserved.',
+          'Evidence-based network topology, packet transfer and time-slot scheduling documentation.',
+          'Multi-agent orchestration prototype with five specialist agents, deterministic demo, local Ollama and remote LLM modes, and an evaluation suite. No public documentation site is currently listed.',
+          'Separate architecture tooling project.',
+          'Independent AutoLISP/coordinate-export project.'
+        ],
+        archiveTitle:'Source archive',
         archiveText:['Original source documents are retained in a private archive for internal reference. The archive is not part of the public portfolio; public project materials are maintained in their respective canonical repositories.','Duplicate cleanup was performed while preserving original source artifacts. Public-facing documentation and project references point to canonical repositories only.'],
         status:[
           'Unique content merged: Oracle table inventory and source-code/API notes; PPO Territory archive facts; Deshifrator project specification, application review, screenshot observations and SQLite review; UMMS English overview and printing guide; Global11 DMRS catalogue, extraction SQL and claim-domain drafts.',
