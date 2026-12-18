@@ -100,7 +100,7 @@ const PROJECTS = {
     {
       number: '09',
       title: 'Film Optics Analyzer',
-      url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
+      url: 'https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/film-optics-analyzer.html',
       repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
       urlLabel: 'Скачать программу (v1.0.0)',
       subtitle: 'Python-инструмент для расчёта тонкоплёночной оптики',
@@ -212,7 +212,7 @@ const PROJECTS = {
     {
       number: '09',
       title: 'Film Optics Analyzer',
-      url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
+      url: 'https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/film-optics-analyzer.html',
       repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
       urlLabel: 'Download app (v1.0.0)',
       subtitle: 'Python tool for thin-film optical calculations',
