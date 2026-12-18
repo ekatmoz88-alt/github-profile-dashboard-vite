@@ -38,7 +38,7 @@ check(
   'Film Optics Analyzer must have both RU and EN showcase cards',
 );
 check(
-  (showcase.match(/releases\/tag\/v1\.0\.0/g) || []).length === 2,
+  (showcase.match(/\.\/film-optics-analyzer\.html/g) || []).length === 2,
   'Film Optics Analyzer release link must exist in both language versions',
 );
 check(
@@ -126,10 +126,10 @@ check(workflow.includes('npm run check:portfolio'), 'Workflow does not run portf
  * These checks cover the agreed implementation scope; deferred evidence-detail sections are intentionally not blocking.
  */
 const filmCardRepo = 'https://github.com/ekatmoz88-alt/film-optics-analyzer';
-const filmRelease = 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0';
+const filmRelease = './film-optics-analyzer.html';
 check((showcase.match(/repoUrl: 'https:\/\/github\.com\/ekatmoz88-alt\/film-optics-analyzer'/g) || []).length === 2,
   'Film Optics Analyzer must keep a separate repository link in RU and EN');
-check((showcase.match(/url: 'https:\/\/github\.com\/ekatmoz88-alt\/film-optics-analyzer\/releases\/tag\/v1\.0\.0'/g) || []).length === 2,
+check((showcase.match(/url: '\.\/film-optics-analyzer\.html'/g) || []).length === 2,
   'Film Optics Analyzer must link to the v1.0.0 release in RU and EN');
 check(showcase.includes(filmCardRepo) && showcase.includes(filmRelease),
   'Film Optics Analyzer repository and release destinations must both be present');

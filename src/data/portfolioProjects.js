@@ -100,9 +100,9 @@ const PROJECTS = {
     {
       number: '09',
       title: 'Film Optics Analyzer',
-      url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
+      url: './film-optics-analyzer.html',
       repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
-      urlLabel: 'Скачать программу (v1.0.0)',
+      urlLabel: 'Открыть проект',
       subtitle: 'Python-инструмент для расчёта тонкоплёночной оптики',
       illustration: 'optics',
       alt: 'Свет проходит через несколько тонких оптических слоёв',
@@ -212,9 +212,9 @@ const PROJECTS = {
     {
       number: '09',
       title: 'Film Optics Analyzer',
-      url: 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0',
+      url: './film-optics-analyzer.html',
       repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
-      urlLabel: 'Download app (v1.0.0)',
+      urlLabel: 'Open project',
       subtitle: 'Python tool for thin-film optical calculations',
       illustration: 'optics',
       alt: 'Light passing through several thin optical layers',
