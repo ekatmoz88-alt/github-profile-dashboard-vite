@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { applyTheme, getStoredLanguage, getStoredTheme, saveLanguage } from './shared/preferences'
 
 const REPO = 'https://github.com/ekatmoz88-alt/film-optics-analyzer'
 const RELEASE = `${REPO}/releases/tag/v1.0.0`
@@ -103,16 +104,19 @@ const COPY = {
 }
 
 export default function FilmOpticsProduct() {
-  const [language, setLanguage] = useState('ru')
+  const [language, setLanguage] = useState(() => getStoredLanguage())
+  const [theme, setTheme] = useState(() => getStoredTheme())
+  useEffect(() => { applyTheme(theme) }, [theme])
   const t = COPY[language]
   return (
     <div className="fo-page">
       <header className="fo-topbar">
         <a href="./" className="fo-brand">PORTFOLIO <span>/ PRODUCT</span></a>
         <div className="fo-top-actions">
+          <button className="fo-theme-toggle" type="button" onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{t.theme || (language === "ru" ? "Тема" : "Theme")}: {theme === "light" ? (language === "ru" ? "Светлая" : "Light") : (language === "ru" ? "Жёлтая тёмная" : "Yellow dark")}</button>
           <div className="fo-language" aria-label="Page language">
-            <button className={language === 'ru' ? 'active' : ''} onClick={() => setLanguage('ru')}>RU</button>
-            <button className={language === 'en' ? 'active' : ''} onClick={() => setLanguage('en')}>EN</button>
+            <button className={language === 'ru' ? 'active' : ''} onClick={() => setLanguage(saveLanguage('ru'))}>RU</button>
+            <button className={language === 'en' ? 'active' : ''} onClick={() => setLanguage(saveLanguage('en'))}>EN</button>
           </div>
           <a href="./" className="fo-back">{t.back}</a>
         </div>
