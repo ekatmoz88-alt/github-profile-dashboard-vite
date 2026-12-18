@@ -5,6 +5,7 @@
   const dictionaries = {
     architecture: {
       ru: {
+        positioning: 'Системный аналитик | Верификация API и ИИ-систем',
         back: '← Назад к портфолио',
         eyebrow: 'Архитектура и системная инженерия',
         title: 'Архитектурные кейсы на основе исходного кода',
@@ -21,6 +22,7 @@
         theme: 'Тема', light: 'Светлая', dark: 'Жёлтая тёмная'
       },
       en: {
+        positioning: 'Systems Analyst | API & AI Systems Verification',
         back: '← Back to Portfolio Dashboard',
         eyebrow: 'Architecture & Systems Engineering',
         title: 'Source-Based System Architecture Case Studies',
@@ -39,7 +41,7 @@
     },
     audit: {
       ru: {
-        theme:'Тема',light:'Светлая',dark:'Жёлтая тёмная',
+        positioning:'Системный аналитик | Верификация API и ИИ-систем',theme:'Тема',light:'Светлая',dark:'Жёлтая тёмная',
         eyebrow:'ПОРТФОЛИО GITHUB · АУДИТ РЕПОЗИТОРИЕВ · 6 ДЕКАБРЯ 2026',
         title:'Аудит консолидации репозиториев',
         intro:'Реестр отражает консолидированную структуру портфолио. Для каждого реального проекта или проектного контура используется один канонический репозиторий. Уникальные материалы перенесены в основной репозиторий; точные копии удалены из прежних репозиториев.',
@@ -83,7 +85,7 @@
         statusNote:'Старые репозитории сохранены как redirect-указатели для исторических ссылок. Удаление самих репозиториев — отдельное действие в аккаунте GitHub; дублирующее содержимое удалено из их основных веток.'
       },
       en: {
-        theme:'Theme',light:'Light',dark:'Yellow dark',
+        positioning:'Systems Analyst | API & AI Systems Verification',theme:'Theme',light:'Light',dark:'Yellow dark',
         eyebrow:'GITHUB PORTFOLIO · REPOSITORY AUDIT · 06 DEC 2026',
         title:'Repository consolidation audit',
         intro:'This registry reflects the consolidated portfolio structure. The rule is one canonical repository per real project or project contour. Unique material has been merged into the canonical repository; exact copies have been removed from the former repositories.',
@@ -138,6 +140,8 @@
     document.documentElement.lang = language;
     if (page === 'audit') {
       document.querySelector('.intro .muted').textContent = t.eyebrow;
+      const positioning = document.querySelector('[data-positioning]');
+      if (positioning) positioning.textContent = t.positioning;
       document.querySelector('h1').textContent = t.title;
       document.querySelector('.intro p:not(.muted)').textContent = t.intro;
       document.querySelectorAll('h2').forEach((el,i) => { if (t.headings[i]) el.textContent = t.headings[i]; });
@@ -159,6 +163,8 @@
     }
     if (page === 'architecture') {
       document.querySelector('.back').textContent = t.back;
+      const positioning = document.querySelector('[data-positioning]');
+      if (positioning) positioning.textContent = t.positioning;
       document.querySelector('.eyebrow').textContent = t.eyebrow;
       document.querySelector('h1').textContent = t.title;
       document.querySelector('.intro').textContent = t.intro;
