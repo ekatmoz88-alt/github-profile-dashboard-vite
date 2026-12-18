@@ -3,6 +3,7 @@ import { URL } from 'node:url';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const showcase = read('src/PortfolioShowcase.jsx') + read('src/data/portfolioProjects.js');
+const projectRegistry = read('src/data/portfolioProjects.js');
 const app = read('src/App.jsx');
 const rolePortfolio = read('src/RolePortfolio.jsx');
 const workflow = read('.github/workflows/pages.yml');
@@ -45,6 +46,10 @@ check(
   showcase.includes("section: '9 projects — systems analysis, architecture, and integrations'"),
   'Showcase section labels must match the current RU and EN portfolio',
 );
+const englishProjectRegistry = projectRegistry.split('  en: [')[1] || '';
+check(!/[А-Яа-яЁё]/.test(englishProjectRegistry),
+  'English project registry must not contain Russian-language text');
+
 check(
   (showcase.match(/number: '[0-9]+'/g) || []).length === 18,
   'The showcase must contain exactly nine RU and nine EN project cards',
