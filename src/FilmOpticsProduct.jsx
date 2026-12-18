@@ -170,7 +170,7 @@ export default function FilmOpticsProduct() {
 
         <section className="fo-section">
           <div className="fo-section-heading"><p>02 / FEATURES</p><h2>{t.featuresTitle}</h2></div>
-          <div className="fo-feature-grid">{t.features.map(([title, body], i) => <article key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
+          <div className="fo-feature-grid">{t.features.map(([title, body], i) => <a key={title} href={i === 5 ? RELEASE : DOCS} target="_blank" rel="noreferrer" style={{ textDecoration: "none", color: "inherit", display: "block" }}><article style={{ height: "100%", cursor: "pointer" }}><span>0{i + 1} ↗</span><h3>{title}</h3><p>{body}</p></article></a>)}</div>
         </section>
 
         <section className="fo-section fo-interface">
