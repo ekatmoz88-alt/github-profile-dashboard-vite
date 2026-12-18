@@ -120,7 +120,8 @@
         status:[
           'Unique content merged: Oracle table inventory and source-code/API notes; PPO Territory archive facts; Deshifrator project specification, application review, screenshot observations and SQLite review; UMMS English overview and printing guide; Global11 DMRS catalogue, extraction SQL and claim-domain drafts.',
           'Canonical links updated in the dashboard and project indexes.',
-          'Duplicate file contents removed from former repositories; their README files remain as pointers for historical URLs.'
+          'Duplicate file contents removed from former repositories; their README files remain as pointers for historical URLs.',
+          'Exact duplicate files removed from technical-docs-library.'
         ],
         statusNote:'The former repository shells are retained as redirect pointers for historical links. Repository-level deletion is a separate GitHub account action; the duplicate content has been removed from their default branches.'
       }
