@@ -109,13 +109,13 @@ export default function FilmOpticsProduct() {
     localStorage.setItem('portfolio-language', nextLanguage)
     setLanguage(nextLanguage)
   }
-  useEffect(() => { document.documentElement.lang = language }, [language])
+  useEffect(() => { document.documentElement.lang = language; document.title = language === 'ru' ? 'Film Optics Analyzer · Продукт' : 'Film Optics Analyzer · Product' }, [language])
   return (
     <div className="fo-page">
       <header className="fo-topbar">
         <a href="./" className="fo-brand">PORTFOLIO <span>/ PRODUCT</span></a>
         <div className="fo-top-actions">
-          <div className="fo-language" role="group" aria-label={language === 'ru' ? 'Язык страницы' : 'Page language'}>
+          <div className="fo-language" data-language-switch role="group" aria-label={language === 'ru' ? 'Язык страницы' : 'Page language'}>
             <button className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => changeLanguage('ru')}>RU</button>
             <button className={language === 'en' ? 'active' : ''} aria-pressed={language === 'en'} onClick={() => changeLanguage('en')}>EN</button>
           </div>
@@ -148,42 +148,42 @@ export default function FilmOpticsProduct() {
                 <path d="M4 18 C42 30 54 115 92 110 S143 28 180 58 S226 125 262 108 S320 28 356 130" />
                 <path d="M4 142 C80 138 110 130 160 132 S260 135 356 138" />
               </svg>
-              <small>SCHEMATIC · NOT MEASURED DATA</small>
+              <small>{language === 'ru' ? 'СХЕМА · НЕ РЕЗУЛЬТАТ ИЗМЕРЕНИЙ' : 'SCHEMATIC · NOT MEASURED DATA'}</small>
             </div>
           </div>
         </section>
 
         <section className="fo-section">
-          <div className="fo-section-heading"><p>01 / VALUE</p><h2>{t.problemTitle}</h2></div>
+          <div className="fo-section-heading"><p>{language === 'ru' ? '01 / ЦЕННОСТЬ' : '01 / VALUE'}</p><h2>{t.problemTitle}</h2></div>
           <div className="fo-problem-grid">{t.problem.map((item, i) => <article key={item}><span>0{i + 1}</span><p>{item}</p></article>)}</div>
         </section>
 
         <section className="fo-section">
-          <div className="fo-section-heading"><p>02 / FEATURES</p><h2>{t.featuresTitle}</h2></div>
+          <div className="fo-section-heading"><p>{language === 'ru' ? '02 / ВОЗМОЖНОСТИ' : '02 / FEATURES'}</p><h2>{t.featuresTitle}</h2></div>
           <div className="fo-feature-grid">{t.features.map(([title, body], i) => <article key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
         </section>
 
         <section className="fo-section fo-interface">
-          <div className="fo-section-heading"><p>03 / UI SHOWCASE</p><h2>{t.interfaceTitle}</h2></div>
+          <div className="fo-section-heading"><p>{language === 'ru' ? '03 / ИНТЕРФЕЙС' : '03 / UI SHOWCASE'}</p><h2>{t.interfaceTitle}</h2></div>
           <p>{t.interfaceNote}</p>
         </section>
 
         <section className="fo-section">
-          <div className="fo-section-heading"><p>04 / BENCHMARKS & QA</p><h2>{t.qaTitle}</h2></div>
+          <div className="fo-section-heading"><p>{language === 'ru' ? '04 / ПРОВЕРКА И QA' : '04 / BENCHMARKS & QA'}</p><h2>{t.qaTitle}</h2></div>
           <div className="fo-qa-grid">{t.qa.map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
         </section>
 
         <section className="fo-section fo-specs">
-          <div className="fo-section-heading"><p>05 / SPECS</p><h2>{t.specsTitle}</h2></div>
+          <div className="fo-section-heading"><p>{language === 'ru' ? '05 / ХАРАКТЕРИСТИКИ' : '05 / SPECS'}</p><h2>{t.specsTitle}</h2></div>
           <dl>{t.specs.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
         </section>
 
         <section className="fo-section fo-links">
-          <div className="fo-section-heading"><p>06 / RESOURCES</p><h2>{t.linksTitle}</h2></div>
+          <div className="fo-section-heading"><p>{language === 'ru' ? '06 / МАТЕРИАЛЫ' : '06 / RESOURCES'}</p><h2>{t.linksTitle}</h2></div>
           <div>{t.links.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}<span>↗</span></a>)}</div>
         </section>
       </main>
-      <footer className="fo-footer"><span>{t.footer}</span><a href="./">Portfolio ↗</a></footer>
+      <footer className="fo-footer"><span>{t.footer}</span><a href="./">{language === 'ru' ? 'Портфолио' : 'Portfolio'} ↗</a></footer>
     </div>
   )
 }
