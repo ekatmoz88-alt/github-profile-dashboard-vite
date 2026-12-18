@@ -7,11 +7,35 @@ const app = read('src/App.jsx');
 const rolePortfolio = read('src/RolePortfolio.jsx');
 const workflow = read('.github/workflows/pages.yml');
 const resume = read('public/resume.html');
+const readmeEn = read('README.md');
+const readmeRu = read('README.ru.md');
+const homepage = read('index.html');
 
 const errors = [];
 const check = (condition, message) => {
   if (!condition) errors.push(message);
 };
+
+
+const positioningRu = 'Системный аналитик | Верификация API и ИИ-систем';
+const positioningEn = 'Systems Analyst | API & AI Systems Verification';
+const legacyPositioning = /Системный аналитик[^\\n]*(?:Проверка программных систем и ИИ|Проверка ПО и ИИ)|Systems Analyst \\| Software & AI Systems Verification|SOFTWARE & AI SYSTEMS VERIFICATION/i;
+
+check(readmeEn.startsWith(`# ${positioningEn}`), 'README.md must use the approved English positioning');
+check(readmeRu.startsWith(`# ${positioningRu}`), 'README.ru.md must use the approved Russian positioning');
+check(homepage.includes(positioningRu), 'Homepage metadata must use the approved Russian positioning');
+check(rolePortfolio.includes(positioningRu), 'Homepage hero must use the approved Russian positioning');
+check(resume.includes(positioningRu), 'Resume must use the approved Russian positioning');
+check(resume.includes(positioningEn), 'Resume must include the approved English positioning');
+for (const [label, source] of [
+  ['README.md', readmeEn],
+  ['README.ru.md', readmeRu],
+  ['index.html', homepage],
+  ['src/RolePortfolio.jsx', rolePortfolio],
+  ['public/resume.html', resume],
+]) {
+  check(!legacyPositioning.test(source), `Legacy positioning remains in ${label}`);
+}
 
 const skillLinks = [...resume.matchAll(/<a class="chip chip-link[^"]*" href="#([^"]+)">([^<]+)<\/a>/g)];
 const skillTargets = new Set([...resume.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
