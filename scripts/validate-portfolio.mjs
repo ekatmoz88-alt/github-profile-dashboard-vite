@@ -11,6 +11,7 @@ const readmeEn = read('README.md');
 const readmeRu = read('README.ru.md');
 const homepage = read('index.html');
 const filmPage = read('film-optics-analyzer.html');
+const filmComponent = read('src/FilmOpticsProduct.jsx');
 const architecturePage = read('architecture-case-studies.html');
 const auditPage = read('public/portfolio-audit.html');
 
@@ -152,7 +153,7 @@ check(workflow.includes('npm run check:portfolio'), 'Workflow does not run portf
 
 check(resume.includes('data-language-switch') && resume.includes('data-ru=') && resume.includes('data-en='), 'Resume must provide a functional RU/EN switch for visible content');
 check(resume.includes('localStorage') && resume.includes('portfolio-language'), 'Resume must persist the selected language across pages');
-check(filmPage.includes('data-language-switch') && filmPage.includes('portfolio-language'), 'Film Optics page must expose and persist the selected language');
+check(filmComponent.includes('data-language-switch') && filmComponent.includes('portfolio-language'), 'Film Optics page must expose and persist the selected language');
 check(architecturePage.includes('portfolio-language'), 'Architecture page must persist the selected language');
 check(rolePortfolio.includes('portfolio-language'), 'Dashboard must persist the selected language across pages');
 check(showcase.includes('language === \'ru\'') && showcase.includes('PROJECTS[language]'), 'Dashboard project cards must use the selected language dataset');
