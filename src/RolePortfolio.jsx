@@ -20,7 +20,6 @@ export default function RolePortfolio() {
   const [theme, setTheme] = useState(() => getStoredTheme());
   const copy = PAGE_COPY[language];
   const [githubData, setGithubData] = useState(null);
-  const [dataError, setDataError] = useState(false);
 
   useEffect(() => { applyTheme(theme); }, [theme]);
 
@@ -35,7 +34,7 @@ export default function RolePortfolio() {
         if (active) setGithubData(data);
       })
       .catch(() => {
-        if (active) setDataError(true);
+        // Keep the empty-state fallback when GitHub data is unavailable.
       });
     return () => { active = false; };
   }, []);
