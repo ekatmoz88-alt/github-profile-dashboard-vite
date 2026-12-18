@@ -58,10 +58,10 @@ export default function RolePortfolio() {
           <div className="profile-identity">
             <img className="profile-avatar" src="https://avatars.githubusercontent.com/u/334588904?v=4" alt="Kate Motsar" />
             <div className="profile-copy">
-              <p className="eyebrow">SYSTEMS ANALYSIS · SOFTWARE & AI SYSTEMS VERIFICATION</p>
+              <p className="eyebrow">SYSTEMS ANALYST · API & AI SYSTEMS VERIFICATION</p>
               <p className="profile-name">Kate Motsar</p>
-              <h1>Системный аналитик · Проверка программных систем и ИИ</h1>
-              <p className="hero-subtitle">Исследую программные системы и проверяю их поведение по коду, API-контрактам, тестам и другим доступным доказательствам. Проверяю технические утверждения и результаты ИИ, фиксирую подтверждения, ограничения и риски.</p>
+              <h1>Системный аналитик | Верификация API и ИИ-систем</h1>
+              <p className="hero-subtitle">Исследую API-контракты и проверяю поведение ИИ-систем по исходному коду, тестам и другим доступным доказательствам. Фиксирую подтверждения, ограничения проверки и риски.</p>
               <div className="profile-metrics">
                 <span>9 проектов</span>
                 <span>Software · AI verification</span>
