@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { URL } from 'node:url';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const showcase = read('src/PortfolioShowcase.jsx');
+const showcase = read('src/PortfolioShowcase.jsx') + read('src/data/portfolioProjects.js');
 const app = read('src/App.jsx');
 const rolePortfolio = read('src/RolePortfolio.jsx');
 const workflow = read('.github/workflows/pages.yml');
