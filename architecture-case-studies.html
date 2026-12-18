@@ -59,7 +59,7 @@
     <section class="grid" aria-label="Architecture case studies">
       <article class="case">
         <div class="case-head"><div>
-          <h2>Reliable UDP (RUDP) Emulator</h2>
+          <h2 data-ru="Эмулятор надёжного UDP (RUDP)" data-en="Reliable UDP (RUDP) Emulator">Reliable UDP (RUDP) Emulator</h2>
           <a class="repo-link" href="https://github.com/ekatmoz88-alt/rudp-architecture-showcase" target="_blank" rel="noopener noreferrer">ekatmoz88-alt/rudp-architecture-showcase ↗</a>
         </div></div>
         <p class="description"><span data-ru="Надёжная передача данных поверх UDP: структура пакетов, проверки CRC, подтверждения, повторная отправка и управление сессиями." data-en="Reliable transport over UDP: packet framing, CRC checks, acknowledgements, retransmission and session management.">Reliable transport over UDP: packet framing, CRC checks, acknowledgements, retransmission and session management.</span></p>
@@ -73,7 +73,7 @@
 
       <article class="case">
         <div class="case-head"><div>
-          <h2>Infotainment Services Architecture</h2>
+          <h2 data-ru="Архитектура сервисов мультимедийной системы" data-en="Infotainment Services Architecture">Infotainment Services Architecture</h2>
           <a class="repo-link" href="https://github.com/ekatmoz88-alt/infotainment-services-architecture-showcase" target="_blank" rel="noopener noreferrer">ekatmoz88-alt/infotainment-services-architecture-showcase ↗</a>
         </div></div>
         <p class="description"><span data-ru="Модульный сервисный слой C/C++ мультимедийной платформы, структура проекта CMake и межпроцессное взаимодействие." data-en="Modular C/C++ service layer for a multimedia platform, CMake project composition and inter-process communication.">Modular C/C++ service layer for a multimedia platform, CMake project composition and inter-process communication.</span></p>
@@ -87,7 +87,7 @@
 
       <article class="case">
         <div class="case-head"><div>
-          <h2>Embedded TLS / WolfSSL</h2>
+          <h2 data-ru="Встраиваемый TLS / WolfSSL" data-en="Embedded TLS / WolfSSL">Embedded TLS / WolfSSL</h2>
           <a class="repo-link" href="https://github.com/ekatmoz88-alt/embedded-tls-architecture-showcase" target="_blank" rel="noopener noreferrer">ekatmoz88-alt/embedded-tls-architecture-showcase ↗</a>
         </div></div>
         <p class="description"><span data-ru="Встраиваемый криптографический стек: модули WolfSSL, процесс TLS handshake, профили сборки и пользовательские I/O callbacks." data-en="Embedded cryptographic stack: WolfSSL modules, TLS handshake flow, configurable build profiles and custom I/O callbacks.">Embedded cryptographic stack: WolfSSL modules, TLS handshake flow, configurable build profiles and custom I/O callbacks.</span></p>
@@ -101,7 +101,7 @@
 
       <article class="case">
         <div class="case-head"><div>
-          <h2>Valhalla Routing Engine</h2>
+          <h2 data-ru="Маршрутизатор Valhalla" data-en="Valhalla Routing Engine">Valhalla Routing Engine</h2>
           <a class="repo-link" href="https://github.com/ekatmoz88-alt/routing-engine-architecture-showcase" target="_blank" rel="noopener noreferrer">ekatmoz88-alt/routing-engine-architecture-showcase ↗</a>
         </div></div>
         <p class="description"><span data-ru="Анализ Valhalla по исходному коду: тайловая модель графа, модули маршрутизации, REST-интерфейс и контракты API на Protobuf." data-en="Source-based analysis of Valhalla: tile-based graph model, routing modules, REST interface and Protobuf API contracts.">Source-based analysis of Valhalla: tile-based graph model, routing modules, REST interface and Protobuf API contracts.</span></p>
@@ -121,6 +121,7 @@
   (() => {
     const buttons = document.querySelectorAll('[data-lang]');
     const setLanguage = (language) => {
+      localStorage.setItem('portfolio-language', language);
       document.documentElement.lang = language;
       document.querySelectorAll('[data-ru][data-en]').forEach((element) => {
         element.textContent = element.dataset[language];
@@ -131,7 +132,7 @@
         : 'Architecture Case Studies | Systems Analyst';
     };
     buttons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
-    setLanguage('en');
+    setLanguage(localStorage.getItem('portfolio-language') || 'en');
   })();
 </script>
 </body>
