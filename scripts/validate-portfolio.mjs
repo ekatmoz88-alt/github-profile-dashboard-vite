@@ -7,6 +7,8 @@ const app = read('src/App.jsx');
 const rolePortfolio = read('src/RolePortfolio.jsx');
 const workflow = read('.github/workflows/pages.yml');
 const resume = read('public/resume.html');
+const architecturePage = read('architecture-case-studies.html');
+const auditPage = read('public/portfolio-audit.html');
 
 const errors = [];
 const check = (condition, message) => {
@@ -112,6 +114,57 @@ check(!rolePortfolio.includes("tags: ['Evidence boundaries', 'PostgreSQL'"), 'AI
 check(!rolePortfolio.includes("tags: ['System analysis', 'PostgreSQL'"), 'Technical Writer Territory tags still claim PostgreSQL');
 check(workflow.includes('architecture-case-studies.html'), 'Workflow does not track architecture-case-studies.html');
 check(workflow.includes('npm run check:portfolio'), 'Workflow does not run portfolio validation');
+
+
+/*
+ * RED contract for the approved portfolio redesign.
+ * These checks intentionally describe required evidence, not visual styling.
+ */
+const filmCardRepo = 'https://github.com/ekatmoz88-alt/film-optics-analyzer';
+const filmRelease = 'https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0';
+check((showcase.match(/repoUrl: 'https:\/\/github\.com\/ekatmoz88-alt\/film-optics-analyzer'/g) || []).length === 2,
+  'Film Optics Analyzer must keep a separate repository link in RU and EN');
+check((showcase.match(/url: 'https:\/\/github\.com\/ekatmoz88-alt\/film-optics-analyzer\/releases\/tag\/v1\.0\.0'/g) || []).length === 2,
+  'Film Optics Analyzer must link to the v1.0.0 release in RU and EN');
+check(showcase.includes(filmCardRepo) && showcase.includes(filmRelease),
+  'Film Optics Analyzer repository and release destinations must both be present');
+check(!/\b(?:demoUrl|liveDemoUrl)\s*:/.test(showcase) && !/Live Demo/i.test(showcase),
+  'Film Optics Analyzer must not advertise an unpublished Live Demo');
+
+const architectureCases = [...architecturePage.matchAll(/<article class="case">([\s\S]*?)<\/article>/g)]
+  .map((match) => match[1]);
+check(architectureCases.length === 4,
+  'Architecture Case Studies must preserve exactly four existing case studies');
+for (const [index, caseMarkup] of architectureCases.entries()) {
+  const sourceLinks = [...caseMarkup.matchAll(/<a\b[^>]*href="https:\/\/github\.com\//g)];
+  check(sourceLinks.length >= 4,
+    `Architecture case ${index + 1} must link to source evidence for its technical materials`);
+  check(/architecture|C4/i.test(caseMarkup),
+    `Architecture case ${index + 1} is missing its architecture material`);
+  check(/component|module/i.test(caseMarkup),
+    `Architecture case ${index + 1} is missing component or module details`);
+  check(/interface|protocol|API|IPC/i.test(caseMarkup),
+    `Architecture case ${index + 1} is missing interface details`);
+  check(/sequence|flow|handshake/i.test(caseMarkup),
+    `Architecture case ${index + 1} is missing an interaction sequence`);
+}
+check(/\bEvidence\b/i.test(architecturePage) && /Доказательств|Источники/i.test(architecturePage),
+  'Architecture Case Studies must expose evidence labels in both languages');
+
+for (const [label, pattern] of [
+  ['project registry', /Canonical project repositories|Реестр проектов/i],
+  ['audit criteria', /Audit criteria|Критерии аудита/i],
+  ['CI\/CD checks', /CI\/CD/i],
+  ['test checks', /\bTests\b|Тестирован/i],
+  ['evidence matrix', /Evidence matrix|Матрица доказательности/i],
+]) {
+  check(pattern.test(auditPage), `Portfolio Audit is missing the required ${label} section`);
+}
+check(/<html[^>]*lang="(?:en|ru)"/i.test(auditPage) &&
+  /Repository consolidation audit|Аудит структуры репозиториев/i.test(auditPage),
+  'Portfolio Audit must retain a valid document language and a localized title');
+check(/<html[^>]*lang="(?:en|ru)"/i.test(architecturePage),
+  'Architecture Case Studies must declare its document language');
 
 if (errors.length) {
   console.error('Portfolio validation failed:');
