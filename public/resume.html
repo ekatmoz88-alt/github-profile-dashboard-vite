@@ -9,7 +9,7 @@
   <style>
     :root{color-scheme:dark;--bg:#101312;--panel:#181d1b;--panel2:#202622;--ink:#f2f5ef;--muted:#a9b3aa;--line:#343e37;--pink:#ff35b8;--lemon:#dfff35;--cyan:#00e5ff;--violet:#b56bff;--green:#a6f58b}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(255,53,184,.12),transparent 30rem),radial-gradient(ellipse at 95% 16%,rgba(0,229,255,.08),transparent 26rem),var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    a{color:var(--lemon);text-decoration:none}a:hover{color:var(--pink)}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;color:var(--muted);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase}.top strong{color:var(--pink)}.actions{display:flex;gap:10px;align-items:center}.btn{border:1px solid var(--line);border-radius:999px;padding:9px 15px;color:var(--ink);font-size:.85rem;background:#151a17;cursor:pointer}.btn:hover{border-color:var(--pink);color:var(--pink)}
+    a{color:var(--lemon);text-decoration:none}a:hover{color:var(--pink)}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;color:var(--muted);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase}.top strong{color:var(--pink)}.actions{display:flex;gap:10px;align-items:center}.btn{border:1px solid var(--line);border-radius:999px;padding:9px 15px;color:var(--ink);font-size:.85rem;background:#151a17;cursor:pointer}.btn:hover{border-color:var(--pink);color:var(--pink)}.language-switch{display:flex;gap:4px}.language-switch button[aria-pressed="true"]{border-color:var(--lemon);color:var(--lemon)}
     .hero{position:relative;overflow:hidden;border:1px solid rgba(255,53,184,.42);border-radius:26px;padding:clamp(26px,5vw,58px);background:linear-gradient(125deg,rgba(255,53,184,.13),transparent 45%),linear-gradient(310deg,rgba(223,255,53,.08),transparent 40%),#171b19;box-shadow:0 0 42px rgba(255,53,184,.08),inset 0 0 35px rgba(255,53,184,.035)}
     .eyebrow{font-size:.75rem;letter-spacing:.18em;color:var(--pink);font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(2.5rem,7vw,5.6rem);line-height:.98;letter-spacing:-.065em;margin:15px 0 14px}.hero h1 span{color:var(--pink);text-shadow:0 0 22px rgba(255,53,184,.4)}.role{font-size:clamp(1rem,2.2vw,1.35rem);font-weight:700;color:var(--lemon);max-width:780px}.intro{max-width:780px;color:#c5cec5;font-size:1.04rem;margin:18px 0 0}.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}.chip{border:1px solid var(--line);background:#121715;border-radius:999px;padding:6px 11px;color:#d9e1d8;font-size:.78rem}.chip.pink{border-color:rgba(255,53,184,.65);color:#ff8bd6}.chip.cyan{border-color:rgba(0,229,255,.55);color:#73f2ff}.chip-link{display:inline-flex;align-items:center;gap:5px;transition:border-color .2s,background-color .2s,transform .2s}.chip-link::after{content:"↘";font-size:.72rem;opacity:.72}.chip-link:hover,.chip-link:focus-visible{border-color:var(--lemon);background:#202622;color:var(--ink);transform:translateY(-1px);outline:none}.chip-link:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--cyan)}
     .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 42px}.meta div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.meta small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}.meta strong{display:block;margin-top:4px;font-size:.93rem}
@@ -41,7 +41,7 @@
   <meta property="og:title" content="Systems Analyst | API & AI Systems Verification">\n</head>
 <body>
   <div class="wrap">
-    <nav class="top"><div><strong>KM / PROFILE</strong> &nbsp; SYSTEMS ANALYST | API & AI SYSTEMS VERIFICATION</div><div class="actions"><a class="btn" href="https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/?view=projects">Портфолио</a><button class="btn" onclick="window.print()">Сохранить / печать PDF</button></div></nav>
+    <nav class="top"><div><strong>KM / PROFILE</strong> &nbsp; SYSTEMS ANALYST | API & AI SYSTEMS VERIFICATION</div><div class="actions"><div class="language-switch" role="group" aria-label="Язык резюме"><button class="btn" type="button" data-lang="ru" aria-pressed="true">RU</button><button class="btn" type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="btn" href="https://ekatmoz88-alt.github.io/github-profile-dashboard-vite/?view=projects">Портфолио</a><button class="btn" onclick="window.print()">Сохранить / печать PDF</button></div></nav>
     <header class="hero">
       <div class="shatter-scene" aria-hidden="true">
         <span class="lego-brick brick-pink"></span><span class="lego-brick brick-lemon"></span><span class="lego-brick brick-cyan"></span><span class="lego-brick brick-violet"></span>
@@ -88,5 +88,95 @@
 
     <footer class="footer"><span>Верификация API · ИИ-системы · утверждения сопровождаются доказательствами и границами проверки</span></footer>
   </div>
+
+<script>
+(() => {
+  const translations = {
+    'Портфолио': 'Portfolio',
+    'Сохранить / печать PDF': 'Save / print PDF',
+    'ВЕРИФИКАЦИЯ API · ИИ-СИСТЕМЫ': 'API & AI SYSTEMS VERIFICATION',
+    'Системный аналитик | Верификация API и ИИ-систем': 'Systems Analyst | API & AI Systems Verification',
+    'Исследую API-контракты и проверяю поведение ИИ-систем по исходному коду, тестам и доступным доказательствам. Фиксирую результаты, ограничения проверки и риски. Техническое писательство — дополнительная компетенция.': 'I examine API contracts and verify AI system behavior against source code, tests, and available evidence. I document findings, verification limits, and risks. Technical writing is an additional competency.',
+    'Анализ систем и процессов': 'Systems and process analysis',
+    'API и интеграции': 'APIs and integrations',
+    'Проверка выводов ИИ': 'AI output verification',
+    'Техническая документация': 'Technical documentation',
+    'Репозитории и исходные материалы': 'Repositories and source materials',
+    'Проекты и кейсы': 'Projects and case studies',
+    'Профессиональный профиль': 'Professional profile',
+    'Выбранные проекты и проверяемые материалы': 'Selected projects and verifiable evidence',
+    'Сделано:': 'Built:',
+    'Проверено:': 'Verified:',
+    'Границы:': 'Limits:',
+    'Граница:': 'Limit:',
+    'Python CLI проверяет структурированные утверждения и доказательства по JSON Schema, Git-якорям и правилам ACV-METHOD 2.0.': 'A Python CLI validates structured claims and evidence against JSON Schema, Git anchors, and ACV-METHOD 2.0 rules.',
+    '37 тестов и CI fixture.': '37 tests and a CI fixture.',
+    'не вызывает LLM, не загружает внешние URL и не публикует в GitHub.': 'It does not call an LLM, fetch external URLs, or publish to GitHub.',
+    'Показать детали': 'Show details',
+    'утверждение': 'claim',
+    'источник': 'source',
+    'проверка': 'verification',
+    'статус': 'status',
+    'Подтверждение:': 'Evidence:',
+    'Код': 'Code',
+    '37 тестов': '37 tests',
+    'прототип передаёт типизированные артефакты между пятью ролями.': 'A prototype passes typed artifacts between five roles.',
+    'в репозитории есть backend-тесты и повторяемая локальная Evaluation Lab.': 'The repository includes backend tests and a repeatable local Evaluation Lab.',
+    'QA проверяет артефакты workflow, а не корректность реализации создаваемого продукта; оценки модели требуют ручной проверки.': 'QA checks workflow artifacts, not the correctness of the generated product implementation; model evaluations require human review.',
+    'Backend-тесты': 'Backend tests',
+    'каталог SOAP-операций восстановлен по доступному C#-прокси.': 'The SOAP operation catalog was reconstructed from the available C# proxy.',
+    'опубликован справочник с описанием операций и границ знания.': 'A reference guide describing operations and knowledge boundaries is published.',
+    'вызов настоящего сервиса UMMS не подтверждён.': 'Calls to the actual UMMS service have not been verified.',
+    'клиент': 'client',
+    'разбор ответа': 'response parsing',
+    'Материалы проекта': 'Project materials',
+    'локальная SOAP-заглушка для тестирования C#-клиента.': 'A local SOAP mock for testing the C# client.',
+    '3 Python-теста, включая contract-тест ответа searchPersonFile; CI run проходил.': 'Three Python tests, including a response contract test for searchPersonFile; the CI run passed.',
+    '12 обработчиков mock не означают 12 операций исходного сервиса; полной XSD-валидации и совместимости с production не подтверждали.': 'Twelve mock handlers do not mean the original service has twelve operations; full XSD validation and production compatibility have not been confirmed.',
+    'Протокол тестов': 'Test protocol',
+    'OpenAPI-контракт и Docs-as-Code материалы с проверками в CI.': 'An OpenAPI contract and Docs-as-Code materials with CI checks.',
+    'спецификация и workflow доступны в репозитории.': 'The specification and workflow are available in the repository.',
+    'документация и CI не доказывают работу опубликованного backend API.': 'Documentation and CI do not prove that the published backend API works.',
+    'Показать фрагмент': 'Show snippet',
+    'Фрагмент упрощён для иллюстрации; реальный контракт и checks доступны по ссылкам ниже.': 'This snippet is simplified for illustration; the actual contract and checks are available through the links below.',
+    'Python-приложение для анализа многослойных тонкоплёночных систем.': 'A Python application for analyzing multilayer thin-film systems.',
+    'опубликован релиз и пример расчётного спектра.': 'A release and a sample calculated spectrum are published.',
+    'изображённый результат относится только к примеру a05.': 'The displayed result applies only to sample a05.',
+    'РАСЧЁТНЫЙ РЕЗУЛЬТАТ · ПРИМЕР a05.dan': 'CALCULATION RESULT · SAMPLE a05.dan',
+    'Релиз v1.0.0': 'v1.0.0 release',
+    'Отчёт a05': 'a05 report',
+    'График': 'Chart',
+    'Верификация API · ИИ-системы · утверждения сопровождаются доказательствами и границами проверки': 'API verification · AI systems · claims are supported by evidence and verification boundaries'
+  };
+  const buttons = document.querySelectorAll('[data-lang]');
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  const original = nodes.map(node => node.nodeValue);
+  const setLanguage = (language) => {
+    document.documentElement.lang = language;
+    localStorage.setItem('portfolio-language', language);
+    nodes.forEach((node, index) => {
+      const value = original[index];
+      const trimmed = value.trim();
+      if (language === 'en' && translations[trimmed]) {
+        node.nodeValue = value.replace(trimmed, translations[trimmed]);
+      } else {
+        node.nodeValue = value;
+      }
+    });
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
+    document.title = language === 'ru'
+      ? 'Кейт Мо — Системный аналитик | Верификация API и ИИ-систем'
+      : 'Kate Mo — Systems Analyst | API & AI Systems Verification';
+    document.querySelector('.top > div:first-child').innerHTML = language === 'ru'
+      ? '<strong>KM / PROFILE</strong> &nbsp; СИСТЕМНЫЙ АНАЛИЗ · ВЕРИФИКАЦИЯ API И ИИ-СИСТЕМ'
+      : '<strong>KM / PROFILE</strong> &nbsp; SYSTEMS ANALYSIS · API & AI SYSTEMS VERIFICATION';
+  };
+  buttons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
+  setLanguage(localStorage.getItem('portfolio-language') || 'ru');
+})();
+</script>
+
 </body>
 </html>
