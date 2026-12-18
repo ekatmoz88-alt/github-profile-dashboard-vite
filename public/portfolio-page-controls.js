@@ -143,7 +143,7 @@
       const positioning = document.querySelector('[data-positioning]');
       if (positioning) positioning.textContent = t.positioning;
       document.querySelector('h1').textContent = t.title;
-      document.querySelector('.intro p:not(.muted)').textContent = t.intro;
+      document.querySelector('.intro p:not(.muted):not([data-positioning])').textContent = t.intro;
       document.querySelectorAll('h2').forEach((el,i) => { if (t.headings[i]) el.textContent = t.headings[i]; });
       document.querySelectorAll('thead th').forEach((el,i) => { if (t.tableHeaders[i]) el.textContent = t.tableHeaders[i]; });
       document.querySelectorAll('tbody tr').forEach((row,i) => {
