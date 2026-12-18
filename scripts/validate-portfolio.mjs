@@ -185,8 +185,12 @@ for (const [label, page] of [
   ['Architecture page', architecturePage],
   ['Portfolio Audit page', auditPage],
 ]) {
-  check(page.includes(approvedPositioning.en),
-    `${label} metadata must include the approved English positioning`);
+  const descriptionMeta = (page.match(/<meta\\b[^>]*>/gi) || [])
+    .find((tag) => /\\bname=["']description["']/i.test(tag));
+  check(
+    Boolean(descriptionMeta && descriptionMeta.includes(approvedPositioning.en)),
+    `${label} description metadata must include the approved English positioning`,
+  );
 }
 
 if (errors.length) {
