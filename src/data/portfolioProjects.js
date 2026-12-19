@@ -9,7 +9,7 @@ const PROJECTS = {
       illustration: 'api-exchange',
       alt: 'Два набора LEGO, соединённые для обмена деталями',
       intro: 'Проект показывает, как описывать взаимодействие программ через API: структуру запросов и ответов, правила обмена данными и сценарии интеграции.',
-      tasks: ['Структурирую описание API и интеграционных сценариев.', 'Разбираю параметры, схемы запросов и ответов.', 'Сверяю документацию с примерами и контрактами.', 'Отмечаю неоднозначности и пробелы в описании.'],
+      tasks: ['Структурирую описание API и интеграционных сценариев.', 'Разбираю параметры, схемы запросов и ответов.', 'Сверяю документацию с примерами и контрактами.', 'Проверяю примеры OpenAPI 3.1 (AJV 2020-12) и связываю REST/SOAP кейсы со стендами .NET 8.'],
       plain: 'Документирую правила, по которым программы обмениваются данными.',
     },
     {
@@ -33,7 +33,7 @@ const PROJECTS = {
       illustration: 'territory-city',
       alt: 'Город из LEGO с соединёнными зданиями и дорогами',
       intro: 'Исследование программного комплекса и отдельного рабочего места: границы подсистем, структуры Oracle, SOAP-интерфейсы, локальное хранилище SQLite и сценарии работы с электронными досье.',
-      tasks: ['Исследую компоненты и границы подсистем.', 'Описываю структуру реляционных данных и справочников Oracle.', 'Анализирую SOAP-интерфейсы и потоки обмена.', 'Исследую локальное хранилище SQLite и сценарии работы клиентского приложения.', 'Разделяю факты, подтверждённые кодом, сведения из документации и открытые вопросы.'],
+      tasks: ['Исследую компоненты и границы подсистем.', 'Описываю структуру реляционных данных и справочников Oracle.', 'Реконструирую BAML-интерфейс модуля печати, матрицу SOAP Faults и шлюз обмена с ВБД.', 'Исследую локальное хранилище SQLite и сценарии работы клиентского приложения.', 'Разделяю факты, подтверждённые кодом, сведения из документации и открытые вопросы.'],
       plain: 'Восстанавливаю устройство системы по коду, данным и интерфейсам, не подменяя пробелы догадками.',
     },
     {
@@ -80,7 +80,7 @@ const PROJECTS = {
       illustration: 'api-exchange',
       alt: 'Клиент, SOAP-интерфейс и локальный тестовый стенд',
       intro: 'Объединённый кейс исследования SOAP-интерфейса и проверки клиентского взаимодействия с локальной заглушкой. Справочник описывает операции по доступному C#-прокси, а отдельный стенд позволяет проверять тестовые сценарии без обращения к рабочему сервису.',
-      tasks: ['Восстанавливаю структуру SOAP-операций по доступному клиентскому коду.', 'Описываю SOAP-запросы, ответы и границы подтверждённых сведений.', 'Использую локальную заглушку для проверки клиентских сценариев.', 'Разделяю подтверждённые тестами результаты и неподтверждённую совместимость с рабочим сервисом.'],
+      tasks: ['Восстанавливаю структуру SOAP-операций по доступному клиентскому коду.', 'Описываю SOAP-запросы, ответы и границы подтверждённых сведений.', 'Разрабатываю асинхронный C# (.NET 8) клиент (AES-256) и живой Python SOAP Mock (/api/mock) со сценариями обмена.', 'Разделяю подтверждённые тестами результаты и неподтверждённую совместимость с рабочим сервисом.'],
       plain: 'Изучаю SOAP-интерфейс и проверяю поведение клиента на локальном тестовом стенде.',
     },
     {
@@ -121,7 +121,7 @@ const PROJECTS = {
       illustration: 'api-exchange',
       alt: 'Two LEGO sets connected to exchange parts',
       intro: 'This project demonstrates how to document application interfaces: request and response structures, data-exchange rules, and integration scenarios.',
-      tasks: ['Structure API and integration documentation.', 'Review request and response schemas and parameters.', 'Compare documentation with examples and available contracts.', 'Identify ambiguities and missing details.'],
+      tasks: ['Structure API and integration documentation.', 'Review request and response schemas and parameters.', 'Compare documentation with examples and available contracts.', 'Validate OpenAPI 3.1 examples (AJV 2020-12) and link REST/SOAP case studies with .NET 8 stands.'],
       plain: 'I document the rules that allow applications to exchange data.',
     },
     {
@@ -145,7 +145,7 @@ const PROJECTS = {
       illustration: 'territory-city',
       alt: 'Connected LEGO city with buildings and roads',
       intro: 'An investigation of an enterprise software suite and a separate workstation: subsystem boundaries, Oracle structures, SOAP interfaces, local SQLite storage, and electronic dossier workflows.',
-      tasks: ['Map components and subsystem boundaries.', 'Document relational data structures and Oracle reference catalogs.', 'Analyze SOAP interfaces and data-exchange paths.', 'Investigate local SQLite storage and client application workflows.', 'Separate code-confirmed facts, documentation-only statements, and open questions.'],
+      tasks: ['Map components and subsystem boundaries.', 'Document relational data structures and Oracle reference catalogs.', 'Reconstruct print-module BAML resources, SOAP Fault matrices, and gateway exchange specs.', 'Investigate local SQLite storage and client application workflows.', 'Separate code-confirmed facts, documentation-only statements, and open questions.'],
       plain: 'I reconstruct system behavior from code, data, and interfaces without filling evidence gaps with assumptions.',
     },
     {
@@ -192,7 +192,7 @@ const PROJECTS = {
       illustration: 'api-exchange',
       alt: 'A client, SOAP interface, and local test stand',
       intro: 'A combined case covering SOAP interface investigation and client-side testing against a local mock. The reference documents operations reconstructed from the available C# proxy, while the stand supports test scenarios without calling the production service.',
-      tasks: ['Reconstruct SOAP operations from the available client code.', 'Document SOAP requests, responses, and evidence boundaries.', 'Use a local mock to test client interaction scenarios.', 'Separate test-confirmed results from unverified production compatibility.'],
+      tasks: ['Reconstruct SOAP operations from the available client code.', 'Document SOAP requests, responses, and evidence boundaries.', 'Build an async C# (.NET 8) client (AES-256) and live Python SOAP Mock (/api/mock) with exchange scenarios.', 'Separate test-confirmed results from unverified production compatibility.'],
       plain: 'I investigate a SOAP interface and test client behavior against a local mock stand.',
     },
     {
