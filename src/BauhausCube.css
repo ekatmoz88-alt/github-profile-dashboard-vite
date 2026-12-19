@@ -1,0 +1,4 @@
+.cube-wrap{margin:28px 0;padding:24px;background:var(--surface,#fff);border:1px solid var(--border,#e2e0d8);border-radius:16px}
+.cube-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;align-items:center}
+.cube-pill{background:var(--bg,#f8f7f3);border:1px solid var(--border,#e2e0d8);color:var(--text,#1e242b);padding:6px 12px;border-radius:20px;font-size:.8rem;font-weight:600;cursor:pointer}
+.cube-pill.act{background:var(--text,#1e242b);color:var(--bg,#fff)}

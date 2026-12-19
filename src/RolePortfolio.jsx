@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import PortfolioShowcase from './PortfolioShowcase';
+import BauhausCube from './BauhausCube';
 import { applyTheme, getStoredLanguage, getStoredTheme, saveLanguage } from './shared/preferences';
 
 const PAGE_COPY = {
@@ -18,6 +19,7 @@ function formatDate(value) {
 export default function RolePortfolio() {
   const [language, setLanguage] = useState(() => getStoredLanguage());
   const [theme, setTheme] = useState(() => getStoredTheme());
+  const [cubeMode, setCubeMode] = useState(false);
   const copy = PAGE_COPY[language];
   const [githubData, setGithubData] = useState(null);
 
@@ -58,7 +60,7 @@ export default function RolePortfolio() {
       <header className="topbar">
         <a className="brand" href={BASE}>PORTFOLIO <span>／ SYSTEMS ANALYSIS</span></a>
         <div className="topbar-right">
-          <a className="github-link" href={`${BASE}bauhaus-cube-dashboard.html`}>{language === "ru" ? "3D-куб ↗" : "3D Cube ↗"}</a>
+          <button type="button" className="theme-toggle" onClick={() => setCubeMode(!cubeMode)}>{cubeMode ? (language === "ru" ? "Сетка проектов" : "Grid view") : (language === "ru" ? "3D-куб" : "3D Cube")}</button>
           <button type="button" className="theme-toggle" onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{copy.theme}: {theme === "light" ? copy.light : copy.dark}</button>
           <a className="github-link" href={PROFILE_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
@@ -91,7 +93,8 @@ export default function RolePortfolio() {
 
         {/* The nine project cards and their methodology come first. */}
         <div className="portfolio-showcase">
-          <PortfolioShowcase language={language} />
+          {cubeMode && <BauhausCube language={language} />}
+        <PortfolioShowcase language={language} />
         </div>
 
         {/* GitHub repository list and language statistics stay below the portfolio showcase. */}
