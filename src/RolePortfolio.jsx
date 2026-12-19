@@ -93,8 +93,9 @@ export default function RolePortfolio() {
 
         {/* The nine project cards and their methodology come first. */}
         <div className="portfolio-showcase">
-          {cubeMode && <BauhausCube language={language} />}
-        <PortfolioShowcase language={language} />
+          {cubeMode
+            ? <BauhausCube language={language} />
+            : <PortfolioShowcase language={language} />}
         </div>
 
         {/* GitHub repository list and language statistics stay below the portfolio showcase. */}
