@@ -74,7 +74,7 @@ const PROJECTS = {
     {
       number: '07',
       title: 'Справочник SOAP API',
-      url: 'https://umms-soap-reference.vercel.app/',
+      url: 'https://umms-local-stand.vercel.app/',
       repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand',
       subtitle: 'SOAP-контракт и локальная проверка клиента',
       illustration: 'api-exchange',
@@ -186,7 +186,7 @@ const PROJECTS = {
     {
       number: '07',
       title: 'SOAP API Reference',
-      url: 'https://umms-soap-reference.vercel.app/',
+      url: 'https://umms-local-stand.vercel.app/',
       repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand',
       subtitle: 'SOAP contract analysis and local client testing',
       illustration: 'api-exchange',
