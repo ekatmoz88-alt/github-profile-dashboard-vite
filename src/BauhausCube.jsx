@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import "./BauhausCube.css";
 
 const L1 = [
@@ -31,6 +31,8 @@ export default function BauhausCube({ language = "ru" }) {
   const [cur, setCur] = useState(items[0]);
   const [rot, setRot] = useState({ x: -15, y: -25 });
   const drag = useRef(null);
+  const [spin, setSpin] = useState(false);
+  useEffect(() => { if (!spin) return; const id = setInterval(() => setRot(r => ({ x: -18 + Math.sin(Date.now()/900)*14, y: r.y + 1.4 })), 25); return () => clearInterval(id); }, [spin]);
   const switchLayer = (n) => { const next = n === 1 ? L1 : L2; setLayer(n); setCur(next[0]); setRot({ x: -15, y: -25 }); };
   const onDown = (x, y) => { drag.current = { x, y }; };
   const onMove = (x, y) => { if (!drag.current) return; setRot(r => ({ x: r.x - (y - drag.current.y) * 0.6, y: r.y + (x - drag.current.x) * 0.6 })); drag.current = { x, y }; };
@@ -40,10 +42,10 @@ export default function BauhausCube({ language = "ru" }) {
       <div className="cube-bar">
         <button type="button" className={`cube-pill ${layer === 1 ? "act" : ""}`} onClick={() => switchLayer(1)}>{language === "ru" ? "Слой 1 (04–09)" : "Layer 1 (04–09)"}</button>
         <button type="button" className={`cube-pill ${layer === 2 ? "act" : ""}`} onClick={() => switchLayer(2)}>{language === "ru" ? "Слой 2 (01–03+)" : "Layer 2 (01–03+)"}</button>
-        {items.map(p => <button key={p.id} type="button" className={`cube-pill ${cur.id === p.id ? "act" : ""}`} onClick={() => { setCur(p); setRot({ x: p.rx, y: p.ry }); }}>{p.id} · {p.t}</button>)}
+        {items.map(p => <button key={p.id} type="button" className={`cube-pill ${cur.id === p.id ? "act" : ""}`} onClick={() => { setSpin(false); setCur(p); setRot({ x: p.rx, y: p.ry }); }}>{p.id} · {p.t}</button>)}
       </div>
       <div className="cube-grid">
-        <div className="cube-stage"><div className="cube-box" style={{ transform: `rotateX(${rot.x}deg) rotateY(${rot.y}deg)` }} onMouseDown={e => onDown(e.clientX, e.clientY)} onTouchStart={e => onDown(e.touches[0].clientX, e.touches[0].clientY)}>{items.map(p => <div key={p.id} className={`cube-face ${p.f}`} onMouseEnter={() => setCur(p)} onClick={() => window.open(p.u, "_blank")}><div className="cube-cell" style={{ background: p.c1, color: "#fff" }}>{p.id}</div><div className="cube-cell" style={{ fontSize: ".62rem" }}>{p.t.split(" ")[0]}</div><div className="cube-cell" style={{ background: p.c2, color: "#fff" }}>↗</div><div className="cube-cell cube-main"><FaceArt id={p.id} /></div></div>)}</div></div>
+        <div className="cube-stage" onMouseEnter={() => setSpin(true)} onMouseLeave={() => setSpin(false)}><div className="cube-box" style={{ transform: `rotateX(${rot.x}deg) rotateY(${rot.y}deg)` }} onMouseDown={e => { setSpin(false); onDown(e.clientX, e.clientY); }} onTouchStart={e => onDown(e.touches[0].clientX, e.touches[0].clientY)}>{items.map(p => <div key={p.id} className={`cube-face ${p.f}`} onMouseEnter={() => setCur(p)} onClick={() => window.open(p.u, "_blank")}><div className="cube-cell" style={{ background: p.c1, color: "#fff" }}>{p.id}</div><div className="cube-cell" style={{ fontSize: ".62rem" }}>{p.t.split(" ")[0]}</div><div className="cube-cell" style={{ background: p.c2, color: "#fff" }}>↗</div><div className="cube-cell cube-main"><FaceArt id={p.id} /></div></div>)}</div></div>
         <div><div style={{ fontSize: ".75rem", fontWeight: 700, opacity: 0.65 }}>{cur.id} · BAUHAUS 3D</div><h3 style={{ margin: "6px 0", fontSize: "1.3rem" }}>{cur.t}</h3><div style={{ color: "#2b7de9", fontWeight: 600, marginBottom: 8 }}>{cur.s[language]}</div><p style={{ opacity: 0.8, lineHeight: 1.55, marginBottom: 16 }}>{cur.d[language]}</p><div style={{ display: "flex", gap: 10 }}><a className="github-link" href={cur.u} target="_blank" rel="noopener noreferrer">{language === "ru" ? "Открыть проект ↗" : "Open project ↗"}</a><a className="github-link" href={cur.g} target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
       </div>
     </section>
