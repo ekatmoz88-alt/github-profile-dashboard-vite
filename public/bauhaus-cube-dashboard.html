@@ -20,7 +20,7 @@ header{background:var(--card);border-bottom:1px solid var(--brd);padding:14px 24
 .btn-o{background:var(--card);color:var(--txt);border:1px solid var(--brd)}
 @media(max-width:860px){.main{grid-template-columns:1fr}}
 </style></head><body>
-<header><div><b>Bauhaus 3D Portfolio Cube</b></div><div><button class="pill act" id="bRu" onclick="setL('ru')">RU</button> <button class="pill" id="bEn" onclick="setL('en')">EN</button></div></header>
+<header><div style="display:flex;align-items:center;gap:12px"><a id="bBack" href="./" class="pill" style="text-decoration:none">← Дашборд</a><b>Bauhaus 3D Portfolio Cube</b></div><div><button class="pill act" id="bRu" onclick="setL('ru')">RU</button> <button class="pill" id="bEn" onclick="setL('en')">EN</button></div></header>
 <div class="nav" id="pills"></div>
 <div class="main" id="cView"><div class="stage"><div class="cube" id="cube"></div></div><div class="preview" id="prev"></div></div>
 <div class="detail" id="det"></div><script>
@@ -44,6 +44,6 @@ function go(id){cur=P.find(x=>x.id===id);rx=cur.rx;ry=cur.ry;upd();rP();document
 function rP(){document.getElementById("prev").innerHTML=`<div style="font-size:.75rem;color:var(--mut);font-weight:700">${cur.id}</div><h2 style="margin:6px 0">${cur.t}</h2><div style="color:var(--blue);font-weight:600;margin-bottom:8px">${cur.s[L]}</div><p style="color:var(--mut);line-height:1.5">${cur.d[L]}</p><button class="btn" onclick="det('${cur.id}')">${L==="ru"?"Открыть проект →":"Open →"}</button><a class="btn btn-o" href="${cur.g}" target="_blank">GitHub ↗</a>`}
 function det(id){const p=P.find(x=>x.id===id);document.getElementById("cView").style.display="none";const d=document.getElementById("det");d.style.display="block";d.innerHTML=`<button class="btn btn-o" onclick="cls()">← ${L==="ru"?"Назад":"Back"}</button><h2 style="margin:12px 0 4px">${p.id} · ${p.t}</h2><div style="color:var(--blue);font-weight:600;margin-bottom:12px">${p.s[L]}</div><div style="height:160px;background:var(--bg);border:1px solid var(--brd);border-radius:10px;padding:12px;margin-bottom:14px">${p.svg}</div><p style="line-height:1.6">${p.d[L]}</p><a class="btn" href="${p.u}" target="_blank">${L==="ru"?"Полная страница ↗":"Full page ↗"}</a><a class="btn btn-o" href="${p.g}" target="_blank">GitHub ↗</a>`}
 function cls(){document.getElementById("det").style.display="none";document.getElementById("cView").style.display="grid"}
-function setL(l){L=l;document.getElementById("bRu").classList.toggle("act",l==="ru");document.getElementById("bEn").classList.toggle("act",l==="en");rP()}
+function setL(l){L=l;document.getElementById("bRu").classList.toggle("act",l==="ru");document.getElementById("bEn").classList.toggle("act",l==="en");document.getElementById("bBack").textContent=l==="ru"?"← Дашборд":"← Dashboard";rP()}
 cb.onmousedown=e=>{dr=1;sx=e.clientX;sy=e.clientY;cb.style.transition="none"};window.onmousemove=e=>{if(!dr)return;ry+=(e.clientX-sx)*.6;rx-=(e.clientY-sy)*.6;sx=e.clientX;sy=e.clientY;upd()};window.onmouseup=()=>{dr=0;cb.style.transition="transform .6s"};init();
 </script></body></html>
