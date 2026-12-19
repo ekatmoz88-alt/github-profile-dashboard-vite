@@ -58,6 +58,7 @@ export default function RolePortfolio() {
       <header className="topbar">
         <a className="brand" href={BASE}>PORTFOLIO <span>／ SYSTEMS ANALYSIS</span></a>
         <div className="topbar-right">
+          <a className="github-link" href={`${BASE}bauhaus-cube-dashboard.html`}>{language === "ru" ? "3D-куб ↗" : "3D Cube ↗"}</a>
           <button type="button" className="theme-toggle" onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{copy.theme}: {theme === "light" ? copy.light : copy.dark}</button>
           <a className="github-link" href={PROFILE_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
