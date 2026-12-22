@@ -67,22 +67,61 @@ export default function RolePortfolio() {
       </header>
 
       <main className="dashboard">
-        <section className="hero profile-hero">
-          <div className="profile-identity">
-            <img className="profile-avatar" src="https://avatars.githubusercontent.com/u/334588904?v=4" alt="Kate Motsar" />
-            <div className="profile-copy">
-              <p className="eyebrow">{copy.eyebrow}</p>
-              <p className="profile-name">Kate Motsar</p>
-              <h1>{copy.title}</h1>
-              <p className="hero-subtitle">{copy.subtitle}</p>
-              <div className="profile-metrics">
-                <span>{copy.projects}</span>
-                <span>{copy.focus}</span>
-                <span>{copy.stack}</span>
+        <section className="hero profile-hero bauhaus-hero">
+          <div className="bauhaus-hero-copy">
+            <div className="bauhaus-identity">
+              <img className="profile-avatar" src="https://avatars.githubusercontent.com/u/334588904?v=4" alt="Kate Motsar" />
+              <div>
+                <p className="eyebrow">{copy.eyebrow}</p>
+                <p className="profile-name">Kate Motsar</p>
               </div>
             </div>
+            <h1 className="bauhaus-title">SYSTEMS ANALYST</h1>
+            <p className="bauhaus-subtitle">{copy.subtitle}</p>
+            <div className="bauhaus-career-path" aria-label="Technical Writing to Systems Analysis to AI Systems Verification">
+              <span>Technical Writing</span>
+              <span className="bauhaus-path-arrow" aria-hidden="true">→</span>
+              <span>Systems Analysis</span>
+              <span className="bauhaus-path-arrow" aria-hidden="true">→</span>
+              <strong>AI Systems Verification</strong>
+            </div>
+            <div className="profile-metrics">
+              <span>{copy.projects}</span>
+              <span>{copy.focus}</span>
+              <span>{copy.stack}</span>
+            </div>
           </div>
-          <div className="hero-controls">
+
+          <div className="bauhaus-hero-art" role="img" aria-label="A black geometric figure climbing yellow steps from Technical Writing through Systems Analysis to AI Systems Verification">
+            <svg className="bauhaus-staircase" viewBox="0 0 640 390" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="520" cy="72" r="48" fill="#F4C900" />
+              <path d="M22 350H620" stroke="#171717" strokeWidth="3" />
+              <path d="M36 318H222V250H402V174H604V350H36Z" fill="#F4C900" />
+              <path d="M222 250V350M402 174V350" stroke="#171717" strokeWidth="2" />
+              <path d="M54 318H222M222 250H402M402 174H604" stroke="#171717" strokeWidth="2" />
+              <g fill="#171717" fontFamily="Arial, sans-serif" fontWeight="700">
+                <text x="54" y="338" fontSize="13">TECHNICAL</text>
+                <text x="54" y="354" fontSize="13">WRITING</text>
+                <text x="244" y="282" fontSize="16">SYSTEMS</text>
+                <text x="244" y="302" fontSize="16">ANALYSIS</text>
+                <text x="424" y="211" fontSize="15">AI SYSTEMS</text>
+                <text x="424" y="231" fontSize="15">VERIFICATION</text>
+              </g>
+              <path d="M104 264C151 176 221 132 318 118" fill="none" stroke="#171717" strokeWidth="2.5" strokeDasharray="8 9" />
+              <g className="bauhaus-walker" fill="#171717" stroke="#171717" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="310" cy="91" r="17" stroke="none" />
+                <path d="M299 116L280 166L303 179L326 143L350 161L371 151" fill="none" strokeWidth="17" />
+                <path d="M291 164L270 218L291 225L316 181" fill="none" strokeWidth="19" />
+                <path d="M315 177L350 206L376 205" fill="none" strokeWidth="17" />
+                <path d="M270 218L248 253L232 253" fill="none" strokeWidth="16" />
+                <path d="M350 206L365 242L389 242" fill="none" strokeWidth="16" />
+              </g>
+              <path d="M28 34V104M28 104H98" fill="none" stroke="#171717" strokeWidth="2" opacity=".25" />
+              <path d="M575 282V350M575 282H620" fill="none" stroke="#171717" strokeWidth="2" opacity=".25" />
+            </svg>
+          </div>
+
+          <div className="hero-controls bauhaus-hero-controls">
             <div className="hero-language-switch" role="group" aria-label="Portfolio language">
               <button type="button" className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => setLanguage(saveLanguage('ru'))}>Русский</button>
               <button type="button" className={language === 'en' ? 'active' : ''} aria-pressed={language === 'en'} onClick={() => setLanguage(saveLanguage('en'))}>English</button>
