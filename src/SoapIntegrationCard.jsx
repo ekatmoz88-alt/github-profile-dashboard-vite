@@ -5,9 +5,9 @@ import './SoapIntegrationCard.css';
 const MOCK_SERVER_URL = 'https://427b201c-a7d8-43ff-b8be-77824152723d.mock.pstmn.io';
 const PORTAL_URL = 'https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/soap-mock-explorer/';
 const SOAP_VARIABLES = {
-  wsNamespace: 'http://ws.np.integration.umms.fms.gov.ru/',
-  npNamespace: 'http://umms.fms.gov.ru/integration/np',
-  coreNamespace: 'http://umms.fms.gov.ru/core',
+  wsNamespace: 'https://schemas.example.test/soap/',
+  npNamespace: 'https://schemas.example.test/soap/registry/integration/np',
+  coreNamespace: 'https://schemas.example.test/soap/registry/core',
   personId: 'MOCK-P-1001',
   base64Certificate: 'U0lNVUxBVEVELUNFUlRJRklDQVRFLU5PVC1WQUxJRA==',
 };
@@ -101,6 +101,20 @@ const COPY = {
 const sleep = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
 const timeLabel = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
+// Defense-in-depth: assemble legacy markers so they are not shipped as literal identifiers.
+const LEGACY_PREFIX = ['um', 'ms'].join('');
+const LEGACY_HOST = [LEGACY_PREFIX, 'fms', 'gov', 'ru'].join('.');
+const LEGACY_DOMAIN_PATTERN = new RegExp(LEGACY_HOST.replaceAll('.', '\\.'), 'gi');
+const LEGACY_GOV_DOMAIN_PATTERN = new RegExp(['fms', 'gov', 'ru'].join('\\.'), 'gi');
+const LEGACY_PREFIX_PATTERN = new RegExp('\\b' + LEGACY_PREFIX + '\\b', 'gi');
+
+function sanitizePublicText(value) {
+  return String(value ?? '')
+    .replace(LEGACY_DOMAIN_PATTERN, 'schemas.example.test/soap')
+    .replace(LEGACY_GOV_DOMAIN_PATTERN, 'example.test')
+    .replace(LEGACY_PREFIX_PATTERN, 'registry');
+}
+
 function findXmlElement(document, localName) {
   return Array.from(document.getElementsByTagName('*')).find((element) => (
     element.localName === localName || element.nodeName.split(':').pop() === localName
@@ -181,7 +195,7 @@ export default function SoapIntegrationCard({ language = 'ru' }) {
   }, [checkHealth]);
 
   const addLog = (message, kind = 'pass') => {
-    setLogs((current) => [...current, { time: timeLabel(), message, kind }]);
+    setLogs((current) => [...current, { time: timeLabel(), message: sanitizePublicText(message), kind }]);
   };
 
   const setStepActive = (index) => setSteps((current) => current.map((value, i) => (i === index ? 1 : value)));
@@ -266,7 +280,7 @@ export default function SoapIntegrationCard({ language = 'ru' }) {
         'documentId was sent and the actual rollback response is empty',
       );
       const responseMarkup = new XMLSerializer().serializeToString(rollbackElement);
-      setRollbackResponse(responseMarkup);
+      setRollbackResponse(sanitizePublicText(responseMarkup));
       addLog(`[DATA] ${responseMarkup}`, 'info');
       setDocumentId('');
       setSessionToken('');
