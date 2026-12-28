@@ -1,0 +1,98 @@
+/* Live SOAP integration card — inherits the dashboard's RU/EN and global theme. */
+.soap-live-card {
+  margin: 24px 0;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid #dfe5e8;
+  border-left: 4px solid #00a9a1;
+  border-radius: 12px;
+  color: #263238;
+  background: #fff;
+  box-shadow: 0 5px 22px rgba(32, 42, 53, .045);
+}
+.soap-live-head { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; }
+.soap-live-eyebrow { margin:0 0 7px; color:#008c86; font-size:10px; font-weight:850; letter-spacing:.13em; }
+.soap-live-head h3 { margin:0; color:#263238; font-size:clamp(20px,2.4vw,27px); line-height:1.2; }
+.soap-live-subtitle { margin:4px 0 0; color:#52636d; font-size:13px; font-weight:750; }
+.soap-live-description { max-width:760px; margin:9px 0 0; color:#66747c; font-size:12px; line-height:1.55; }
+.soap-live-number { display:grid; place-items:center; flex:0 0 48px; width:48px; height:48px; border:1px solid #cce8e5; border-radius:8px; color:#007e78; background:#e9f7f5; font-size:19px; font-weight:900; }
+.soap-health-row { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:14px; margin:19px 0; padding:13px 14px; border:1px solid #e3e9eb; border-radius:8px; background:#f7fafb; }
+.soap-health-state { display:flex; align-items:center; flex-wrap:wrap; gap:8px; min-width:0; font-size:11px; }
+.soap-health-state small { flex-basis:100%; margin-left:17px; color:#74828a; font-size:10px; }
+.soap-health-dot { width:9px; height:9px; flex:0 0 9px; border-radius:50%; background:#9aa5ab; }
+.soap-health-state.is-checking .soap-health-dot { background:#d49b27; animation:soap-pulse 1s infinite; }
+.soap-health-state.is-online .soap-health-dot { background:#159b68; box-shadow:0 0 0 4px #159b681a; animation:soap-pulse 1.8s infinite; }
+.soap-health-state.is-offline .soap-health-dot { background:#c84b4b; }
+.soap-health-state.is-online strong { color:#14794f; }
+.soap-health-state.is-offline strong { color:#b23c3c; }
+.soap-health-meta { display:grid; gap:3px; color:#687780; font-size:10px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.soap-button { display:inline-flex; justify-content:center; align-items:center; min-height:36px; padding:8px 12px; border:1px solid #cbd6da; border-radius:6px; color:#34454e; background:#fff; font:inherit; font-size:11px; font-weight:700; line-height:1.3; text-decoration:none; cursor:pointer; transition:transform .15s ease, border-color .15s ease, background .15s ease; }
+.soap-button:hover:not(:disabled) { transform:translateY(-1px); border-color:#008c86; }
+.soap-button:focus-visible { outline:3px solid #80cbc4; outline-offset:2px; }
+.soap-button:disabled { opacity:.55; cursor:wait; }
+.soap-button-primary { border-color:#007f79; color:#fff; background:#007f79; }
+.soap-button-primary:hover:not(:disabled) { border-color:#006c67; background:#006c67; }
+.soap-flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
+.soap-flow-node { position:relative; display:flex; min-width:0; min-height:115px; flex-direction:column; gap:7px; padding:13px 12px; border:1px solid #dfe6e9; border-radius:8px; background:#fbfcfc; transition:border-color .18s ease, background .18s ease, box-shadow .18s ease; }
+.soap-node-index { color:#8a999f; font:800 10px ui-monospace,monospace; }
+.soap-flow-node strong { color:#263238; font-size:11px; overflow-wrap:anywhere; }
+.soap-flow-node small { color:#718087; font-size:10px; line-height:1.45; }
+.soap-node-state { position:absolute; top:10px; right:11px; color:#aab4b8; font-size:14px; font-weight:900; }
+.soap-flow-node.is-active { border-color:#d5a12f; background:#fff9e9; box-shadow:0 0 0 2px #d5a12f20; }
+.soap-flow-node.is-active .soap-node-state { color:#c28a12; animation:soap-pulse .8s infinite; }
+.soap-flow-node.is-complete { border-color:#9bd5bb; background:#f0faf5; }
+.soap-flow-node.is-complete .soap-node-state { color:#148653; }
+.soap-run-actions { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+.soap-runtime-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin:13px 0; }
+.soap-runtime-grid > div { display:grid; gap:5px; min-width:0; padding:9px 11px; border:1px solid #e3e9eb; border-radius:7px; background:#f8fafb; }
+.soap-runtime-grid span,.soap-response span { color:#78858b; font-size:9px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+.soap-runtime-grid code { overflow-wrap:anywhere; color:#36515b; font-size:10px; }
+.soap-console { overflow:hidden; border:1px solid #34454e; border-radius:8px; background:#1e2930; }
+.soap-console-title { display:flex; justify-content:space-between; padding:8px 11px; border-bottom:1px solid #394951; color:#dce7e9; font-size:10px; font-weight:800; }
+.soap-console-title span:last-child { color:#91a5a9; font:9px ui-monospace,monospace; }
+.soap-console-body { min-height:66px; max-height:155px; overflow:auto; padding:8px 11px; }
+.soap-console-body p { margin:0; padding:3px 0; color:#a9bdc1; font:10px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace; overflow-wrap:anywhere; }
+.soap-console-body time { color:#738d92; }
+.soap-console-body .soap-log-pass { color:#83d9ae; }
+.soap-console-body .soap-log-info { color:#9dc8ee; }
+.soap-console-body .soap-log-summary { margin-top:5px; color:#e4ed75; font-weight:900; }
+.soap-console-body .soap-log-muted { color:#a9bdc1; font-family:inherit; }
+.soap-response { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-top:11px; padding:10px 12px; border:1px solid #b9dfcd; border-radius:7px; background:#f0faf5; }
+.soap-response code { color:#176b50; font-size:11px; overflow-wrap:anywhere; }
+.soap-live-disclaimer { margin:13px 0 0; color:#79858b; font-size:10px; line-height:1.5; }
+@keyframes soap-pulse { 0%,100% { opacity:1; } 50% { opacity:.48; } }
+@media (max-width:760px) {
+  .soap-health-row { grid-template-columns:1fr auto; }
+  .soap-health-meta { grid-column:1; grid-row:2; }
+  .soap-health-row > .soap-button { grid-column:2; grid-row:1 / span 2; }
+  .soap-flow { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:460px) {
+  .soap-live-head { gap:10px; }
+  .soap-live-number { flex-basis:40px; width:40px; height:40px; }
+  .soap-health-row { grid-template-columns:1fr; }
+  .soap-health-row > .soap-button { grid-column:1; grid-row:auto; justify-self:start; }
+  .soap-runtime-grid { grid-template-columns:1fr; }
+  .soap-flow { grid-template-columns:1fr; }
+  .soap-flow-node { min-height:88px; }
+}
+:root[data-theme="dark"] .soap-live-card { border-color:#514a37; border-left-color:#00c7bb; color:#f3eee2; background:#292720; box-shadow:0 5px 22px #0003; }
+:root[data-theme="dark"] .soap-live-head h3,
+:root[data-theme="dark"] .soap-flow-node strong { color:#f3eee2; }
+:root[data-theme="dark"] .soap-live-subtitle { color:#d0c8b9; }
+:root[data-theme="dark"] .soap-live-description,
+:root[data-theme="dark"] .soap-health-meta,
+:root[data-theme="dark"] .soap-live-disclaimer { color:#b6ad9e; }
+:root[data-theme="dark"] .soap-live-number { border-color:#51665e; color:#a8f0df; background:#263c35; }
+:root[data-theme="dark"] .soap-health-row,
+:root[data-theme="dark"] .soap-flow-node,
+:root[data-theme="dark"] .soap-runtime-grid > div { border-color:#514a37; background:#24231f; }
+:root[data-theme="dark"] .soap-flow-node small { color:#b6ad9e; }
+:root[data-theme="dark"] .soap-flow-node.is-active { border-color:#c49a36; background:#3a321d; }
+:root[data-theme="dark"] .soap-flow-node.is-complete { border-color:#39775c; background:#20352c; }
+:root[data-theme="dark"] .soap-runtime-grid code { color:#e7dcbf; }
+:root[data-theme="dark"] .soap-button-secondary,
+:root[data-theme="dark"] .soap-button-link { border-color:#62583e; color:#f1dfaa; background:#302d24; }
+:root[data-theme="dark"] .soap-response { border-color:#39775c; background:#20352c; }
+:root[data-theme="dark"] .soap-response code { color:#a5e5c4; }
+.soap-console-body .soap-log-fail { color:#ff9b9b; }
+:root[data-theme="dark"] .soap-console-body .soap-log-fail { color:#ffaaaa; }

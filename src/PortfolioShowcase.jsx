@@ -1,5 +1,6 @@
 import './PortfolioShowcase.css';
 import PROJECTS from './data/portfolioProjects.js';
+import SoapIntegrationCard from './SoapIntegrationCard.jsx';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -296,23 +297,6 @@ export default function PortfolioShowcase({ language = 'ru' }) {
                   <rect x="327" y="195" width="208" height="95" rx="8" fill="#7b1fa2"/><text x="431" y="245" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">OLAP CUBE_1111</text>
                   <text x="320" y="34" textAnchor="middle" fill="#3e2723" fontSize="12" fontWeight="900">ORACLE GLOBAL11 · DATA CATALOG</text>
                 </svg>
-              ) : project.illustration === 'territory-city' ? (
-                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
-                  <rect width="640" height="360" fill="#e2f1e9"/>
-                  <rect x="0" y="255" width="640" height="105" fill="#78909c"/>
-                  <path d="M250 175 L390 175" stroke="#37474f" strokeWidth="8" strokeDasharray="8 6"/>
-                  <g transform="translate(65 80)" stroke="#1b4332" strokeWidth="2">
-                    <rect x="0" y="24" width="185" height="155" rx="10" fill="#2d6a4f"/>
-                    <text x="92" y="95" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">DOCUMENT SYSTEM</text>
-                    <text x="92" y="120" textAnchor="middle" fill="#d8f3dc" stroke="none" fontSize="11" fontWeight="800">ORACLE · SOAP · SQLITE</text>
-                  </g>
-                  <g transform="translate(390 105)" stroke="#1a237e" strokeWidth="2">
-                    <rect x="0" y="24" width="185" height="130" rx="10" fill="#283593"/>
-                    <text x="92" y="88" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">CLIENT WORKSTATION</text>
-                    <text x="92" y="112" textAnchor="middle" fill="#c5cae9" stroke="none" fontSize="11" fontWeight="800">WPF · SQLITE · MRZ</text>
-                  </g>
-                  <text x="320" y="34" textAnchor="middle" fill="#1b4332" fontSize="12" fontWeight="900">ENTERPRISE CONTOUR &amp; WORKSTATION</text>
-                </svg>
               ) : project.illustration === 'architecture-models' ? (
                 <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
                   <rect width="640" height="360" fill="#eceef2"/>
@@ -357,13 +341,15 @@ export default function PortfolioShowcase({ language = 'ru' }) {
         ))}
       </div>
 
+      <SoapIntegrationCard language={language} />
+
       <p className="lego-intro lego-intro-after-grid">{copy.note}</p>
 
       <a className="lego-audit-card" href={`${BASE}portfolio-audit.html`}>
         <span className="lego-audit-mark" aria-hidden="true">⌘</span>
         <span className="lego-audit-copy">
-          <strong>{language === 'ru' ? 'Репозиторий GitHub : Аудит структуры GitHub' : 'GitHub repository audit'}</strong>
-          <span>{language === 'ru' ? 'Карта основных репозиториев, объединённых проектов и сохранённых границ.' : 'A map of canonical repositories, consolidated projects, and preserved boundaries.'}</span>
+          <strong>{language === 'ru' ? 'Избранные публичные проекты' : 'Selected public projects'}</strong>
+          <span>{language === 'ru' ? 'Подборка публичных проектов с кратким описанием и ссылками на исходники.' : 'A curated list of public projects with short descriptions and source links.'}</span>
         </span>
         <span className="lego-audit-arrow" aria-hidden="true">↗</span>
       </a>
