@@ -509,11 +509,6 @@ h1, h2 { font-family: inherit; }
 .bauhaus-path-arrow { color: #8b6f00; font-size: 15px; }
 .bauhaus-hero-art { min-width: 0; align-self: stretch; display: flex; align-items: center; }
 .bauhaus-staircase { display: block; width: 100%; max-height: 350px; overflow: visible; }
-.bauhaus-walker { transform-box: fill-box; transform-origin: center; animation: bauhaus-climb 1.8s ease-in-out infinite alternate; }
-@keyframes bauhaus-climb {
-  from { transform: translate(-3px, 3px); }
-  to { transform: translate(9px, -7px); }
-}
 .bauhaus-hero-controls { align-self: start; padding-top: 4px; }
 .bauhaus-hero .hero-language-switch { border-color: #171717; border-radius: 0; background: transparent; }
 .bauhaus-hero .hero-language-switch button { border-radius: 0; color: #171717; }
