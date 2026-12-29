@@ -480,6 +480,7 @@ h1, h2 { font-family: inherit; }
 /* Bauhaus career-path Hero: flat geometry, warm paper, yellow steps and a walking pictogram. */
 .profile-hero.bauhaus-hero {
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, .92fr) minmax(360px, 1.08fr) auto;
   align-items: center;
@@ -489,6 +490,17 @@ h1, h2 { font-family: inherit; }
   padding: 28px 0 30px;
   border-bottom: 2px solid #171717;
   color: #171717;
+}
+.profile-hero.bauhaus-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: calc((100vw - 100%) / -2);
+  width: 100vw;
+  height: 350px;
+  transform: translateY(-50%);
+  background: #F4C900;
 }
 .bauhaus-hero-copy { min-width: 0; position: relative; z-index: 1; }
 .bauhaus-identity { display: flex; align-items: center; gap: 13px; margin-bottom: 24px; }
@@ -525,6 +537,7 @@ h1, h2 { font-family: inherit; }
   .bauhaus-identity { margin-bottom: 18px; }
   .bauhaus-title { font-size: clamp(38px, 11vw, 58px); }
   .bauhaus-hero-art { min-height: 220px; }
+  .profile-hero.bauhaus-hero::before { height: 270px; }
   .bauhaus-staircase { max-height: 270px; }
   .bauhaus-hero-controls { grid-column: auto; justify-content: space-between; }
 }
