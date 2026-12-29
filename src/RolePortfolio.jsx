@@ -92,7 +92,7 @@ export default function RolePortfolio() {
             </div>
           </div>
 
-          <div className="bauhaus-hero-art" role="img" aria-label="A black geometric figure climbing yellow steps from Technical Writing through Systems Analysis to AI Systems Verification">
+          <div className="bauhaus-hero-art" role="img" aria-label="Yellow geometric staircase representing the path from Technical Writing through Systems Analysis to AI Systems Verification">
             <svg className="bauhaus-staircase" viewBox="0 0 640 390" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <circle cx="520" cy="72" r="48" fill="#F4C900" />
               <path d="M22 350H620" stroke="#171717" strokeWidth="3" />
@@ -108,14 +108,6 @@ export default function RolePortfolio() {
                 <text x="424" y="231" fontSize="15">VERIFICATION</text>
               </g>
               <path d="M104 264C151 176 221 132 318 118" fill="none" stroke="#171717" strokeWidth="2.5" strokeDasharray="8 9" />
-              <g className="bauhaus-walker" fill="#171717" stroke="#171717" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="310" cy="91" r="17" stroke="none" />
-                <path d="M299 116L280 166L303 179L326 143L350 161L371 151" fill="none" strokeWidth="17" />
-                <path d="M291 164L270 218L291 225L316 181" fill="none" strokeWidth="19" />
-                <path d="M315 177L350 206L376 205" fill="none" strokeWidth="17" />
-                <path d="M270 218L248 253L232 253" fill="none" strokeWidth="16" />
-                <path d="M350 206L365 242L389 242" fill="none" strokeWidth="16" />
-              </g>
               <path d="M28 34V104M28 104H98" fill="none" stroke="#171717" strokeWidth="2" opacity=".25" />
               <path d="M575 282V350M575 282H620" fill="none" stroke="#171717" strokeWidth="2" opacity=".25" />
             </svg>
