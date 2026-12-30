@@ -9,10 +9,10 @@ const COPY = {
   ru: {
     eyebrow: 'СИСТЕМНЫЙ АНАЛИЗ · АРХИТЕКТУРА · ДАННЫЕ · ИНТЕГРАЦИИ',
     title: 'Реализованные проекты и исследования',
-    intro: 'Девять проектов по системному анализу, архитектуре, данным, API и интеграциям.',
-    section: '9 проектов — системный анализ, архитектура и интеграции',
+    intro: 'Витрина разделена на два типа материалов: техническая документация и работающие сервисы или инструменты.',
+    section: 'Документация отдельно · сервисы отдельно',
 
-    note: 'Девять проектов показывают работу с архитектурой, данными, интерфейсами и интеграциями. Техническая документация помогает фиксировать результаты исследования; ИИ используется как вспомогательный инструмент, а не как отдельная специализация.',
+    note: 'Документы описывают контракты, архитектуру и результаты исследований. Сервисы и инструменты вынесены отдельно. Внешние платформы отмечены как интеграции, а не как собственная разработка.',
     tasks: 'Что я делаю в проекте',
     plain: 'Простыми словами',
     closingTitle: 'Как я исследую программные системы',
@@ -21,10 +21,10 @@ const COPY = {
   en: {
     eyebrow: 'SYSTEMS ANALYSIS · ARCHITECTURE · DATA · INTEGRATIONS',
     title: 'Selected projects and investigations',
-    intro: 'Nine projects covering systems analysis, architecture, data, APIs, and integrations.',
-    section: '9 projects — systems analysis, architecture, and integrations',
+    intro: 'The portfolio separates two kinds of work: technical documentation and working services or tools.',
+    section: 'Documentation separated from services',
 
-    note: 'The nine projects demonstrate work with architecture, data, interfaces, and integrations. Technical writing documents the investigation; AI is a supporting tool, not the primary specialization.',
+    note: 'Documentation covers contracts, architecture, and research findings. Services and tools are listed separately. External platforms are identified as integrations, not as original software.',
     tasks: 'What I do in each project',
     plain: 'In simple terms',
     closingTitle: 'How I investigate software systems',
@@ -33,12 +33,7 @@ const COPY = {
 };
 
 function categoryForProject(project) {
-  const categories = {
-    '01': 'api', '02': 'data', '03': 'ai', '04': 'architecture',
-    '05': 'architecture', '06': 'architecture', '07': 'api',
-    '08': 'ai', '09': 'data',
-  };
-  return categories[project.number] || 'other';
+  return project.kind === 'service' ? 'services' : 'docs';
 }
 
 const FILTERS = {
