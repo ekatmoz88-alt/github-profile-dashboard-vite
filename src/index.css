@@ -591,3 +591,161 @@ h1, h2 { font-family: inherit; }
   .topbar { padding-right: 14px; padding-left: 14px; }
   .topbar-right { gap: 6px; }
 }
+
+/* Calm blue interaction layer and compact Bauhaus cube on the landing hero. */
+.profile-hero.bauhaus-hero {
+  grid-template-columns: minmax(0, 1.45fr) minmax(180px, .55fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 48px);
+  min-height: 0;
+  padding: 28px 0 30px;
+  border-bottom: 1px solid #dce8ee;
+}
+.profile-hero.bauhaus-hero::before {
+  top: 50%;
+  left: -24px;
+  width: min(74%, 760px);
+  height: 72%;
+  border-radius: 0 28px 28px 0;
+  background: linear-gradient(110deg, #f1f8fb 0%, #e5f2f8 100%);
+}
+.bauhaus-identity { margin-bottom: 18px; }
+.bauhaus-identity .profile-avatar { border: 2px solid #fff; box-shadow: 0 5px 16px #7899aa24; }
+.bauhaus-identity .eyebrow { color: #527386; }
+.bauhaus-title { font-size: clamp(38px, 5vw, 62px); letter-spacing: -.055em; }
+.bauhaus-subtitle { max-width: 650px; color: #536b78; font-size: 14px; }
+.bauhaus-career-path { gap: 8px; color: #527080; font-size: 11px; font-weight: 650; }
+.bauhaus-career-path strong,
+.bauhaus-career-path span:not(.bauhaus-path-arrow) {
+  padding: 5px 0;
+  color: #527080;
+  background: transparent;
+}
+.bauhaus-path-arrow { color: #8eb6c8; }
+.bauhaus-hero-art {
+  min-height: 0;
+  justify-content: center;
+  align-items: center;
+}
+.hero-cube-card {
+  display: flex;
+  width: min(100%, 230px);
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 14px 16px;
+  border: 1px solid #e0edf3;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff 0%, #f2f8fb 100%);
+  box-shadow: 0 12px 30px #9bb9c92b, 0 3px 8px #9bb9c91c;
+}
+.hero-cube {
+  display: block;
+  width: min(100%, 170px);
+  height: auto;
+  filter: drop-shadow(0 10px 8px #7899aa22);
+}
+.hero-cube-card p {
+  margin: 0 0 10px;
+  color: #668393;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.cube-launch,
+.theme-toggle,
+.github-link,
+.hero-language-switch button,
+.lego-project-link,
+.footer-links a {
+  border: 1px solid #cfe4ee;
+  border-radius: 10px;
+  color: #365b70;
+  background: linear-gradient(180deg, #f5fbfe 0%, #e6f3f9 100%);
+  box-shadow: 0 5px 12px #9abaca30, 0 1px 2px #789aaa1c;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+}
+.cube-launch {
+  min-height: 38px;
+  padding: 9px 13px;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.cube-launch:hover,
+.theme-toggle:hover,
+.github-link:hover,
+.hero-language-switch button:hover,
+.lego-project-link:hover,
+.footer-links a:hover {
+  transform: translateY(-2px);
+  border-color: #a9d0e0;
+  color: #254c62;
+  background: linear-gradient(180deg, #ffffff 0%, #e3f2f9 100%);
+  box-shadow: 0 8px 17px #8eafc32f, 0 2px 4px #789aaa20;
+}
+.theme-toggle { padding: 8px 12px; cursor: pointer; font-size: 11px; font-weight: 700; }
+.github-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 8px 13px; font-weight: 700; }
+.hero-language-switch { padding: 3px; border: 1px solid #d8e8ef; border-radius: 12px; background: #f5fafc; }
+.hero-language-switch button { min-height: 32px; padding: 7px 10px; cursor: pointer; }
+.hero-language-switch button.active { color: #fff; border-color: #6d9db3; background: #6d9db3; box-shadow: 0 4px 10px #6d9db344; }
+.bauhaus-hero .github-link { border-color: #cfe4ee; color: #365b70; background: linear-gradient(180deg, #f5fbfe 0%, #e6f3f9 100%); }
+.bauhaus-hero .github-link:hover { border-color: #a9d0e0; color: #254c62; background: #fff; }
+.portfolio-showcase .lego-project-link {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 12px;
+}
+.portfolio-showcase .lego-project-link + .lego-project-link { margin-left: 8px; }
+.portfolio-showcase .lego-project-link:hover { text-decoration: none; }
+:root[data-theme="dark"] .hero-cube-card { border-color: #435666; background: linear-gradient(145deg, #273744, #1d2b37); }
+:root[data-theme="dark"] .hero-cube-card p { color: #b7d2df; }
+:root[data-theme="dark"] .cube-launch,
+:root[data-theme="dark"] .theme-toggle,
+:root[data-theme="dark"] .github-link,
+:root[data-theme="dark"] .hero-language-switch button,
+:root[data-theme="dark"] .portfolio-showcase .lego-project-link {
+  border-color: #506f81;
+  color: #d7edf7;
+  background: linear-gradient(180deg, #304b5c, #263d4c);
+  box-shadow: 0 5px 12px #0003;
+}
+:root[data-theme="dark"] .hero-language-switch button.active { background: #557f96; color: #fff; }
+@media (max-width: 720px) {
+  .profile-hero.bauhaus-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-top: 20px;
+  }
+  .profile-hero.bauhaus-hero::before { left: -14px; width: calc(100% + 14px); height: 58%; }
+  .bauhaus-hero-art { min-height: 0; justify-content: flex-start; }
+  .hero-cube-card { width: min(100%, 190px); padding: 10px 12px 13px; }
+  .hero-cube { width: 130px; }
+  .hero-controls.bauhaus-hero-controls { width: 100%; }
+}
+@media (max-width: 420px) {
+  .bauhaus-title { font-size: clamp(34px, 10vw, 44px); }
+  .bauhaus-career-path { gap: 5px; font-size: 10px; }
+  .hero-cube-card { width: 168px; }
+  .hero-cube { width: 112px; }
+  .cube-launch { width: 100%; }
+}
+@keyframes hero-cube-drift {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+.hero-cube { animation: hero-cube-drift 7s ease-in-out infinite; }
+.hero-controls.bauhaus-hero-controls {
+  grid-column: 1 / -1;
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cube { animation: none; }
+}

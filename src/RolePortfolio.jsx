@@ -60,8 +60,7 @@ export default function RolePortfolio() {
       <header className="topbar">
         <a className="brand" href={BASE}>PORTFOLIO <span>／ SYSTEMS ANALYSIS</span></a>
         <div className="topbar-right">
-          <button type="button" className="theme-toggle" onClick={() => setCubeMode(!cubeMode)}>{cubeMode ? (language === "ru" ? "Сетка проектов" : "Grid view") : (language === "ru" ? "3D-куб" : "3D Cube")}</button>
-          <button type="button" className="theme-toggle" onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{copy.theme}: {theme === "light" ? copy.light : copy.dark}</button>
+          <button type="button" className="theme-toggle" aria-pressed={theme === "dark"} onClick={() => setTheme((current) => current === "light" ? "dark" : "light")}>{copy.theme}: {theme === "light" ? copy.light : copy.dark}</button>
           <a className="github-link" href={PROFILE_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
       </header>
@@ -83,7 +82,7 @@ export default function RolePortfolio() {
               <span className="bauhaus-path-arrow" aria-hidden="true">→</span>
               <span>Systems Analysis</span>
               <span className="bauhaus-path-arrow" aria-hidden="true">→</span>
-              <strong>AI Systems Verification</strong>
+              <span>AI Systems Verification</span>
             </div>
             <div className="profile-metrics">
               <span>{copy.projects}</span>
@@ -92,25 +91,25 @@ export default function RolePortfolio() {
             </div>
           </div>
 
-          <div className="bauhaus-hero-art" role="img" aria-label="Yellow geometric staircase representing the path from Technical Writing through Systems Analysis to AI Systems Verification">
-            <svg className="bauhaus-staircase" viewBox="0 0 640 390" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="520" cy="72" r="48" fill="#F4C900" />
-              <path d="M22 350H620" stroke="#171717" strokeWidth="3" />
-              <path d="M36 318H222V250H402V174H604V350H36Z" fill="#F4C900" />
-              <path d="M222 250V350M402 174V350" stroke="#171717" strokeWidth="2" />
-              <path d="M54 318H222M222 250H402M402 174H604" stroke="#171717" strokeWidth="2" />
-              <g fill="#171717" fontFamily="Arial, sans-serif" fontWeight="700">
-                <text x="54" y="338" fontSize="13">TECHNICAL</text>
-                <text x="54" y="354" fontSize="13">WRITING</text>
-                <text x="244" y="282" fontSize="16">SYSTEMS</text>
-                <text x="244" y="302" fontSize="16">ANALYSIS</text>
-                <text x="424" y="211" fontSize="15">AI SYSTEMS</text>
-                <text x="424" y="231" fontSize="15">VERIFICATION</text>
-              </g>
-              <path d="M104 264C151 176 221 132 318 118" fill="none" stroke="#171717" strokeWidth="2.5" strokeDasharray="8 9" />
-              <path d="M28 34V104M28 104H98" fill="none" stroke="#171717" strokeWidth="2" opacity=".25" />
-              <path d="M575 282V350M575 282H620" fill="none" stroke="#171717" strokeWidth="2" opacity=".25" />
-            </svg>
+          <div className="bauhaus-hero-art">
+            <div className="hero-cube-card">
+              <svg className="hero-cube" viewBox="0 0 240 220" role="img" aria-labelledby="hero-cube-title">
+                <title id="hero-cube-title">{language === 'ru' ? 'Куб проектов в стиле Баухаус' : 'Bauhaus project cube'}</title>
+                <path d="M120 18 211 68 120 119 29 68Z" fill="#eaf5fa" stroke="#718d9b" strokeWidth="2"/>
+                <path d="M29 68 120 119V205L29 153Z" fill="#c6e4f0" stroke="#718d9b" strokeWidth="2"/>
+                <path d="M211 68 120 119V205L211 153Z" fill="#dceef5" stroke="#718d9b" strokeWidth="2"/>
+                <path d="m120 18 0 101M29 68l91 51 91-51" fill="none" stroke="#718d9b" strokeWidth="1.5" opacity=".8"/>
+                <path d="m67 47 53 29 53-29" fill="none" stroke="#e28a72" strokeWidth="8" strokeLinecap="round"/>
+                <path d="M55 111 101 137v38l-46-26Z" fill="#f2c56b" opacity=".95"/>
+                <path d="M139 137 185 111v38l-46 26Z" fill="#7fb5c9" opacity=".95"/>
+                <circle cx="120" cy="68" r="13" fill="#e28a72" stroke="#fff" strokeWidth="3"/>
+                <path d="m120 119 0 86" stroke="#718d9b" strokeWidth="1.5" opacity=".6"/>
+              </svg>
+              <p>{language === 'ru' ? '12 проектов · одна карта' : '12 projects · one map'}</p>
+              <button type="button" className="cube-launch" aria-pressed={cubeMode} onClick={() => setCubeMode((current) => !current)}>
+                {cubeMode ? (language === 'ru' ? 'Вернуться к карточкам' : 'Back to project cards') : (language === 'ru' ? 'Исследовать 3D-куб ↗' : 'Explore the 3D cube ↗')}
+              </button>
+            </div>
           </div>
 
           <div className="hero-controls bauhaus-hero-controls">
