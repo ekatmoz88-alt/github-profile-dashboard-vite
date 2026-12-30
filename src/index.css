@@ -749,3 +749,91 @@ h1, h2 { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .hero-cube { animation: none; }
 }
+
+
+/* Chroma-inspired shell: warm paper, editorial typography, quiet controls. */
+:root {
+  --ink: #24202a;
+  --muted: #716a78;
+  --line: #e8e4eb;
+  --accent: #76638e;
+  --surface: #fff;
+  background: #faf9f7;
+  color: #24202a;
+}
+body { background:#faf9f7; color:#24202a; }
+.topbar {
+  background:#faf9f7;
+  border-bottom:1px solid #e8e4eb;
+}
+.brand { color:#24202a; }
+.brand span { color:#91889a; font-size:11px; font-weight:650; letter-spacing:.08em; }
+.topbar-right { color:#746d7c; }
+.profile-hero.bauhaus-hero { border-bottom-color:#e8e4eb; }
+.profile-hero.bauhaus-hero::before {
+  background:linear-gradient(112deg,#f1edf7 0%,#f7f3f8 58%,rgba(247,243,248,0) 100%);
+}
+.bauhaus-identity .eyebrow { color:#806d96; }
+.bauhaus-subtitle { color:#686071; }
+.bauhaus-career-path,
+.bauhaus-career-path strong,
+.bauhaus-career-path span:not(.bauhaus-path-arrow) { color:#71647f; }
+.bauhaus-path-arrow { color:#b6a7c7; }
+.hero-cube-card {
+  width:min(100%,174px);
+  padding:10px 12px 12px;
+  border-color:#e6e0ed;
+  border-radius:17px;
+  background:linear-gradient(145deg,#fff 0%,#f4f0f8 100%);
+  box-shadow:0 12px 30px rgba(72,57,91,.08),0 3px 8px rgba(72,57,91,.04);
+}
+.hero-cube { width:min(100%,126px); }
+.hero-cube-card p { color:#82738f; }
+.cube-launch,
+.theme-toggle,
+.github-link,
+.hero-language-switch button {
+  border-color:#e3dce9;
+  color:#51445f;
+  background:linear-gradient(180deg,#fff 0%,#f4f0f7 100%);
+  box-shadow:0 4px 11px rgba(64,49,82,.07);
+}
+.cube-launch:hover,
+.theme-toggle:hover,
+.github-link:hover,
+.hero-language-switch button:hover {
+  border-color:#c8bad8;
+  color:#3e304e;
+  background:#fff;
+  box-shadow:0 7px 16px rgba(64,49,82,.1);
+}
+.hero-language-switch { border-color:#e5dfeb; background:#f6f3f8; }
+.hero-language-switch button.active { border-color:#76638e; background:#76638e; }
+.footer { border-top-color:#e8e4eb; color:#817989; }
+:root[data-theme="dark"] body { background:#17151c; color:#f3edf8; }
+:root[data-theme="dark"] .topbar { background:#1d1a23; border-bottom-color:#393342; }
+:root[data-theme="dark"] .brand { color:#f4eff9; }
+:root[data-theme="dark"] .brand span,
+:root[data-theme="dark"] .topbar-right { color:#bdb2c9; }
+:root[data-theme="dark"] .profile-hero.bauhaus-hero { border-bottom-color:#393342; }
+:root[data-theme="dark"] .profile-hero.bauhaus-hero::before { background:linear-gradient(112deg,#282332 0%,#211e29 58%,rgba(33,30,41,0) 100%); }
+:root[data-theme="dark"] .bauhaus-subtitle,
+:root[data-theme="dark"] .bauhaus-career-path,
+:root[data-theme="dark"] .bauhaus-career-path span:not(.bauhaus-path-arrow) { color:#c8bdd4; }
+:root[data-theme="dark"] .hero-cube-card { border-color:#494052; background:linear-gradient(145deg,#302a39,#24202c); }
+:root[data-theme="dark"] .hero-cube-card p { color:#c7b5d9; }
+:root[data-theme="dark"] .cube-launch,
+:root[data-theme="dark"] .theme-toggle,
+:root[data-theme="dark"] .github-link,
+:root[data-theme="dark"] .hero-language-switch button {
+  border-color:#51465e;
+  color:#e7dcef;
+  background:#302a39;
+  box-shadow:0 4px 11px #0003;
+}
+:root[data-theme="dark"] .hero-language-switch button.active { background:#76638e; color:#fff; }
+:root[data-theme="dark"] .footer { border-top-color:#393342; color:#aaa0b5; }
+@media (max-width:720px) {
+  .hero-cube-card { width:min(100%,158px); }
+  .hero-cube { width:112px; }
+}
