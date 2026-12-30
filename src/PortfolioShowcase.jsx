@@ -38,12 +38,10 @@ function categoryForProject(project) {
 
 const FILTERS = {
   ru: [
-    { id: 'all', label: 'Все материалы' },
     { id: 'docs', label: 'Документация' },
     { id: 'services', label: 'Сервисы и инструменты' },
   ],
   en: [
-    { id: 'all', label: 'All work' },
     { id: 'docs', label: 'Documentation' },
     { id: 'services', label: 'Services & tools' },
   ],
@@ -51,7 +49,7 @@ const FILTERS = {
 
 export default function PortfolioShowcase({ language = 'ru' }) {
   const copy = COPY[language];
-  const [activeFilter, setActiveFilter] = useState('all');
+  const [activeFilter, setActiveFilter] = useState('docs');
   const [activeFeatureIndex, setActiveFeatureIndex] = useState(0);
   const projects = PROJECTS[language] || PROJECTS.ru;
   const featuredProjects = useMemo(
@@ -59,7 +57,7 @@ export default function PortfolioShowcase({ language = 'ru' }) {
     [projects],
   );
   const filteredProjects = useMemo(
-    () => activeFilter === 'all' ? projects : projects.filter((project) => categoryForProject(project) === activeFilter),
+    () => projects.filter((project) => categoryForProject(project) === activeFilter),
     [activeFilter, projects],
   );
   const activeFeature = featuredProjects[activeFeatureIndex] || featuredProjects[0];
@@ -107,7 +105,7 @@ export default function PortfolioShowcase({ language = 'ru' }) {
       <div className="chroma-project-toolbar">
         <div>
           <span className="chroma-kicker">{language === 'ru' ? 'КАТАЛОГ' : 'PROJECT INDEX'}</span>
-          <h3>{language === 'ru' ? 'Все проекты' : 'All projects'}</h3>
+          <h3>{activeFilter === 'docs' ? (language === 'ru' ? 'Документация и спецификации' : 'Documentation and specifications') : (language === 'ru' ? 'Сервисы и инструменты' : 'Services and tools')}</h3>
           <p>{language === 'ru' ? 'Документы и спецификации отдельно. Сервисы, приложения и тестовые стенды — отдельно.' : 'Documentation and specifications first. Services, applications, and test stands are listed separately.'}</p>
         </div>
         <div className="chroma-filters" role="group" aria-label={language === 'ru' ? 'Фильтр проектов' : 'Filter projects'}>
