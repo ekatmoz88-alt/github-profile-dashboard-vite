@@ -4,8 +4,8 @@ import BauhausCube from './BauhausCube';
 import { applyTheme, getStoredLanguage, getStoredTheme, saveLanguage } from './shared/preferences';
 
 const PAGE_COPY = {
-  ru: { eyebrow: 'СИСТЕМНЫЙ АНАЛИЗ · API · ВЕРИФИКАЦИЯ ИИ', title: 'Системный аналитик | Верификация API и ИИ-систем', subtitle: 'Анализирую API-контракты и архитектуру, проверяю поведение программных и ИИ-систем по коду, тестам и доступным доказательствам. Фиксирую подтверждения, ограничения и риски.', projects: '9 проектов', focus: 'Software · AI verification', stack: 'API · SQL · C4 · integrations', languages: 'Языки', languageNote: 'Языки репозиториев GitHub · доля по числу репозиториев, не по строкам кода.', loading: 'Статистика появится после загрузки данных GitHub.', footer: 'Портфолио: системный анализ и проверка ПО/ИИ · ekatmoz88-alt', theme: 'Тема', light: 'Светлая', dark: 'Жёлтая тёмная' },
-  en: { eyebrow: 'SYSTEMS ANALYSIS · API · AI VERIFICATION', title: 'Systems Analyst | API & AI Systems Verification', subtitle: 'I analyze API contracts and architecture, and verify software and AI systems against source code, tests, and available evidence. I document findings, limitations, and risks.', projects: '9 projects', focus: 'Software · AI verification', stack: 'API · SQL · C4 · integrations', languages: 'Languages', languageNote: 'Languages used in public GitHub repositories · share by repository count, not lines of code.', loading: 'Statistics will appear after GitHub data loads.', footer: 'Portfolio: systems analysis and software/AI verification · ekatmoz88-alt', theme: 'Theme', light: 'Light', dark: 'Yellow dark' }
+  ru: { eyebrow: 'СИСТЕМНЫЙ АНАЛИЗ · API · ВЕРИФИКАЦИЯ ИИ', title: 'Системный аналитик | Верификация API и ИИ-систем', subtitle: 'Анализирую API-контракты и архитектуру, проверяю поведение программных и ИИ-систем по коду, тестам и доступным доказательствам. Фиксирую подтверждения, ограничения и риски.', projects: '9 проектов', focus: 'Software · AI verification', stack: 'API · SQL · C4 · integrations', languages: 'Языки', languageNote: 'Языки репозиториев GitHub · доля по числу репозиториев, не по строкам кода.', loading: 'Статистика появится после загрузки данных GitHub.', footer: 'Портфолио: системный анализ и проверка ПО/ИИ · ekatmoz88-alt', theme: 'Тема', light: 'Светлая', dark: 'Тёмная' },
+  en: { eyebrow: 'SYSTEMS ANALYSIS · API · AI VERIFICATION', title: 'Systems Analyst | API & AI Systems Verification', subtitle: 'I analyze API contracts and architecture, and verify software and AI systems against source code, tests, and available evidence. I document findings, limitations, and risks.', projects: '9 projects', focus: 'Software · AI verification', stack: 'API · SQL · C4 · integrations', languages: 'Languages', languageNote: 'Languages used in public GitHub repositories · share by repository count, not lines of code.', loading: 'Statistics will appear after GitHub data loads.', footer: 'Portfolio: systems analysis and software/AI verification · ekatmoz88-alt', theme: 'Theme', light: 'Light', dark: 'Dark' }
 };
 
 const BASE = import.meta.env.BASE_URL;
@@ -105,7 +105,7 @@ export default function RolePortfolio() {
                 <circle cx="120" cy="68" r="13" fill="#e28a72" stroke="#fff" strokeWidth="3"/>
                 <path d="m120 119 0 86" stroke="#718d9b" strokeWidth="1.5" opacity=".6"/>
               </svg>
-              <p>{language === 'ru' ? '12 проектов · одна карта' : '12 projects · one map'}</p>
+              <p>{language === 'ru' ? '9 проектов · одна карта' : '9 projects · one map'}</p>
               <button type="button" className="cube-launch" aria-pressed={cubeMode} onClick={() => setCubeMode((current) => !current)}>
                 {cubeMode ? (language === 'ru' ? 'Вернуться к карточкам' : 'Back to project cards') : (language === 'ru' ? 'Исследовать 3D-куб ↗' : 'Explore the 3D cube ↗')}
               </button>
