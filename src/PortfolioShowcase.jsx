@@ -423,10 +423,31 @@ export default function PortfolioShowcase({ language = 'ru' }) {
             </div>
           </article>
         ))}
+        {activeFilter !== 'docs' && (
+          <article className="lego-project-card is-service-reference">
+            <div className="lego-project-image" aria-hidden="true"><span>CMP</span></div>
+            <div className="lego-project-content">
+              <p className="chroma-kicker">{language === 'ru' ? 'ВНЕШНИЙ СЕРВИС · ИНТЕГРАЦИЯ' : 'EXTERNAL SERVICE · INTEGRATION'}</p>
+              <h4><a href="https://soglasius.ru" target="_blank" rel="noopener noreferrer">Soglasius — {language === 'ru' ? 'управление согласиями' : 'consent management'} ↗</a></h4>
+              <h5>Cookie consent management platform</h5>
+              <p className="lego-project-intro">{language === 'ru'
+                ? 'Настройка и подключение внешнего сервиса: баннер согласия, cookie-трекер и проверка состояния согласия. Это интеграция сторонней платформы, а не самостоятельно разработанный сервис.'
+                : 'Configuration and integration of an external service: consent banner, cookie tracker, and consent-state checks. This is a third-party platform integration, not a service developed from scratch.'}</p>
+              <div className="lego-plain">
+                <span>{language === 'ru' ? 'Граница проекта' : 'Project boundary'}</span>
+                <p>{language === 'ru'
+                  ? 'Soglasius — сервис согласий. User Profile & Consents API в документационном портфолио — отдельная OpenAPI 3.1.0 спецификация; она не является API самого Soglasius.'
+                  : 'Soglasius is the consent-management service. User Profile & Consents API in the documentation portfolio is a separate OpenAPI 3.1.0 specification; it is not Soglasius’s own API.'}</p>
+              </div>
+              <a className="lego-project-link" href="https://soglasius.ru" target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'Открыть сервис' : 'Open service'} ↗</a>
+              <a className="lego-project-link" href="https://soglasius.ru/knowledge-base/terms/" target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'База знаний' : 'Knowledge base'} ↗</a>
+            </div>
+          </article>
+        )}
       </div>
       {filteredProjects.length === 0 && <p className="chroma-empty">{language === 'ru' ? 'В этой категории пока нет проектов.' : 'No projects in this category yet.'}</p>}
 
-      <SoapIntegrationCard language={language} />
+      {activeFilter !== 'docs' && <SoapIntegrationCard language={language} />}
 
       <p className="lego-intro lego-intro-after-grid">{copy.note}</p>
 
