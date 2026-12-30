@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react';
 import './PortfolioShowcase.css';
 import PROJECTS from './data/portfolioProjects.js';
 import SoapIntegrationCard from './SoapIntegrationCard.jsx';
@@ -31,8 +32,47 @@ const COPY = {
   },
 };
 
+function categoryForProject(project) {
+  const categories = {
+    '01': 'api', '02': 'data', '03': 'ai', '04': 'architecture',
+    '05': 'architecture', '06': 'architecture', '07': 'api',
+    '08': 'ai', '09': 'data',
+  };
+  return categories[project.number] || 'other';
+}
+
+const FILTERS = {
+  ru: [
+    { id: 'all', label: 'Все проекты' },
+    { id: 'api', label: 'API и интеграции' },
+    { id: 'architecture', label: 'Архитектура' },
+    { id: 'ai', label: 'AI и проверка' },
+    { id: 'data', label: 'Данные' },
+  ],
+  en: [
+    { id: 'all', label: 'All projects' },
+    { id: 'api', label: 'APIs & integrations' },
+    { id: 'architecture', label: 'Architecture' },
+    { id: 'ai', label: 'AI & verification' },
+    { id: 'data', label: 'Data' },
+  ],
+};
+
 export default function PortfolioShowcase({ language = 'ru' }) {
   const copy = COPY[language];
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [activeFeatureIndex, setActiveFeatureIndex] = useState(0);
+  const projects = PROJECTS[language] || PROJECTS.ru;
+  const featuredProjects = useMemo(
+    () => ['01', '03', '07'].map((number) => projects.find((project) => project.number === number)).filter(Boolean),
+    [projects],
+  );
+  const filteredProjects = useMemo(
+    () => activeFilter === 'all' ? projects : projects.filter((project) => categoryForProject(project) === activeFilter),
+    [activeFilter, projects],
+  );
+  const activeFeature = featuredProjects[activeFeatureIndex] || featuredProjects[0];
+  const filters = FILTERS[language] || FILTERS.ru;
 
   return (
     <section className="lego-portfolio" aria-labelledby="lego-portfolio-title">
@@ -44,8 +84,52 @@ export default function PortfolioShowcase({ language = 'ru' }) {
 
       </div>
 
-      <div className="lego-project-grid">
-        {PROJECTS[language].map((project) => (
+      <section className="chroma-featured" aria-label={language === 'ru' ? 'Избранные проекты' : 'Featured projects'}>
+        <div className="chroma-featured-copy">
+          <span className="chroma-kicker">{language === 'ru' ? 'ИЗБРАННОЕ · 01—03' : 'SELECTED WORK · 01—03'}</span>
+          <p className="chroma-featured-index">{activeFeature?.number || '01'} <span>/ 09</span></p>
+          <h3>{activeFeature?.title}</h3>
+          <p>{activeFeature?.subtitle}</p>
+          <div className="chroma-featured-actions">
+            {(activeFeature?.url || activeFeature?.repoUrl) && (
+              <a href={activeFeature.url || activeFeature.repoUrl} target="_blank" rel="noopener noreferrer">
+                {language === 'ru' ? 'Открыть проект' : 'Open project'} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            <div className="chroma-slider-controls" aria-label={language === 'ru' ? 'Переключить избранный проект' : 'Change featured project'}>
+              <button type="button" onClick={() => setActiveFeatureIndex((index) => (index - 1 + featuredProjects.length) % featuredProjects.length)} aria-label={language === 'ru' ? 'Предыдущий проект' : 'Previous project'}>←</button>
+              <span>{String(activeFeatureIndex + 1).padStart(2, '0')} / {String(featuredProjects.length).padStart(2, '0')}</span>
+              <button type="button" onClick={() => setActiveFeatureIndex((index) => (index + 1) % featuredProjects.length)} aria-label={language === 'ru' ? 'Следующий проект' : 'Next project'}>→</button>
+            </div>
+          </div>
+        </div>
+        <div className="chroma-featured-art" data-project={activeFeature?.number || '01'} aria-hidden="true">
+          <span className="chroma-art-orbit chroma-art-orbit-one" />
+          <span className="chroma-art-orbit chroma-art-orbit-two" />
+          <span className="chroma-art-shape chroma-art-shape-one" />
+          <span className="chroma-art-shape chroma-art-shape-two" />
+          <span className="chroma-art-number">{activeFeature?.number || '01'}</span>
+          <span className="chroma-art-caption">SYSTEMS / API / EVIDENCE</span>
+        </div>
+      </section>
+
+      <div className="chroma-project-toolbar">
+        <div>
+          <span className="chroma-kicker">{language === 'ru' ? 'КАТАЛОГ' : 'PROJECT INDEX'}</span>
+          <h3>{language === 'ru' ? 'Все проекты' : 'All projects'}</h3>
+          <p>{language === 'ru' ? 'Выбери направление — карточки покажут нужные проекты.' : 'Choose a discipline to narrow the project list.'}</p>
+        </div>
+        <div className="chroma-filters" role="group" aria-label={language === 'ru' ? 'Фильтр проектов' : 'Filter projects'}>
+          {filters.map((filter) => (
+            <button key={filter.id} type="button" className={activeFilter === filter.id ? 'is-active' : ''} aria-pressed={activeFilter === filter.id} onClick={() => setActiveFilter(filter.id)}>
+              {filter.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="lego-project-grid chroma-project-grid">
+        {filteredProjects.map((project) => (
           <article
             className={project.action ? 'lego-project-card is-action' : (project.url || project.repoUrl) ? 'lego-project-card' : 'lego-project-card is-concept'}
             key={project.number}
@@ -340,6 +424,7 @@ export default function PortfolioShowcase({ language = 'ru' }) {
           </article>
         ))}
       </div>
+      {filteredProjects.length === 0 && <p className="chroma-empty">{language === 'ru' ? 'В этой категории пока нет проектов.' : 'No projects in this category yet.'}</p>}
 
       <SoapIntegrationCard language={language} />
 
