@@ -32,9 +32,9 @@ const PROJECTS = {
       subtitle: 'Портал архитектуры ЭДО, OpenAPI 3.1 и детерминированного AI QA',
       illustration: 'claim-verification',
       alt: 'Утверждение проходит проверку по источнику, Git-якорям и результату верификации',
-      intro: 'Портал на Docusaurus: архитектура 8-модульного ЭДО, контракты OpenAPI 3.1, линтинг Spectral и 13 автотестов pytest (без вызова LLM).',
+      intro: 'Портал на Docusaurus: архитектура 8-модульного ЭДО, контракты OpenAPI 3.1, включая отдельную спецификацию User Profile & Consents API 3.1.0, линтинг Spectral и 13 автотестов pytest (без вызова LLM).',
       tasks: ['Проверяю структуру записей по JSON Schema.', 'Сверяю commit, blob, диапазон строк и хэш строк.', 'Применяю правила ACV-METHOD 2.0.', 'Разделяю подтверждённые, неподтверждённые и конфликтующие утверждения.', 'Инструмент не вызывает LLM и не публикует материалы в GitHub.'],
-      plain: 'Проверяю, что у технического утверждения есть точный и воспроизводимый источник.',
+      plain: 'Проверяю, что у технического утверждения есть точный и воспроизводимый источник. User Profile & Consents API — документация, Soglasius — отдельный внешний сервис.'
     },
     {
       number: '04',
@@ -141,9 +141,9 @@ const PROJECTS = {
       subtitle: 'Document-flow architecture, OpenAPI 3.1, and deterministic AI QA portal',
       illustration: 'claim-verification',
       alt: 'A claim is checked against a source, Git anchors, and a verification result',
-      intro: 'A Docusaurus portal combining 8-module document-flow diagrams, OpenAPI 3.1 contracts, Spectral linting, and 13 fail-closed pytest checks.',
+      intro: 'A Docusaurus portal combining 8-module document-flow diagrams, OpenAPI 3.1 contracts (including a separate User Profile & Consents API 3.1.0 specification), Spectral linting, and 13 fail-closed pytest checks.',
       tasks: ['Validate claim records against JSON Schema.', 'Check commit, blob, line range, and line hash anchors.', 'Apply ACV-METHOD 2.0 verification rules.', 'Distinguish confirmed, unconfirmed, and conflicting claims.', 'The tool does not call an LLM or publish content to GitHub.'],
-      plain: 'I check whether a technical claim has a precise, reproducible source.',
+      plain: 'I check whether a technical claim has a precise, reproducible source. User Profile & Consents API is documentation; Soglasius is a separate external service.'
     },
     {
       number: '04',
