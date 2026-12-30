@@ -348,3 +348,5 @@
   .chroma-project-grid .lego-project-card { transition:none; }
   .chroma-project-grid .lego-project-card:hover { transform:none; }
 }
+
+:root[data-theme="dark"] .lego-portfolio { background: transparent; }
