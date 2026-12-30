@@ -86,7 +86,7 @@ export default function PortfolioShowcase({ language = 'ru' }) {
 
       <section className="chroma-featured" aria-label={language === 'ru' ? 'Избранные проекты' : 'Featured projects'}>
         <div className="chroma-featured-copy">
-          <span className="chroma-kicker">{language === 'ru' ? 'ИЗБРАННОЕ · 01—03' : 'SELECTED WORK · 01—03'}</span>
+          <span className="chroma-kicker">{language === 'ru' ? 'ИЗБРАННОЕ · 3 ПРОЕКТА' : 'SELECTED WORK · 3 PROJECTS'}</span>
           <p className="chroma-featured-index">{activeFeature?.number || '01'} <span>/ 09</span></p>
           <h3>{activeFeature?.title}</h3>
           <p>{activeFeature?.subtitle}</p>
