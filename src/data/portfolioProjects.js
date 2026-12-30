@@ -2,6 +2,7 @@ const PROJECTS = {
   ru: [
     {
       number: '01',
+      kind: 'documentation',
       title: 'API Documentation & Integration Analysis',
       url: 'https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/',
       repoUrl: 'https://github.com/ekatmoz88-alt/api-docs-portfolio-v2',
@@ -14,6 +15,7 @@ const PROJECTS = {
     },
     {
       number: '02',
+      kind: 'documentation',
       title: 'Oracle Global11',
       url: 'https://ekatmoz88-alt.github.io/global11-demo-data-platform/',
       repoUrl: 'https://github.com/ekatmoz88-alt/global11-demo-data-platform',
@@ -26,6 +28,7 @@ const PROJECTS = {
     },
     {
       number: '03',
+      kind: 'documentation',
       title: 'Systems Architecture, API & AI QA Portfolio',
       url: 'https://ekatmoz88-alt.github.io/ai-docs-portfolio/',
       repoUrl: 'https://github.com/ekatmoz88-alt/ai-docs-portfolio',
@@ -38,6 +41,7 @@ const PROJECTS = {
     },
     {
       number: '04',
+      kind: 'documentation',
       title: 'Architecture Case Studies',
       url: './architecture-case-studies.html',
       subtitle: 'Архитектурные кейсы на основе репозиториев',
@@ -49,6 +53,7 @@ const PROJECTS = {
     },
     {
       number: '05',
+      kind: 'documentation',
       title: 'Network Schedule Documentation',
       url: 'https://ekatmoz88-alt.github.io/network-schedule-docs/',
       repoUrl: 'https://github.com/ekatmoz88-alt/network-schedule-docs',
@@ -61,6 +66,7 @@ const PROJECTS = {
     },
     {
       number: '06',
+      kind: 'service',
       title: 'QuietGridLabs C4 Editor',
       url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
       repoUrl: 'https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor',
@@ -73,6 +79,7 @@ const PROJECTS = {
     },
     {
       number: '07',
+      kind: 'service',
       title: 'Synthetic SOAP Contract Lab',
       url: 'https://legacy-soap-test-stand.vercel.app/',
       repoUrl: 'https://github.com/ekatmoz88-alt/legacy-soap-test-stand',
@@ -85,6 +92,7 @@ const PROJECTS = {
     },
     {
       number: '08',
+      kind: 'service',
       title: 'Agentic AI Workbench',
       repoUrl: 'https://github.com/ekatmoz88-alt/agentic-ai-workbench',
       subtitle: 'Прототип многоэтапного AI-agent workflow',
@@ -96,6 +104,7 @@ const PROJECTS = {
     },
     {
       number: '09',
+      kind: 'service',
       title: 'Film Optics Analyzer',
       url: './film-optics-analyzer.html',
       repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
@@ -111,6 +120,7 @@ const PROJECTS = {
   en: [
     {
       number: '01',
+      kind: 'documentation',
       title: 'API Documentation & Integration Analysis',
       url: 'https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/',
       repoUrl: 'https://github.com/ekatmoz88-alt/api-docs-portfolio-v2',
@@ -123,6 +133,7 @@ const PROJECTS = {
     },
     {
       number: '02',
+      kind: 'documentation',
       title: 'Oracle Global11',
       url: 'https://ekatmoz88-alt.github.io/global11-demo-data-platform/',
       repoUrl: 'https://github.com/ekatmoz88-alt/global11-demo-data-platform',
@@ -135,6 +146,7 @@ const PROJECTS = {
     },
     {
       number: '03',
+      kind: 'documentation',
       title: 'Systems Architecture, API & AI QA Portfolio',
       url: 'https://ekatmoz88-alt.github.io/ai-docs-portfolio/',
       repoUrl: 'https://github.com/ekatmoz88-alt/ai-docs-portfolio',
@@ -147,6 +159,7 @@ const PROJECTS = {
     },
     {
       number: '04',
+      kind: 'documentation',
       title: 'Architecture Case Studies',
       url: './architecture-case-studies.html',
       subtitle: 'Repository-based architecture case studies',
@@ -158,6 +171,7 @@ const PROJECTS = {
     },
     {
       number: '05',
+      kind: 'documentation',
       title: 'Network Schedule Documentation',
       url: 'https://ekatmoz88-alt.github.io/network-schedule-docs/',
       repoUrl: 'https://github.com/ekatmoz88-alt/network-schedule-docs',
@@ -170,6 +184,7 @@ const PROJECTS = {
     },
     {
       number: '06',
+      kind: 'service',
       title: 'QuietGridLabs C4 Editor',
       url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
       repoUrl: 'https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor',
@@ -182,6 +197,7 @@ const PROJECTS = {
     },
     {
       number: '07',
+      kind: 'service',
       title: 'Synthetic SOAP Contract Lab',
       url: 'https://legacy-soap-test-stand.vercel.app/',
       repoUrl: 'https://github.com/ekatmoz88-alt/legacy-soap-test-stand',
@@ -194,6 +210,7 @@ const PROJECTS = {
     },
     {
       number: '08',
+      kind: 'service',
       title: 'Agentic AI Workbench',
       repoUrl: 'https://github.com/ekatmoz88-alt/agentic-ai-workbench',
       subtitle: 'Multi-stage AI-agent workflow prototype',
@@ -205,6 +222,7 @@ const PROJECTS = {
     },
     {
       number: '09',
+      kind: 'service',
       title: 'Film Optics Analyzer',
       url: './film-optics-analyzer.html',
       repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
