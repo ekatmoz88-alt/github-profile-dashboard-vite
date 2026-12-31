@@ -16,6 +16,29 @@ const check = (condition, message) => {
   if (!condition) errors.push(message);
 };
 
+const contrastRatio = (foreground, background) => {
+  const luminance = (hex) => {
+    const channels = hex.match(/[0-9a-f]{2}/gi).map((value) => parseInt(value, 16) / 255);
+    const linear = channels.map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+  };
+  const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+};
+const checkStatusContrast = (label, pattern, background) => {
+  const foreground = auditPage.match(pattern)?.[1];
+  check(Boolean(foreground), `Portfolio Audit is missing the ${label} color rule`);
+  if (foreground) {
+    check(contrastRatio(foreground, background) >= 4.5,
+      `Portfolio Audit ${label} contrast must be at least 4.5:1`);
+  }
+};
+
+checkStatusContrast('light status', /\.status\{[^}]*color:(#[0-9a-f]{6})/i, '#ffffff');
+checkStatusContrast('dark status', /:root\[data-theme="dark"\]\s*\.status\{[^}]*color:(#[0-9a-f]{6})/i, '#24231f');
+checkStatusContrast('light archive status', /\.archive\{[^}]*color:(#[0-9a-f]{6})/i, '#ffffff');
+checkStatusContrast('dark archive status', /:root\[data-theme="dark"\]\s*\.archive\{[^}]*color:(#[0-9a-f]{6})/i, '#24231f');
+
 const skillLinks = [...resume.matchAll(/<a class="chip chip-link[^"]*" href="#([^"]+)">([^<]+)<\/a>/g)];
 const skillTargets = new Set([...resume.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
 check(skillLinks.length === 4, 'Resume professional-focus chips must be clickable project links');
