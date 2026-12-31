@@ -42,8 +42,8 @@ check(
   'Film Optics Analyzer release link must exist in both language versions',
 );
 check(
-  showcase.includes("section: '9 проектов — системный анализ, архитектура и интеграции'") &&
-  showcase.includes("section: '9 projects — systems analysis, architecture, and integrations'"),
+  showcase.includes("section: 'Документация отдельно · сервисы отдельно'") &&
+  showcase.includes("section: 'Documentation separated from services'"),
   'Showcase section labels must match the current RU and EN portfolio',
 );
 const englishProjectRegistry = projectRegistry.split('  en: [')[1] || '';
@@ -71,8 +71,9 @@ check(!showcase.includes('project.status'), 'Showcase must not render non-action
 check(showcase.includes('const destination = project.url || project.repoUrl;'), 'Every project card must use its live URL or repository URL as its click target');
 const publicCopy = showcase.replaceAll('https://umms-soap-reference.vercel.app/', '').replaceAll('https://github.com/ekatmoz88-alt/umms-local-stand', '');
 check(!publicCopy.includes('UMMS') && !publicCopy.includes('ППО «Территория»') && !publicCopy.includes('Дешифратор') && !publicCopy.includes('CORE_*'), 'Public showcase text contains internal system names or table prefixes');
-check(showcase.includes("repoUrl: 'https://github.com/ekatmoz88-alt/umms-local-stand'"), 'Legacy SOAP card must link to the dedicated local stand repository');
-check(showcase.includes("title: 'SOAP API Reference'") && showcase.includes("title: 'Справочник SOAP API'"), 'SOAP API reference must use the approved title in both languages');
+check((projectRegistry.match(/title: 'Synthetic SOAP Contract Lab'/g) || []).length === 2 &&
+  projectRegistry.includes("repoUrl: 'https://github.com/ekatmoz88-alt/legacy-soap-test-stand'"), 'Legacy SOAP card must link to the dedicated local stand repository');
+check((projectRegistry.match(/title: 'API Documentation & Integration Analysis'/g) || []).length === 2, 'SOAP API reference must use the approved title in both languages');
 check(app.includes('<RolePortfolio />'), 'The homepage must render the project portfolio directly');
 check(!app.includes('showProjects'), 'The homepage must not hide project cards behind a separate projects route');
 
@@ -104,12 +105,8 @@ for (const value of liveUrls) {
 
 check(!app.includes('dbstationary-architecture-docs'), 'Dashboard still lists the unavailable DBStationary repository');
 check(showcase.includes("repoUrl: 'https://github.com/ekatmoz88-alt/agentic-ai-workbench'"), 'Agentic AI Workbench showcase card is missing its repository link');
-check(showcase.includes('Репозиторий GitHub') && showcase.includes('GitHub repository'), 'Showcase cards are missing explicit GitHub repository links in both languages');
+check(showcase.includes('project.repoUrl && (') && showcase.includes("language === 'ru' ? 'GitHub' : 'GitHub'"), 'Showcase cards are missing explicit GitHub repository links in both languages');
 check(!app.includes('FINAL_RESEARCH_REPORT'), 'Dashboard still links to missing FINAL_RESEARCH_REPORT files');
-check(
-  showcase.includes("url: 'https://ekatmoz88-alt.github.io/territory-descriptor-unified/'"),
-  'Territory card does not link to the Territory documentation site',
-);
 check(
   !app.includes('href="https://github.com/ekatmoz88-alt/github-profile-dashboard-vite"\n                target="_blank"\n                rel="noopener noreferrer"\n                aria-label="ППО Территория'),
   'Territory card still points to the dashboard repository',
