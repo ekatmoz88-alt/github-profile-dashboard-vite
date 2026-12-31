@@ -33,10 +33,11 @@ const checkStatusContrast = (label, pattern, background) => {
       `Portfolio Audit ${label} contrast must be at least 4.5:1`);
   }
 };
-0
-1
-2
-3
+
+checkStatusContrast('light status', /\.status\{[^}]*color:(#[0-9a-f]{6})/i, '#ffffff');
+checkStatusContrast('dark status', /:root\[data-theme="dark"\]\s*\.status\{[^}]*color:(#[0-9a-f]{6})/i, '#24231f');
+checkStatusContrast('light archive status', /\.archive\{[^}]*color:(#[0-9a-f]{6})/i, '#ffffff');
+checkStatusContrast('dark archive status', /:root\[data-theme="dark"\]\s*\.archive\{[^}]*color:(#[0-9a-f]{6})/i, '#24231f');
 
 const skillLinks = [...resume.matchAll(/<a class="chip chip-link[^"]*" href="#([^"]+)">([^<]+)<\/a>/g)];
 const skillTargets = new Set([...resume.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
