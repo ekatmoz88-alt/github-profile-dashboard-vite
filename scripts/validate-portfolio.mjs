@@ -147,12 +147,12 @@ for (const [index, caseMarkup] of architectureCases.entries()) {
     `Architecture case ${index + 1} is missing an interaction sequence`);
 }
 for (const [label, pattern] of [
-  ['project registry', /Canonical project repositories|Реестр проектов/i],
+  ['project registry', /Core projects and documentation|Реестр проектов/i],
 ]) {
   check(pattern.test(auditPage), `Portfolio Audit is missing the required ${label} section`);
 }
 check(/<html[^>]*lang="(?:en|ru)"/i.test(auditPage) &&
-  /Repository consolidation audit|Аудит структуры репозиториев/i.test(auditPage),
+  /Selected projects and documentation|Избранные проекты и документация/i.test(auditPage),
   'Portfolio Audit must retain a valid document language and a localized title');
 check(/<html[^>]*lang="(?:en|ru)"/i.test(architecturePage),
   'Architecture Case Studies must declare its document language');
