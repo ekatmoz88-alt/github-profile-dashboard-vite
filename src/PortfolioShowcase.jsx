@@ -443,8 +443,8 @@ export default function PortfolioShowcase({ language = 'ru' }) {
       <a className="lego-audit-card" href={`${BASE}portfolio-audit.html`}>
         <span className="lego-audit-mark" aria-hidden="true">⌘</span>
         <span className="lego-audit-copy">
-          <strong>{language === 'ru' ? 'Избранные публичные проекты' : 'Selected public projects'}</strong>
-          <span>{language === 'ru' ? 'Подборка публичных проектов с кратким описанием и ссылками на исходники.' : 'A curated list of public projects with short descriptions and source links.'}</span>
+          <strong>{language === 'ru' ? 'Аудит структуры GitHub' : 'GitHub repository audit'}</strong>
+          <span>{language === 'ru' ? 'Канонические проекты, ссылки на репозитории и результаты консолидации.' : 'Canonical projects, repository links, and consolidation evidence.'}</span>
         </span>
         <span className="lego-audit-arrow" aria-hidden="true">↗</span>
       </a>
