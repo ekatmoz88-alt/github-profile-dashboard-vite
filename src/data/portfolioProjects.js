@@ -115,7 +115,7 @@ const PROJECTS = {
       intro: 'Open-source Python-приложение под лицензией MIT для расчёта оптических характеристик многослойных тонкоплёночных структур. Включает CLI, обработку файлов FilmMgr и настольный GUI.',
       tasks: ['Читаю и разбираю файлы FilmMgr формата .dan.', 'Рассчитываю спектральные коэффициенты отражения R, пропускания T и поглощения A.', 'Сверяю результаты с контрольными примерами.', 'Поддерживаю CLI и графическое приложение.', 'Публикую Python-дистрибутивы и сборки GUI для Linux и Windows.'],
       plain: 'Программа рассчитывает отражение, пропускание и поглощение света в многослойной структуре.',
-    }
+    },
     {
       number: '10',
       title: 'АРМ «Дискриптор» — исследование и проверка основной работы',
@@ -244,7 +244,7 @@ const PROJECTS = {
       intro: 'An open-source Python application under the MIT license for calculating optical properties of multilayer thin-film structures. It includes a CLI, FilmMgr file handling, and a desktop GUI.',
       tasks: ['Parse FilmMgr .dan project files.', 'Calculate spectral reflectance R, transmittance T, and absorption A.', 'Compare results with reference cases.', 'Provide a CLI and desktop GUI.', 'Publish Python distributions and GUI builds for Linux and Windows.'],
       plain: 'The application calculates reflection, transmission, and absorption in multilayer structures.',
-    }
+    },
     {
       number: '10',
       title: 'Discriptor Workstation — Core Application Review',
