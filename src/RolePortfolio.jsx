@@ -105,7 +105,7 @@ export default function RolePortfolio() {
                 <circle cx="120" cy="68" r="13" fill="#e28a72" stroke="#fff" strokeWidth="3"/>
                 <path d="m120 119 0 86" stroke="#718d9b" strokeWidth="1.5" opacity=".6"/>
               </svg>
-              <p>{language === 'ru' ? '9 проектов · одна карта' : '9 projects · one map'}</p>
+              <p>{language === 'ru' ? '10 проектов · одна карта' : '10 projects · one map'}</p>
               <button type="button" className="cube-launch" aria-pressed={cubeMode} onClick={() => setCubeMode((current) => !current)}>
                 {cubeMode ? (language === 'ru' ? 'Вернуться к карточкам' : 'Back to project cards') : (language === 'ru' ? 'Исследовать 3D-куб ↗' : 'Explore the 3D cube ↗')}
               </button>
@@ -121,7 +121,7 @@ export default function RolePortfolio() {
           </div>
         </section>
 
-        {/* The nine project cards and their methodology come first. */}
+        {/* The ten project cards and their methodology come first. */}
         <div className="portfolio-showcase">
           {cubeMode
             ? <BauhausCube language={language} />
