@@ -116,6 +116,17 @@ const PROJECTS = {
       tasks: ['Читаю и разбираю файлы FilmMgr формата .dan.', 'Рассчитываю спектральные коэффициенты отражения R, пропускания T и поглощения A.', 'Сверяю результаты с контрольными примерами.', 'Поддерживаю CLI и графическое приложение.', 'Публикую Python-дистрибутивы и сборки GUI для Linux и Windows.'],
       plain: 'Программа рассчитывает отражение, пропускание и поглощение света в многослойной структуре.',
     }
+    {
+      number: '10',
+      title: 'АРМ «Дискриптор» — исследование и проверка основной работы',
+      url: './discriptor-app.html',
+      subtitle: 'Локальное приложение · SQLite · SOAP-интеграция',
+      illustration: 'api-exchange',
+      alt: 'Клиентское приложение, база данных и SOAP-сервис',
+      intro: 'Исследование и проверка основной работы существующего приложения: локальная база SQLite, HTTP API и обмен SOAP с отдельным тестовым симулятором.',
+      tasks: ['Проверяю доступность интерфейса и API приложения.', 'Проверяю подключение к основной базе данных без изменения её содержимого.', 'Проверяю отправку SOAP-запросов и получение ответов от локального тестового симулятора.', 'Разделяю подтверждённые проверки и ограничения тестового окружения.'],
+      plain: 'Проверяю, что основное приложение запускается, отвечает и может обмениваться тестовыми сообщениями.',
+    },
   ],
   en: [
     {
@@ -234,6 +245,17 @@ const PROJECTS = {
       tasks: ['Parse FilmMgr .dan project files.', 'Calculate spectral reflectance R, transmittance T, and absorption A.', 'Compare results with reference cases.', 'Provide a CLI and desktop GUI.', 'Publish Python distributions and GUI builds for Linux and Windows.'],
       plain: 'The application calculates reflection, transmission, and absorption in multilayer structures.',
     }
+    {
+      number: '10',
+      title: 'Discriptor Workstation — Core Application Review',
+      url: './discriptor-app.html',
+      subtitle: 'Local application · SQLite · SOAP integration',
+      illustration: 'api-exchange',
+      alt: 'Client application, database, and SOAP service',
+      intro: 'Review and verification of the existing application core: local SQLite database, HTTP API, and SOAP exchange with a separate test simulator.',
+      tasks: ['Check application interface and API availability.', 'Verify connection to the primary database without changing its contents.', 'Check SOAP request/response exchange with a local test simulator.', 'Separate verified checks from test-environment limitations.'],
+      plain: 'I check that the core application starts, responds, and exchanges test messages.',
+    },
   ],
 };
 
