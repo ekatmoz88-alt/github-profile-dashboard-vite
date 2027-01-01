@@ -74,8 +74,8 @@ check(!/[А-Яа-яЁё]/.test(englishProjectRegistry),
   'English project registry must not contain Russian-language text');
 
 check(
-  (showcase.match(/number: '[0-9]+'/g) || []).length === 18,
-  'The showcase must contain exactly nine RU and nine EN project cards',
+  (showcase.match(/number: '[0-9]+'/g) || []).length === 20,
+  'The showcase must contain exactly ten RU and ten EN project cards',
 );
 check(
   showcase.includes('portfolio-audit.html') && showcase.includes('Аудит структуры GitHub') && showcase.includes('GitHub repository audit'),
