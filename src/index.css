@@ -837,3 +837,27 @@ body { background:#faf9f7; color:#24202a; }
   .hero-cube-card { width:min(100%,158px); }
   .hero-cube { width:112px; }
 }
+
+
+/* Dashboard hero without the 3D cube artwork */
+.profile-hero.bauhaus-hero {
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 0;
+}
+@media (max-width: 1050px) {
+  .profile-hero.bauhaus-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .bauhaus-hero-controls {
+    grid-column: auto;
+  }
+}
+@media (max-width: 720px) {
+  .profile-hero.bauhaus-hero {
+    grid-template-columns: 1fr;
+  }
+  .bauhaus-hero-controls {
+    grid-column: 1;
+    justify-content: space-between;
+  }
+}
