@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import PortfolioShowcase from './PortfolioShowcase';
-import BauhausCube from './BauhausCube';
 import { applyTheme, getStoredLanguage, getStoredTheme, saveLanguage } from './shared/preferences';
 
 const PAGE_COPY = {
@@ -86,7 +85,6 @@ function formatDate(value) {
 export default function RolePortfolio() {
   const [language, setLanguage] = useState(() => getStoredLanguage());
   const [theme, setTheme] = useState(() => getStoredTheme());
-  const [cubeMode, setCubeMode] = useState(false);
   const copy = PAGE_COPY[language];
   const [githubData, setGithubData] = useState(null);
 
@@ -196,27 +194,6 @@ export default function RolePortfolio() {
             </div>
           </div>
 
-          <div className="bauhaus-hero-art">
-            <div className="hero-cube-card">
-              <svg className="hero-cube" viewBox="0 0 240 220" role="img" aria-labelledby="hero-cube-title">
-                <title id="hero-cube-title">{language === 'ru' ? 'Куб проектов в стиле Баухаус' : 'Bauhaus project cube'}</title>
-                <path d="M120 18 211 68 120 119 29 68Z" fill="#eaf5fa" stroke="#718d9b" strokeWidth="2"/>
-                <path d="M29 68 120 119V205L29 153Z" fill="#c6e4f0" stroke="#718d9b" strokeWidth="2"/>
-                <path d="M211 68 120 119V205L211 153Z" fill="#dceef5" stroke="#718d9b" strokeWidth="2"/>
-                <path d="m120 18 0 101M29 68l91 51 91-51" fill="none" stroke="#718d9b" strokeWidth="1.5" opacity=".8"/>
-                <path d="m67 47 53 29 53-29" fill="none" stroke="#e28a72" strokeWidth="8" strokeLinecap="round"/>
-                <path d="M55 111 101 137v38l-46-26Z" fill="#f2c56b" opacity=".95"/>
-                <path d="M139 137 185 111v38l-46 26Z" fill="#7fb5c9" opacity=".95"/>
-                <circle cx="120" cy="68" r="13" fill="#e28a72" stroke="#fff" strokeWidth="3"/>
-                <path d="m120 119 0 86" fill="none" stroke="#718d9b" strokeWidth="1.5" opacity=".6"/>
-              </svg>
-              <p>{language === 'ru' ? '10 проектов · одна карта' : '10 projects · one map'}</p>
-              <button type="button" className="cube-launch" aria-pressed={cubeMode} onClick={() => setCubeMode((current) => !current)}>
-                {cubeMode ? (language === 'ru' ? 'Вернуться к карточкам' : 'Back to project cards') : (language === 'ru' ? 'Исследовать 3D-куб ↗' : 'Explore the 3D cube ↗')}
-              </button>
-            </div>
-          </div>
-
           <div className="hero-controls bauhaus-hero-controls">
             <div className="hero-language-switch" role="group" aria-label="Portfolio language">
               <button type="button" className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => setLanguage(saveLanguage('ru'))}>Русский</button>
@@ -228,9 +205,7 @@ export default function RolePortfolio() {
 
         {/* The ten project cards and their methodology come first. */}
         <div className="portfolio-showcase">
-          {cubeMode
-            ? <BauhausCube language={language} />
-            : <PortfolioShowcase language={language} />}
+          <PortfolioShowcase language={language} />
         </div>
 
         {/* SOAP block: 3 operations + 4 faults, local endpoint only */}
