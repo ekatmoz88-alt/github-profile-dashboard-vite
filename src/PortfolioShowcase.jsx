@@ -56,7 +56,7 @@ export default function PortfolioShowcase({ language = 'ru' }) {
     [projects],
   );
   const featuredProjects = useMemo(
-    () => ['01', '03', '05']
+    () => ['01', '03', '06']
       .map((number) => visibleProjects.find((project) => project.number === number))
       .filter(Boolean),
     [visibleProjects],
