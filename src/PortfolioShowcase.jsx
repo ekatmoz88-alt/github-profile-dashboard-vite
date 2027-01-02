@@ -13,8 +13,6 @@ const COPY = {
 
     tasks: 'Что я делаю в проекте',
     plain: 'Простыми словами',
-    closingTitle: 'Как я исследую программные системы',
-    closing: 'Требования → компоненты и границы системы → архитектура и данные → интерфейсы и интеграции → сверка документации с кодом и тестами → выводы и риски. ИИ может помогать в исследовании, но его результаты проверяются по доступным техническим источникам.',
   },
   en: {
     eyebrow: 'SYSTEMS ANALYSIS · ARCHITECTURE · DATA · INTEGRATIONS',
@@ -24,8 +22,6 @@ const COPY = {
 
     tasks: 'What I do in each project',
     plain: 'In simple terms',
-    closingTitle: 'How I investigate software systems',
-    closing: 'Requirements → system components and boundaries → architecture and data → interfaces and integrations → compare documentation with code and tests → findings and risks. AI can support the investigation, but its output is checked against available technical sources.'
   },
 };
 
@@ -451,28 +447,6 @@ export default function PortfolioShowcase({ language = 'ru' }) {
         <span className="lego-audit-arrow" aria-hidden="true">↗</span>
       </a>
 
-      <section id="validation-method" className="validation-method" aria-labelledby="validation-method-title">
-        <h3 id="validation-method-title">{language === 'ru' ? 'Моя методика проверки' : 'My validation method'}</h3>
-        <p>{language === 'ru' ? 'Проверка проходит по четырём слоям. Если данных недостаточно, это отмечается отдельно — пробелы не заполняются догадками.' : 'The review follows four layers. If evidence is missing, the gap is reported rather than filled with assumptions.'}</p>
-        <ol>
-          {(language === 'ru' ? [
-            ['01 · Структура системы', 'Компоненты, границы ответственности, интерфейсы и потоки данных.'],
-            ['02 · Код, API и тесты', 'Сверка реализации с OpenAPI/SOAP-контрактами, примерами и результатами тестов.'],
-            ['03 · Проверка выводов ИИ', 'Поиск подтверждений в коде и документации, выявление противоречий и неподтверждённых утверждений.'],
-            ['04 · Findings и риски', 'Фиксация доказательств, ограничений проверки, влияния и уровня риска.']
-          ] : [
-            ['01 · System structure', 'Components, responsibility boundaries, interfaces, and data flows.'],
-            ['02 · Code, APIs, and tests', 'Compare implementation with OpenAPI/SOAP contracts, examples, and test results.'],
-            ['03 · AI-output verification', 'Find evidence in code and documentation; identify contradictions and unsupported claims.'],
-            ['04 · Findings and risks', 'Record evidence, validation limits, impact, and risk level.']
-          ]).map(([title, description]) => <li key={title}><strong>{title}</strong><span>{description}</span></li>)}
-        </ol>
-      </section>
-
-      <div className="lego-closing">
-        <h3>{copy.closingTitle}</h3>
-        <p>{copy.closing}</p>
-      </div>
     </section>
   );
 }
