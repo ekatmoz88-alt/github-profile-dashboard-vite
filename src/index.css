@@ -936,7 +936,13 @@ body, .app-shell { background: var(--bg) !important; color: var(--ink); }
 .chroma-project-toolbar { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 34px 0 18px; }
 .chroma-project-toolbar h3 { color: var(--ink); }
 .chroma-project-toolbar p { color: var(--muted); }
-.chroma-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.lego-project-grid.chroma-project-grid,
+.role-page .lego-project-grid.chroma-project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
 .lego-project-card {
   min-width: 0; overflow: hidden; border: 1px solid var(--line);
   border-radius: 18px; background: var(--surface); box-shadow: none;
@@ -978,7 +984,11 @@ body, .app-shell { background: var(--bg) !important; color: var(--ink); }
   .hero-controls { position: static; margin-top: 18px; justify-content: space-between; }
   .chroma-project-toolbar { align-items: flex-start; flex-direction: column; }
   .chroma-filters { width: 100%; flex-wrap: wrap; }
-  .chroma-project-grid { grid-template-columns: 1fr; }
+  .lego-project-grid.chroma-project-grid,
+  .role-page .lego-project-grid.chroma-project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
   .lego-project-content { padding: 18px; }
   .footer { padding: 16px 15px 22px; flex-wrap: wrap; }
 }
