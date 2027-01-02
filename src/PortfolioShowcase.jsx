@@ -50,25 +50,21 @@ export default function PortfolioShowcase({ language = 'ru' }) {
   const copy = COPY[language];
   const [activeFilter, setActiveFilter] = useState('docs');
   const [activeFeatureIndex, setActiveFeatureIndex] = useState(0);
-
   const projects = PROJECTS[language] || PROJECTS.ru;
   const visibleProjects = useMemo(
     () => projects.filter((project) => !project.hidden),
     [projects],
   );
-
   const featuredProjects = useMemo(
     () => ['01', '03', '05']
       .map((number) => visibleProjects.find((project) => project.number === number))
       .filter(Boolean),
     [visibleProjects],
   );
-
   const filteredProjects = useMemo(
     () => visibleProjects.filter((project) => categoryForProject(project) === activeFilter),
     [activeFilter, visibleProjects],
   );
-
   const activeFeature = featuredProjects[activeFeatureIndex] || featuredProjects[0];
   const filters = FILTERS[language] || FILTERS.ru;
 
@@ -77,7 +73,9 @@ export default function PortfolioShowcase({ language = 'ru' }) {
       <div className="lego-portfolio-heading">
         <div>
           <h2 id="lego-portfolio-title">{copy.title}</h2>
+          
         </div>
+
       </div>
 
       <section className="chroma-featured" aria-label={language === 'ru' ? 'Избранные проекты' : 'Featured projects'}>
@@ -132,6 +130,7 @@ export default function PortfolioShowcase({ language = 'ru' }) {
             tabIndex={project.url || project.repoUrl ? 0 : -1}
             role={project.url || project.repoUrl ? 'link' : undefined}
             aria-label={(project.url || project.repoUrl) ? `Open project: ${project.title}` : project.title}
+
             onClick={(event) => {
               const destination = project.url || project.repoUrl;
               if (!destination || event.target.closest('a, button')) return;
@@ -320,4 +319,161 @@ export default function PortfolioShowcase({ language = 'ru' }) {
                   <g stroke="#573c2b" strokeWidth="3">
                     <g transform="translate(38 92)">
                       <rect x="0" y="30" width="160" height="118" rx="12" fill="#f2b632"/>
-                      <rect x="15" y="12" width="30" height="24" rx="9" fill="#ffd66b"/><rect x="65" y="12" width="30" height="24" rx="9" fill="#ffd66b"/><rect x="115" y="12"
+                      <rect x="15" y="12" width="30" height="24" rx="9" fill="#ffd66b"/><rect x="65" y="12" width="30" height="24" rx="9" fill="#ffd66b"/><rect x="115" y="12" width="30" height="24" rx="9" fill="#ffd66b"/>
+                      <text x="80" y="82" textAnchor="middle" fill="#3e3426" stroke="none" fontSize="16" fontWeight="900">AI CLAIM</text>
+                      <text x="80" y="108" textAnchor="middle" fill="#3e3426" stroke="none" fontSize="12" fontWeight="800">"IT WORKS"</text>
+                    </g>
+                    <g transform="translate(250 55)">
+                      <rect x="0" y="25" width="145" height="78" rx="10" fill="#2878b8"/>
+                      <rect x="12" y="8" width="28" height="22" rx="8" fill="#58a3d8"/><rect x="58" y="8" width="28" height="22" rx="8" fill="#58a3d8"/><rect x="104" y="8" width="28" height="22" rx="8" fill="#58a3d8"/>
+                      <text x="72" y="72" textAnchor="middle" fill="#fff" stroke="none" fontSize="13" fontWeight="900">SOURCE CODE</text>
+                    </g>
+                    <g transform="translate(250 205)">
+                      <rect x="0" y="25" width="145" height="78" rx="10" fill="#2f914d"/>
+                      <rect x="12" y="8" width="28" height="22" rx="8" fill="#65bd7b"/><rect x="58" y="8" width="28" height="22" rx="8" fill="#65bd7b"/><rect x="104" y="8" width="28" height="22" rx="8" fill="#65bd7b"/>
+                      <text x="72" y="72" textAnchor="middle" fill="#fff" stroke="none" fontSize="13" fontWeight="900">TESTS / CI</text>
+                    </g>
+                    <g transform="translate(445 108)">
+                      <rect x="0" y="28" width="155" height="112" rx="12" fill="#7a54a3"/>
+                      <rect x="14" y="10" width="28" height="22" rx="8" fill="#a88bc6"/><rect x="63" y="10" width="28" height="22" rx="8" fill="#a88bc6"/><rect x="112" y="10" width="28" height="22" rx="8" fill="#a88bc6"/>
+                      <text x="77" y="78" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">EVIDENCE</text>
+                      <text x="77" y="101" textAnchor="middle" fill="#eee5f7" stroke="none" fontSize="11" fontWeight="800">SUPPORTED?</text>
+                    </g>
+                  </g>
+                  <g fill="#4a5568" fontSize="12" fontWeight="900">
+                    <text x="320" y="25" textAnchor="middle">CLAIM → SOURCE → VERIFICATION</text>
+                    <text x="320" y="335" textAnchor="middle">EVIDENCE · TRACEABILITY · LIMITS</text>
+                  </g>
+                </svg>
+              ) : project.illustration === 'api-exchange' ? (
+                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
+                  <rect width="640" height="360" fill="#e8f1f8"/>
+                  <path d="M225 165 L415 165" stroke="#455a64" strokeWidth="10" strokeDasharray="10 8"/>
+                  <path d="M415 215 L225 215" stroke="#2e7d32" strokeWidth="10" strokeDasharray="10 8"/>
+                  <g transform="translate(65 110)" stroke="#1b3a57" strokeWidth="2">
+                    <rect x="0" y="22" width="160" height="115" rx="10" fill="#1976d2"/>
+                    <rect x="14" y="4" width="32" height="22" rx="8" fill="#42a5f5"/><rect x="114" y="4" width="32" height="22" rx="8" fill="#42a5f5"/>
+                    <text x="80" y="75" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">CLIENT / API</text>
+                    <text x="80" y="102" textAnchor="middle" fill="#bbdefb" stroke="none" fontSize="12" fontWeight="800">OPENAPI 3.1</text>
+                  </g>
+                  <g transform="translate(415 110)" stroke="#4a2c0a" strokeWidth="2">
+                    <rect x="0" y="22" width="160" height="115" rx="10" fill="#ef6c00"/>
+                    <rect x="14" y="4" width="32" height="22" rx="8" fill="#ffa726"/><rect x="114" y="4" width="32" height="22" rx="8" fill="#ffa726"/>
+                    <text x="80" y="75" textAnchor="middle" fill="#fff" stroke="none" fontSize="15" fontWeight="900">SERVICE / DB</text>
+                    <text x="80" y="102" textAnchor="middle" fill="#ffe0b2" stroke="none" fontSize="12" fontWeight="800">JSON · XML</text>
+                  </g>
+                  <text x="320" y="34" textAnchor="middle" fill="#263238" fontSize="12" fontWeight="900">REST &amp; SOAP API CONTRACTS</text>
+                </svg>
+              ) : project.illustration === 'data-organizer' ? (
+                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
+                  <rect width="640" height="360" fill="#f7efe0"/>
+                  <rect x="85" y="65" width="470" height="245" rx="14" fill="#5d4037" stroke="#3e2723" strokeWidth="3"/>
+                  <rect x="105" y="85" width="135" height="95" rx="8" fill="#d32f2f"/><text x="172" y="135" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">DIMENSIONS</text>
+                  <rect x="252" y="85" width="135" height="95" rx="8" fill="#1976d2"/><text x="320" y="135" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">FACTS</text>
+                  <rect x="400" y="85" width="135" height="95" rx="8" fill="#388e3c"/><text x="467" y="135" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">DMRS</text>
+                  <rect x="105" y="195" width="208" height="95" rx="8" fill="#f9a825"/><text x="209" y="245" textAnchor="middle" fill="#3e2723" fontSize="14" fontWeight="900">DATA DICTIONARY</text>
+                  <rect x="327" y="195" width="208" height="95" rx="8" fill="#7b1fa2"/><text x="431" y="245" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">OLAP CUBE_1111</text>
+                  <text x="320" y="34" textAnchor="middle" fill="#3e2723" fontSize="12" fontWeight="900">ORACLE GLOBAL11 · DATA CATALOG</text>
+                </svg>
+              ) : project.illustration === 'architecture-models' ? (
+                <svg className="lego-network-illustration" viewBox="0 0 640 360" role="img" aria-label={project.alt}>
+                  <rect width="640" height="360" fill="#eceef2"/>
+                  <rect x="40" y="275" width="560" height="16" rx="8" fill="#b0bec5"/>
+                  <rect x="65" y="153" width="115" height="122" rx="8" fill="#e53935"/><text x="122" y="218" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">RUDP</text>
+                  <rect x="198" y="123" width="115" height="152" rx="8" fill="#1e88e5"/><text x="255" y="205" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="900">INFOTAINMENT</text>
+                  <rect x="331" y="143" width="115" height="132" rx="8" fill="#43a047"/><text x="388" y="212" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">WOLFSSL</text>
+                  <rect x="464" y="113" width="115" height="162" rx="8" fill="#fb8c00"/><text x="521" y="198" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">VALHALLA</text>
+                  <text x="320" y="34" textAnchor="middle" fill="#263238" fontSize="12" fontWeight="900">C4 ARCHITECTURE CASE STUDIES</text>
+                </svg>
+              ) : (
+                <img src={project.image} alt={project.alt} loading="lazy" />
+              )}
+              <span>{project.number}</span>
+            </div>
+            <div className="lego-project-content">
+              <h4>{(project.url || project.repoUrl) ? <a href={project.url || project.repoUrl} target="_blank" rel="noopener noreferrer">{project.title} ↗</a> : project.title}</h4>
+              <h5>{project.subtitle}</h5>
+              <p className="lego-project-intro">{project.intro}</p>
+              <h6>{copy.tasks}</h6>
+              <ul>{project.tasks.map((task) => <li key={task}>{task}</li>)}</ul>
+              <div className="lego-plain">
+                <span>{copy.plain}</span>
+                <p>{project.plain}</p>
+              </div>
+              {project.url ? (
+                <a className="lego-project-link" href={project.url} target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'Открыть проект' : 'Open project'} ↗</a>
+              ) : null}
+
+              {project.repoUrl && (
+                <a className="lego-project-link" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                  {language === 'ru' ? 'GitHub' : 'GitHub'} ↗
+                </a>
+              )}
+              {project.ciUrl && (
+                <a className="lego-project-link" href={project.ciUrl} target="_blank" rel="noopener noreferrer">
+                  {language === 'ru' ? 'Результат CI' : 'CI result'} ↗
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+        {activeFilter !== 'docs' && (
+          <article className="lego-project-card is-service-reference">
+            <div className="lego-project-image" aria-hidden="true"><span>CMP</span></div>
+            <div className="lego-project-content">
+              <p className="chroma-kicker">{language === 'ru' ? 'ВНЕШНИЙ СЕРВИС · ИНТЕГРАЦИЯ' : 'EXTERNAL SERVICE · INTEGRATION'}</p>
+              <h4><a href="https://soglasius.ru" target="_blank" rel="noopener noreferrer">Soglasius — {language === 'ru' ? 'управление согласиями' : 'consent management'} ↗</a></h4>
+              <h5>Cookie consent management platform</h5>
+              <p className="lego-project-intro">{language === 'ru'
+                ? 'Настройка и подключение внешнего сервиса: баннер согласия, cookie-трекер и проверка состояния согласия. Это интеграция сторонней платформы, а не самостоятельно разработанный сервис.'
+                : 'Configuration and integration of an external service: consent banner, cookie tracker, and consent-state checks. This is a third-party platform integration, not a service developed from scratch.'}</p>
+              <div className="lego-plain">
+                <span>{language === 'ru' ? 'Граница проекта' : 'Project boundary'}</span>
+                <p>{language === 'ru'
+                  ? 'Soglasius — сервис согласий. User Profile & Consents API в документационном портфолио — отдельная OpenAPI 3.1.0 спецификация; она не является API самого Soglasius.'
+                  : 'Soglasius is the consent-management service. User Profile & Consents API in the documentation portfolio is a separate OpenAPI 3.1.0 specification; it is not Soglasius’s own API.'}</p>
+              </div>
+              <a className="lego-project-link" href="https://soglasius.ru" target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'Открыть сервис' : 'Open service'} ↗</a>
+              <a className="lego-project-link" href="https://soglasius.ru/knowledge-base/terms/" target="_blank" rel="noopener noreferrer">{language === 'ru' ? 'База знаний' : 'Knowledge base'} ↗</a>
+            </div>
+          </article>
+        )}
+      </div>
+      {filteredProjects.length === 0 && <p className="chroma-empty">{language === 'ru' ? 'В этой категории пока нет проектов.' : 'No projects in this category yet.'}</p>}
+
+      <p className="lego-intro lego-intro-after-grid">{copy.note}</p>
+
+      <a className="lego-audit-card" href={`${BASE}portfolio-audit.html`}>
+        <span className="lego-audit-mark" aria-hidden="true">⌘</span>
+        <span className="lego-audit-copy">
+          <strong>{language === 'ru' ? 'Аудит структуры GitHub' : 'GitHub repository audit'}</strong>
+          <span>{language === 'ru' ? 'Канонические проекты, ссылки на репозитории и результаты консолидации.' : 'Canonical projects, repository links, and consolidation evidence.'}</span>
+        </span>
+        <span className="lego-audit-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <section className="validation-method" aria-labelledby="validation-method-title">
+        <h3 id="validation-method-title">{language === 'ru' ? 'Моя методика проверки' : 'My validation method'}</h3>
+        <p>{language === 'ru' ? 'Проверка проходит по четырём слоям. Если данных недостаточно, это отмечается отдельно — пробелы не заполняются догадками.' : 'The review follows four layers. If evidence is missing, the gap is reported rather than filled with assumptions.'}</p>
+        <ol>
+          {(language === 'ru' ? [
+            ['01 · Структура системы', 'Компоненты, границы ответственности, интерфейсы и потоки данных.'],
+            ['02 · Код, API и тесты', 'Сверка реализации с OpenAPI/SOAP-контрактами, примерами и результатами тестов.'],
+            ['03 · Проверка выводов ИИ', 'Поиск подтверждений в коде и документации, выявление противоречий и неподтверждённых утверждений.'],
+            ['04 · Findings и риски', 'Фиксация доказательств, ограничений проверки, влияния и уровня риска.']
+          ] : [
+            ['01 · System structure', 'Components, responsibility boundaries, interfaces, and data flows.'],
+            ['02 · Code, APIs, and tests', 'Compare implementation with OpenAPI/SOAP contracts, examples, and test results.'],
+            ['03 · AI-output verification', 'Find evidence in code and documentation; identify contradictions and unsupported claims.'],
+            ['04 · Findings and risks', 'Record evidence, validation limits, impact, and risk level.']
+          ]).map(([title, description]) => <li key={title}><strong>{title}</strong><span>{description}</span></li>)}
+        </ol>
+      </section>
+
+      <div className="lego-closing">
+        <h3>{copy.closingTitle}</h3>
+        <p>{copy.closing}</p>
+      </div>
+    </section>
+  );
+}
