@@ -11,7 +11,6 @@ const COPY = {
     intro: 'Витрина разделена на два типа материалов: техническая документация и работающие сервисы или инструменты.',
     section: 'Документация отдельно · сервисы отдельно',
 
-    note: 'Документы описывают контракты, архитектуру и результаты исследований. Сервисы и инструменты вынесены отдельно. Внешние платформы отмечены как интеграции, а не как собственная разработка.',
     tasks: 'Что я делаю в проекте',
     plain: 'Простыми словами',
     closingTitle: 'Как я исследую программные системы',
@@ -23,7 +22,6 @@ const COPY = {
     intro: 'The portfolio separates two kinds of work: technical documentation and working services or tools.',
     section: 'Documentation separated from services',
 
-    note: 'Documentation covers contracts, architecture, and research findings. Services and tools are listed separately. External platforms are identified as integrations, not as original software.',
     tasks: 'What I do in each project',
     plain: 'In simple terms',
     closingTitle: 'How I investigate software systems',
@@ -443,8 +441,6 @@ export default function PortfolioShowcase({ language = 'ru' }) {
         )}
       </div>
       {filteredProjects.length === 0 && <p className="chroma-empty">{language === 'ru' ? 'В этой категории пока нет проектов.' : 'No projects in this category yet.'}</p>}
-
-      <p className="lego-intro lego-intro-after-grid">{copy.note}</p>
 
       <a className="lego-audit-card" href={`${BASE}portfolio-audit.html`}>
         <span className="lego-audit-mark" aria-hidden="true">⌘</span>
