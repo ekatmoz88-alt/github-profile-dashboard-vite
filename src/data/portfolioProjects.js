@@ -9,7 +9,7 @@ const PROJECTS = {
       subtitle: 'API-контракты и интеграционные сценарии',
       illustration: 'api-exchange',
       alt: 'Два набора LEGO, соединённые для обмена деталями',
-      intro: 'Единое портфолио API-документации и интеграционного анализа: OpenAPI 3.1, Orders API, Navigation API и UMMS SOAP-кейс с документацией операций, SOAP Explorer и синтетическим Test Stand.',
+      intro: 'Единое портфолио API-документации и интеграционного анализа: OpenAPI 3.1, Orders API и Navigation API.',
       tasks: [
         'Структурирую описание API и интеграционных сценариев.',
         'Разбираю параметры, схемы запросов и ответов.',
@@ -178,7 +178,7 @@ const PROJECTS = {
       subtitle: 'API contracts and integration scenarios',
       illustration: 'api-exchange',
       alt: 'Two LEGO sets connected to exchange parts',
-      intro: 'A unified API documentation and integration-analysis portfolio covering OpenAPI 3.1, Orders API, Navigation API, and the UMMS SOAP case with operation documentation, a SOAP Explorer, and a synthetic Test Stand.',
+      intro: 'A unified API documentation and integration-analysis portfolio covering OpenAPI 3.1, Orders API, and Navigation API.',
       tasks: [
         'Structure API and integration documentation.',
         'Review request and response schemas and parameters.',
