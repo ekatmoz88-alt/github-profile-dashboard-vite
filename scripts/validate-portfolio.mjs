@@ -74,8 +74,8 @@ check(!/[А-Яа-яЁё]/.test(englishProjectRegistry),
   'English project registry must not contain Russian-language text');
 
 check(
-  (showcase.match(/number: '[0-9]+'/g) || []).length === 20,
-  'The showcase must contain exactly ten RU and ten EN project cards',
+  (showcase.match(/number: '[0-9]+'/g) || []).length === 18,
+  'The showcase must contain exactly nine RU and nine EN project cards',
 );
 check(
   showcase.includes('portfolio-audit.html') && showcase.includes('Аудит структуры GitHub') && showcase.includes('GitHub repository audit'),
@@ -93,9 +93,14 @@ check(
 check(!showcase.includes('project.status'), 'Showcase must not render non-actionable status placeholders');
 check(showcase.includes('const destination = project.url || project.repoUrl;'), 'Every project card must use its live URL or repository URL as its click target');
 const publicCopy = showcase.replaceAll('https://umms-soap-reference.vercel.app/', '').replaceAll('https://github.com/ekatmoz88-alt/umms-local-stand', '');
-check(!publicCopy.includes('UMMS') && !publicCopy.includes('ППО «Территория»') && !publicCopy.includes('Дешифратор') && !publicCopy.includes('CORE_*'), 'Public showcase text contains internal system names or table prefixes');
-check((projectRegistry.match(/title: 'Synthetic SOAP Contract Lab'/g) || []).length === 2 &&
-  projectRegistry.includes("repoUrl: 'https://github.com/ekatmoz88-alt/legacy-soap-test-stand'"), 'Legacy SOAP card must link to the dedicated local stand repository');
+check(!publicCopy.includes('ППО «Территория»') && !publicCopy.includes('Дешифратор') && !publicCopy.includes('CORE_*'), 'Public showcase text contains restricted internal system names or table prefixes');
+check((projectRegistry.match(/title: 'API Documentation & Integration Analysis'/g) || []).length === 2 &&
+  projectRegistry.includes('UMMS SOAP') &&
+  projectRegistry.includes("url: 'https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/'"),
+  'UMMS SOAP materials must remain inside the unified API documentation project, not as a duplicate project card');
+check(!projectRegistry.includes('Synthetic SOAP Contract Lab') &&
+  !projectRegistry.includes('UMMS — SOAP Integration Analysis & Test Stand'),
+  'UMMS SOAP must not appear as a separate duplicate showcase project');
 check((projectRegistry.match(/title: 'API Documentation & Integration Analysis'/g) || []).length === 2, 'SOAP API reference must use the approved title in both languages');
 check(app.includes('<RolePortfolio />'), 'The homepage must render the project portfolio directly');
 check(!app.includes('showProjects'), 'The homepage must not hide project cards behind a separate projects route');
