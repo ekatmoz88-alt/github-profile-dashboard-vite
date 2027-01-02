@@ -70,6 +70,50 @@ const SOAP_OPERATIONS = [
   { id: 'rollbackChange', title: 'rollbackChange', desc: '200 · status=ROLLED_BACK · order previousState → newState → changeMetadata → reversalMetadata' }
 ];
 
+function buildSoapPayload(preset) {
+  const envelopeStart = '<?xml version="1.0" encoding="UTF-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ws="urn:example:legacy-soap:ws" xmlns:data="urn:example:legacy-soap:data"><soap:Body>';
+  const envelopeEnd = '</soap:Body></soap:Envelope>';
+  const operation = (name, inner = '') => envelopeStart + '<ws:' + name + '>' + inner + '</ws:' + name + '>' + envelopeEnd;
+
+  if (preset === 'findRecord') {
+    return operation('findRecord', '<arg0><in><data:recordId>DEMO-RECORD-001</data:recordId></in></arg0>');
+  }
+  if (preset === 'applyChange') {
+    return operation('applyChange', '<arg0><in><data:changeId>DEMO-CHANGE-001</data:changeId></in></arg0>');
+  }
+  if (preset === 'rollbackChange') {
+    return operation('rollbackChange', '<arg0><in><data:previousState>NEW</data:previousState><data:newState>APPLIED</data:newState><data:changeMetadata>DEMO-CHANGE-001</data:changeMetadata><data:reversalMetadata>DEMO-ROLLBACK-001</data:reversalMetadata></in></arg0>');
+  }
+  if (preset === 'invalid-xml') {
+    return envelopeStart + '<ws:findRecord><arg0></soap:Body></soap:Envelope>';
+  }
+  if (preset === 'invalid-namespace') {
+    return '<?xml version="1.0"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:bad="urn:wrong"><soap:Body><bad:findRecord/></soap:Body></soap:Envelope>';
+  }
+  if (preset === 'invalid-order') {
+    return operation('rollbackChange', '<arg0><in><data:newState>APPLIED</data:newState><data:previousState>NEW</data:previousState><data:changeMetadata>DEMO-CHANGE-001</data:changeMetadata><data:reversalMetadata>DEMO-ROLLBACK-001</data:reversalMetadata></in></arg0>');
+  }
+  if (preset === 'unknown-op') {
+    return operation('unknownOperation');
+  }
+  throw new Error('Unknown SOAP scenario: ' + preset);
+}
+
+function simulateSoapResult(preset) {
+  const fault = (message) => ({
+    status: 500,
+    body: '<?xml version="1.0" encoding="UTF-8"?>\\n<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><soap:Fault><faultcode>soap:Client</faultcode><faultstring>' + message + '</faultstring></soap:Fault></soap:Body></soap:Envelope>'
+  });
+  if (preset === 'findRecord') return { status: 200, body: '<ws:findRecordResponse>\\n  <return><out><totalCount>1</totalCount><record><recordId>DEMO-RECORD-001</recordId><label>Sample record</label><active>true</active></record></out></return>\\n</ws:findRecordResponse>' };
+  if (preset === 'applyChange') return { status: 200, body: '<ws:applyChangeResponse><return><status>APPLIED</status><simulation>true</simulation></return></ws:applyChangeResponse>' };
+  if (preset === 'rollbackChange') return { status: 200, body: '<ws:rollbackChangeResponse><return><status>ROLLED_BACK</status><simulation>true</simulation></return></ws:rollbackChangeResponse>' };
+  if (preset === 'invalid-xml') return fault('Opening and ending tag mismatch');
+  if (preset === 'invalid-namespace') return fault('Operation must use the synthetic WS namespace');
+  if (preset === 'invalid-order') return fault('Invalid change element order');
+  if (preset === 'unknown-op') return fault('Unsupported demonstration operation: unknownOperation');
+  return fault('Unknown SOAP scenario');
+}
+
 const SOAP_FAULTS = [
   { id: 'invalid-xml', title: 'Malformed XML', desc: '500 · soap:Client Fault' },
   { id: 'invalid-namespace', title: 'Invalid namespace', desc: '500 · soap:Client Fault' },
@@ -125,34 +169,34 @@ export default function RolePortfolio() {
   }, [githubData]);
 
   async function runSoapPost() {
-    if (!SOAP_ENDPOINT) {
-      setSoapStatus(copy.soapSkipped);
-      return;
-    }
     setSoapStatus(copy.soapChecking);
     setSoapLog('');
     try {
+      const payload = buildSoapPayload(soapPreset);
       const res = await fetch(SOAP_ENDPOINT, {
         method: 'POST',
         mode: 'cors',
-        headers: { 'Content-Type': 'text/xml; charset=utf-8', SOAPAction: '' },
-        body: '<?xml version="1.0" encoding="UTF-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body/></soap:Envelope>'
+        headers: { 'Content-Type': 'text/xml; charset=utf-8' },
+        body: payload
       });
-      const text = await res.text();
-      setSoapLog(text);
+      const responseText = await res.text();
+      setSoapLog(responseText || '(empty response)');
       setSoapStatus(res.ok ? `${copy.soapResponds} ${res.status}` : `${copy.soapFault} ${res.status}`);
     } catch (err) {
       setSoapStatus(copy.soapUnreachable);
-      setSoapLog(String(err));
+      setSoapLog(`Не удалось обратиться к ${SOAP_ENDPOINT}. Проверь, что локальный mock server запущен.\\n${String(err)}`);
     }
   }
 
   function simulateSoap() {
-    setSoapStatus('SIMULATION · local only · not connected');
-    setSoapLog(copy.soapSub);
+    const result = simulateSoapResult(soapPreset);
+    const selected = [...SOAP_OPERATIONS, ...SOAP_FAULTS].find((item) => item.id === soapPreset);
+    setSoapStatus(`SIMULATION · HTTP ${result.status} · ${selected?.title || soapPreset}`);
+    setSoapLog(result.body);
   }
 
   function resetSoap() {
+    setSoapPreset(SOAP_OPERATIONS[0].id);
     setSoapStatus(copy.soapStatusDefault);
     setSoapLog('');
   }
