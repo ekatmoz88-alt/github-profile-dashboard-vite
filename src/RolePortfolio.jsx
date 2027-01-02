@@ -172,7 +172,6 @@ export default function RolePortfolio() {
         <section className="hero profile-hero bauhaus-hero">
           <div className="bauhaus-hero-copy">
             <div className="bauhaus-identity">
-              <img className="profile-avatar" src="https://avatars.githubusercontent.com/u/334588904?v=4" alt="Kate Motsar" />
               <div>
                 <p className="eyebrow">{copy.eyebrow}</p>
                 <p className="profile-name">Kate Motsar</p>
