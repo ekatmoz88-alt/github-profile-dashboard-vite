@@ -32,17 +32,20 @@ const COPY = {
 };
 
 function categoryForProject(project) {
+  if (project.number === '02' || project.number === '04') return 'research';
   return project.kind === 'service' ? 'services' : 'docs';
 }
 
 const FILTERS = {
   ru: [
     { id: 'docs', label: 'Документация' },
-    { id: 'services', label: 'Сервисы и инструменты' },
+    { id: 'research', label: 'Проекты и исследования' },
+    { id: 'services', label: 'Реализация' },
   ],
   en: [
     { id: 'docs', label: 'Documentation' },
-    { id: 'services', label: 'Services & tools' },
+    { id: 'research', label: 'Projects & research' },
+    { id: 'services', label: 'Implementation' },
   ],
 };
 
@@ -78,7 +81,7 @@ export default function PortfolioShowcase({ language = 'ru' }) {
 
       </div>
 
-      <section className="chroma-featured" aria-label={language === 'ru' ? 'Избранные проекты' : 'Featured projects'}>
+      <section id="featured-projects" className="chroma-featured" aria-label={language === 'ru' ? 'Избранные проекты' : 'Featured projects'}>
         <div className="chroma-featured-copy">
           <span className="chroma-kicker">{language === 'ru' ? 'ИЗБРАННОЕ · 3 ПРОЕКТА' : 'SELECTED WORK · 3 PROJECTS'}</span>
           <p className="chroma-featured-index">{activeFeature?.number || '01'} <span>/ {String(visibleProjects.length).padStart(2, '0')}</span></p>
@@ -107,7 +110,7 @@ export default function PortfolioShowcase({ language = 'ru' }) {
         </div>
       </section>
 
-      <div className="chroma-project-toolbar">
+      <div id="project-catalog" className="chroma-project-toolbar">
         <div>
           <span className="chroma-kicker">{language === 'ru' ? 'КАТАЛОГ' : 'PROJECT INDEX'}</span>
           <h3>{activeFilter === 'docs' ? (language === 'ru' ? 'Документация и спецификации' : 'Documentation and specifications') : (language === 'ru' ? 'Сервисы и инструменты' : 'Services and tools')}</h3>
@@ -452,7 +455,7 @@ export default function PortfolioShowcase({ language = 'ru' }) {
         <span className="lego-audit-arrow" aria-hidden="true">↗</span>
       </a>
 
-      <section className="validation-method" aria-labelledby="validation-method-title">
+      <section id="validation-method" className="validation-method" aria-labelledby="validation-method-title">
         <h3 id="validation-method-title">{language === 'ru' ? 'Моя методика проверки' : 'My validation method'}</h3>
         <p>{language === 'ru' ? 'Проверка проходит по четырём слоям. Если данных недостаточно, это отмечается отдельно — пробелы не заполняются догадками.' : 'The review follows four layers. If evidence is missing, the gap is reported rather than filled with assumptions.'}</p>
         <ol>
