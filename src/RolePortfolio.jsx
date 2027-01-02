@@ -1,290 +1,303 @@
-const PROJECTS = {
-  ru: [
-    {
-      number: '01',
-      kind: 'documentation',
-      title: 'API Documentation & Integration Analysis',
-      url: 'https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/api-docs-portfolio-v2',
-      subtitle: 'API-контракты и интеграционные сценарии',
-      illustration: 'api-exchange',
-      alt: 'Два набора LEGO, соединённые для обмена деталями',
-      intro: 'Портфолио API-документации: OpenAPI 3.1, Orders API, Navigation API, проверка примеров и автоматические проверки в CI.',
-      tasks: ['Структурирую описание API и интеграционных сценариев.', 'Разбираю параметры, схемы запросов и ответов.', 'Сверяю документацию с примерами и контрактами.', 'Проверяю OpenAPI и JSON-примеры автоматическими инструментами.'],
-      plain: 'Документирую правила, по которым программы обмениваются данными.',
-    },
-    {
-      number: '02',
-      kind: 'documentation',
-      title: 'Oracle Global11',
-      hidden: true,
-      url: 'https://ekatmoz88-alt.github.io/global11-demo-data-platform/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/global11-demo-data-platform',
-      subtitle: 'Структура данных и каталог Oracle',
-      illustration: 'data-organizer',
-      alt: 'Отсортированные детали LEGO в органайзере',
-      intro: 'Кейс посвящён исследованию структуры данных: таблиц, связей, словаря данных и организации аналитических наборов.',
-      tasks: ['Исследую структуру схемы Oracle.', 'Описываю назначение таблиц и связи между ними.', 'Формирую словарь данных и карту сущностей.', 'Рассматриваю структуру данных для аналитической обработки OLAP.'],
-      plain: 'Систематизирую сведения о таблицах, полях и связях базы данных.',
-    },
-    {
-      number: '03',
-      kind: 'documentation',
-      title: 'Systems Architecture, API & AI QA Portfolio',
-      url: 'https://ekatmoz88-alt.github.io/ai-docs-portfolio/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/ai-docs-portfolio',
-      subtitle: 'Портал архитектуры ЭДО, OpenAPI 3.1 и детерминированного AI QA',
-      illustration: 'claim-verification',
-      alt: 'Утверждение проходит проверку по источнику, Git-якорям и результату верификации',
-      intro: 'Портал на Docusaurus: архитектура 8-модульного ЭДО, контракты OpenAPI 3.1, включая отдельную спецификацию User Profile & Consents API 3.1.0, линтинг Spectral и 13 автотестов pytest (без вызова LLM).',
-      tasks: ['Проверяю структуру записей по JSON Schema.', 'Сверяю commit, blob, диапазон строк и хэш строк.', 'Применяю правила ACV-METHOD 2.0.', 'Разделяю подтверждённые, неподтверждённые и конфликтующие утверждения.', 'Инструмент не вызывает LLM и не публикует материалы в GitHub.'],
-      plain: 'Проверяю, что у технического утверждения есть точный и воспроизводимый источник. User Profile & Consents API — документация, Soglasius — отдельный внешний сервис.'
-    },
-    {
-      number: '04',
-      kind: 'documentation',
-      title: 'Architecture Case Studies',
-      url: './architecture-case-studies.html',
-      subtitle: 'Архитектурные кейсы на основе репозиториев',
-      illustration: 'architecture-models',
-      alt: 'Несколько архитектурных моделей LEGO',
-      intro: 'Подборка кейсов по устройству программных систем: компоненты, интерфейсы, взаимодействия и архитектурные представления. Каждый кейс связан с исходным репозиторием и доступными артефактами.',
-      tasks: ['Изучаю структуру выбранных программных систем.', 'Выделяю компоненты и границы ответственности.', 'Показываю связи и последовательности взаимодействия.', 'Сверяю архитектурные описания с материалами репозитория.'],
-      plain: 'Показываю устройство системы через компоненты, связи и сценарии взаимодействия.',
-    },
-    {
-      number: '05',
-      kind: 'documentation',
-      title: 'Network Schedule Documentation',
-      url: 'https://ekatmoz88-alt.github.io/network-schedule-docs/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/network-schedule-docs',
-      subtitle: 'Сетевые протоколы, маршрутизация и расписания',
-      illustration: 'network',
-      alt: 'LEGO-сеть: узлы соединены каналами с центральным коммутатором, по каналам передаются пакеты',
-      intro: 'Документационный кейс по сетевым взаимодействиям: топологии SpaceWire и Ethernet, передача пакетов, wormhole routing, условия deadlock и распределение временных слотов.',
-      tasks: ['Описываю топологии SpaceWire и Ethernet.', 'Разбираю формат и движение пакетов, включая wormhole routing.', 'Фиксирую условия возникновения deadlock.', 'Анализирую расписание временных слотов и возможные конфликты.'],
-      plain: 'Объясняю сетевой обмен и ограничения, которые влияют на доставку пакетов.',
-    },
-    {
-      number: '06',
-      kind: 'service',
-      title: 'QuietGridLabs C4 Editor',
-      url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor',
-      subtitle: 'Редактор архитектурных представлений C4',
-      illustration: 'ducks',
-      alt: 'Жёлтые LEGO-утята соединены линиями и стрелками, показывающими связи между элементами архитектуры',
-      intro: 'Инструмент для визуального представления программной архитектуры. Позволяет размещать элементы системы, показывать связи между ними и рассматривать структуру на уровнях C4.',
-      tasks: ['Представляю компоненты системы отдельными элементами.', 'Задаю связи и направления взаимодействия.', 'Использую уровни C4 для разных архитектурных представлений.', 'Делаю структуру и зависимости наглядными.'],
-      plain: 'Собираю архитектурную картину из компонентов и связей.',
-    },
-    {
-      number: '07',
-      kind: 'service',
-      title: 'Synthetic SOAP Contract Lab',
-      url: 'https://legacy-soap-test-stand.vercel.app/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/legacy-soap-test-stand',
-      subtitle: 'Вымышленный SOAP 1.1 контракт и локальный Mock',
-      illustration: 'api-exchange',
-      alt: 'Синтетический SOAP-клиент, демонстрационный контракт и локальный Mock',
-      intro: 'Самостоятельный демонстрационный кейс с вымышленными операциями и namespace. Показывает структуру XML, обработку SOAP Fault и XSD-проверку синтетического ответа.',
-      tasks: ['Использую только вымышленные имена операций и namespace.', 'Проверяю порядок элементов в одном демонстрационном сценарии.', 'Воспроизвожу SOAP Fault и ошибки разбора XML.', 'Проверяю синтетический ответ по локальной XSD.', 'Не заявляю совместимость с внешним или клиентским сервисом.'],
-      plain: 'Показываю, как тестировать SOAP-сообщения без использования чужого API-контракта.',
-    },
-    {
-      number: '08',
-      kind: 'service',
-      title: 'Agentic AI Workbench',
-      repoUrl: 'https://github.com/ekatmoz88-alt/agentic-ai-workbench',
-      subtitle: 'Прототип многоэтапного AI-agent workflow',
-      illustration: 'agent-workbench',
-      alt: 'LEGO-блоки Analyst, Architect, Developer, Technical Writer и QA соединены в команду AI-агентов',
-      intro: 'Прототип рабочего процесса с пятью ролями: Analyst, Architect, Developer, Technical Writer и QA. Результаты этапов передаются дальше в виде типизированных артефактов.',
-      tasks: ['Реализованы пять ролей: Analyst, Architect, Developer, Technical Writer и QA.', 'Поддерживаются детерминированный demo-режим, локальная Ollama и удалённый LLM API.', 'Между этапами передаются типизированные артефакты.', 'AI Evaluation Lab помогает оценивать ответы на тестовых задачах.', 'Автоматическая оценка не заменяет проверку человеком.'],
-      plain: 'Прототип показывает, как организовать работу нескольких ИИ-агентов и проверять их результаты по этапам.',
-    },
-    {
-      number: '09',
-      kind: 'service',
-      title: 'Film Optics Analyzer',
-      url: './film-optics-analyzer.html',
-      repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
-      urlLabel: 'Открыть проект',
-      subtitle: 'Python-инструмент для расчёта тонкоплёночной оптики',
-      illustration: 'optics',
-      alt: 'Свет проходит через несколько тонких оптических слоёв',
-      intro: 'Open-source Python-приложение под лицензией MIT для расчёта оптических характеристик многослойных тонкоплёночных структур. Включает CLI, обработку файлов FilmMgr и настольный GUI.',
-      tasks: ['Читаю и разбираю файлы FilmMgr формата .dan.', 'Рассчитываю спектральные коэффициенты отражения R, пропускания T и поглощения A.', 'Сверяю результаты с контрольными примерами.', 'Поддерживаю CLI и графическое приложение.', 'Публикую Python-дистрибутивы и сборки GUI для Linux и Windows.'],
-      plain: 'Программа рассчитывает отражение, пропускание и поглощение света в многослойной структуре.',
-    },
-    {
-      number: '10',
-      title: 'АРМ «Дискриптор» — исследование и проверка основной работы',
-      url: './discriptor-app.html',
-      subtitle: 'Локальное приложение · SQLite · SOAP-интеграция',
-      illustration: 'api-exchange',
-      alt: 'Клиентское приложение, база данных и SOAP-сервис',
-      intro: 'Исследование и проверка основной работы существующего приложения: локальная база SQLite, HTTP API и обмен SOAP с отдельным тестовым симулятором.',
-      tasks: ['Проверяю доступность интерфейса и API приложения.', 'Проверяю подключение к основной базе данных без изменения её содержимого.', 'Проверяю отправку SOAP-запросов и получение ответов от локального тестового симулятора.', 'Разделяю подтверждённые проверки и ограничения тестового окружения.'],
-      plain: 'Проверяю, что основное приложение запускается, отвечает и может обмениваться тестовыми сообщениями.',
-    },
-    {
-      number: '11',
-      kind: 'service',
-      title: 'UMMS SOAP Test Stand',
-      url: '#soapDemo',
-      urlLabel: 'Открыть E2E',
-      subtitle: 'Локальный синтетический SOAP 1.1 мок',
-      illustration: 'api-exchange',
-      alt: 'Локальный SOAP-мок и три синтетические операции',
-      intro: 'Локальный синтетический мок SOAP 1.1: 3 операции — findRecord, applyChange, rollbackChange. Endpoint http://127.0.0.1:8099/mock. 4 автоматических Python-теста, 1 локальная XSD для findRecord. Не является подключением к реальному UMMS.',
-      tasks: ['findRecord → 200, findRecordResponse (DEMO-RECORD-001).', 'applyChange → 200, status=APPLIED.', 'rollbackChange → 200, status=ROLLED_BACK, порядок previousState → newState → changeMetadata → reversalMetadata.', 'Невалидный XML / namespace / порядок / неизвестная операция → 500, soap:Client Fault.', 'Локальный endpoint: http://127.0.0.1:8099/mock.'],
-      plain: 'Локальный синтетический мок SOAP 1.1 для проверки структуры XML и SOAP Fault. Не подключение к реальному UMMS.',
-    },
-  ],
-  en: [
-    {
-      number: '01',
-      kind: 'documentation',
-      title: 'API Documentation & Integration Analysis',
-      url: 'https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/api-docs-portfolio-v2',
-      subtitle: 'API contracts and integration scenarios',
-      illustration: 'api-exchange',
-      alt: 'Two LEGO sets connected to exchange parts',
-      intro: 'An API documentation portfolio with OpenAPI 3.1, Orders API, Navigation API, example validation, and automated CI checks.',
-      tasks: ['Structure API and integration documentation.', 'Review request and response schemas and parameters.', 'Compare documentation with examples and contracts.', 'Validate OpenAPI and JSON examples with automated tools.'],
-      plain: 'I document the rules that allow applications to exchange data.',
-    },
-    {
-      number: '02',
-      kind: 'documentation',
-      title: 'Oracle Global11',
-      hidden: true,
-      url: 'https://ekatmoz88-alt.github.io/global11-demo-data-platform/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/global11-demo-data-platform',
-      subtitle: 'Oracle data structures and catalogue',
-      illustration: 'data-organizer',
-      alt: 'LEGO bricks sorted in an organizer',
-      intro: 'A data-analysis case covering database structures, tables, relationships, data dictionaries, and analytical data organization.',
-      tasks: ['Explore the Oracle schema structure.', 'Describe table purposes and relationships.', 'Build a data dictionary and entity map.', 'Review data structures used for OLAP analytics.'],
-      plain: 'I organize information about database tables, fields, and relationships.',
-    },
-    {
-      number: '03',
-      kind: 'documentation',
-      title: 'Systems Architecture, API & AI QA Portfolio',
-      url: 'https://ekatmoz88-alt.github.io/ai-docs-portfolio/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/ai-docs-portfolio',
-      subtitle: 'Document-flow architecture, OpenAPI 3.1, and deterministic AI QA portal',
-      illustration: 'claim-verification',
-      alt: 'A claim is checked against a source, Git anchors, and a verification result',
-      intro: 'A Docusaurus portal combining 8-module document-flow diagrams, OpenAPI 3.1 contracts (including a separate User Profile & Consents API 3.1.0 specification), Spectral linting, and 13 fail-closed pytest checks.',
-      tasks: ['Validate claim records against JSON Schema.', 'Check commit, blob, line range, and line hash anchors.', 'Apply ACV-METHOD 2.0 verification rules.', 'Distinguish confirmed, unconfirmed, and conflicting claims.', 'The tool does not call an LLM or publish content to GitHub.'],
-      plain: 'I check whether a technical claim has a precise, reproducible source. User Profile & Consents API is documentation; Soglasius is a separate external service.'
-    },
-    {
-      number: '04',
-      kind: 'documentation',
-      title: 'Architecture Case Studies',
-      url: './architecture-case-studies.html',
-      subtitle: 'Repository-based architecture case studies',
-      illustration: 'architecture-models',
-      alt: 'Several LEGO architecture models',
-      intro: 'A collection of software architecture case studies covering components, interfaces, interactions, and architecture views. Each case links to its source repository and available artifacts.',
-      tasks: ['Study the structure of selected software systems.', 'Identify components and responsibility boundaries.', 'Describe relationships and interaction sequences.', 'Compare architecture descriptions with repository evidence.'],
-      plain: 'I explain systems through their components, relationships, and interaction scenarios.',
-    },
-    {
-      number: '05',
-      kind: 'documentation',
-      title: 'Network Schedule Documentation',
-      url: 'https://ekatmoz88-alt.github.io/network-schedule-docs/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/network-schedule-docs',
-      subtitle: 'Network protocols, routing, and scheduling',
-      illustration: 'network',
-      alt: 'LEGO network: nodes connected through channels to a central switch, with packets in transit',
-      intro: 'A technical documentation case covering SpaceWire and Ethernet topologies, packet transfer, wormhole routing, deadlock conditions, and time-slot allocation.',
-      tasks: ['Document SpaceWire and Ethernet topologies.', 'Describe packet structure and routing, including wormhole routing.', 'Record conditions that can lead to deadlock.', 'Analyze time-slot schedules and possible conflicts.'],
-      plain: 'I explain network data exchange and constraints that affect packet delivery.',
-    },
-    {
-      number: '06',
-      kind: 'service',
-      title: 'QuietGridLabs C4 Editor',
-      url: 'https://ekatmoz88-alt.github.io/quietgridlabs-c4-editor/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/quietgridlabs-c4-editor',
-      subtitle: 'C4 architecture diagram editor',
-      illustration: 'ducks',
-      alt: 'Yellow LEGO ducklings connected by lines and arrows that show architecture relationships',
-      intro: 'A tool for visualizing software architecture. It lets users place system elements, show their relationships, and represent the system at C4 levels.',
-      tasks: ['Represent system components as separate elements.', 'Define relationships and interaction directions.', 'Use C4 levels for different architecture views.', 'Make system structure and dependencies visible.'],
-      plain: 'I build an architecture view from system components and relationships.',
-    },
-    {
-      number: '07',
-      kind: 'service',
-      title: 'Synthetic SOAP Contract Lab',
-      url: 'https://legacy-soap-test-stand.vercel.app/',
-      repoUrl: 'https://github.com/ekatmoz88-alt/legacy-soap-test-stand',
-      subtitle: 'Fictional SOAP 1.1 contract and local Mock',
-      illustration: 'api-exchange',
-      alt: 'A synthetic SOAP client, demo contract, and local Mock',
-      intro: 'A self-contained demonstration built on invented operations and namespaces. It shows XML structure, SOAP Fault handling, and XSD validation of a synthetic response.',
-      tasks: ['Use invented operation names and namespace URIs only.', 'Check element ordering in one demonstration scenario.', 'Simulate SOAP Fault and XML parsing errors.', 'Validate a synthetic response against a local XSD.', 'Make no compatibility claim about an external or customer service.'],
-      plain: 'I demonstrate SOAP message testing without copying an external API contract.',
-    },
-    {
-      number: '08',
-      kind: 'service',
-      title: 'Agentic AI Workbench',
-      repoUrl: 'https://github.com/ekatmoz88-alt/agentic-ai-workbench',
-      subtitle: 'Multi-stage AI-agent workflow prototype',
-      illustration: 'agent-workbench',
-      alt: 'LEGO blocks representing Analyst, Architect, Developer, Technical Writer and QA agents',
-      intro: 'A workflow prototype with five roles: Analyst, Architect, Developer, Technical Writer, and QA. Outputs are passed between stages as typed artifacts.',
-      tasks: ['Implements five roles: Analyst, Architect, Developer, Technical Writer, and QA.', 'Supports deterministic demo, local Ollama, and remote LLM API modes.', 'Passes typed artifacts between workflow stages.', 'Includes an AI Evaluation Lab for test-task evaluation.', 'Automated scoring does not replace human review.'],
-      plain: 'A prototype showing how multiple AI agents can work in stages and have their outputs evaluated.',
-    },
-    {
-      number: '09',
-      kind: 'service',
-      title: 'Film Optics Analyzer',
-      url: './film-optics-analyzer.html',
-      repoUrl: 'https://github.com/ekatmoz88-alt/film-optics-analyzer',
-      urlLabel: 'Open project',
-      subtitle: 'Python tool for thin-film optical calculations',
-      illustration: 'optics',
-      alt: 'Light passing through several thin optical layers',
-      intro: 'An open-source Python application under the MIT license for calculating optical properties of multilayer thin-film structures. It includes a CLI, FilmMgr file handling, and a desktop GUI.',
-      tasks: ['Parse FilmMgr .dan project files.', 'Calculate spectral reflectance R, transmittance T, and absorption A.', 'Compare results with reference cases.', 'Provide a CLI and desktop GUI.', 'Publish Python distributions and GUI builds for Linux and Windows.'],
-      plain: 'The application calculates reflection, transmission, and absorption in multilayer structures.',
-    },
-    {
-      number: '10',
-      title: 'Discriptor Workstation — Core Application Review',
-      url: './discriptor-app.html',
-      subtitle: 'Local application · SQLite · SOAP integration',
-      illustration: 'api-exchange',
-      alt: 'Client application, database, and SOAP service',
-      intro: 'Review and verification of the existing application core: local SQLite database, HTTP API, and SOAP exchange with a separate test simulator.',
-      tasks: ['Check application interface and API availability.', 'Verify connection to the primary database without changing its contents.', 'Check SOAP request/response exchange with a local test simulator.', 'Separate verified checks from test-environment limitations.'],
-      plain: 'I check that the core application starts, responds, and exchanges test messages.',
-    },
-    {
-      number: '11',
-      kind: 'service',
-      title: 'UMMS SOAP Test Stand',
-      url: '#soapDemo',
-      urlLabel: 'Open E2E',
-      subtitle: 'Local synthetic SOAP 1.1 mock',
-      illustration: 'api-exchange',
-      alt: 'Local SOAP mock and three synthetic operations',
-      intro: 'Local synthetic SOAP 1.1 mock: 3 operations — findRecord, applyChange, rollbackChange. Endpoint http://127.0.0.1:8099/mock. 4 automated Python tests, 1 local XSD for findRecord. Not a connection to real UMMS.',
-      tasks: ['findRecord → 200, findRecordResponse (DEMO-RECORD-001).', 'applyChange → 200, status=APPLIED.', 'rollbackChange → 200, status=ROLLED_BACK, order previousState → newState → changeMetadata → reversalMetadata.', 'Malformed XML / namespace / order / unknown operation → 500, soap:Client Fault.', 'Local endpoint: http://127.0.0.1:8099/mock.'],
-      plain: 'A local synthetic SOAP 1.1 mock for XML structure checks and SOAP Fault handling. Not a connection to real UMMS.',
-    },
-  ],
+import { useEffect, useMemo, useState } from 'react';
+import PortfolioShowcase from './PortfolioShowcase';
+import BauhausCube from './BauhausCube';
+import { applyTheme, getStoredLanguage, getStoredTheme, saveLanguage } from './shared/preferences';
+
+const PAGE_COPY = {
+  ru: {
+    eyebrow: 'СИСТЕМНЫЙ АНАЛИЗ · API · ВЕРИФИКАЦИЯ ИИ',
+    title: 'Системный аналитик | Верификация API и ИИ-систем',
+    subtitle: 'Анализирую API-контракты и архитектуру, проверяю поведение программных и ИИ-систем по коду, тестам и доступным доказательствам. Фиксирую подтверждения, ограничения и риски.',
+    projects: '10 проектов',
+    focus: 'Software · AI verification',
+    stack: 'API · SQL · C4 · integrations',
+    languages: 'Языки',
+    languageNote: 'Языки репозиториев GitHub · доля по числу репозиториев, не по строкам кода.',
+    loading: 'Статистика появится после загрузки данных GitHub.',
+    footer: 'Портфолио: системный анализ и проверка ПО/ИИ · ekatmoz88-alt',
+    theme: 'Тема',
+    light: 'Светлая',
+    dark: 'Тёмная',
+    techWriting: 'Technical Writing ↗',
+    soapTitle: 'UMMS SOAP Test Stand — локальный синтетический мок',
+    soapSub: '3 операции: findRecord, applyChange, rollbackChange · endpoint http://127.0.0.1:8099/mock · 4 Python-теста · 1 XSD для findRecord',
+    soapStatusDefault: 'NOT CONNECTED · local simulation only',
+    soapSkipped: 'SKIPPED · no endpoint configured',
+    soapChecking: 'CHECKING · SOAP POST...',
+    soapResponds: 'ENDPOINT RESPONDS · HTTP',
+    soapFault: 'SOAP FAULT · HTTP',
+    soapUnreachable: 'ENDPOINT UNREACHABLE',
+    soapRun: 'Локальная симуляция',
+    soapCheck: 'Проверить реальный статус (SOAP POST)',
+    soapReset: 'Сбросить'
+  },
+  en: {
+    eyebrow: 'SYSTEMS ANALYSIS · API · AI VERIFICATION',
+    title: 'Systems Analyst | API & AI Systems Verification',
+    subtitle: 'I analyze API contracts and architecture, and verify software and AI systems against source code, tests, and available evidence. I document findings, limitations, and risks.',
+    projects: '10 projects',
+    focus: 'Software · AI verification',
+    stack: 'API · SQL · C4 · integrations',
+    languages: 'Languages',
+    languageNote: 'Languages used in public GitHub repositories · share by repository count, not lines of code.',
+    loading: 'Statistics will appear after GitHub data loads.',
+    footer: 'Portfolio: systems analysis and software/AI verification · ekatmoz88-alt',
+    theme: 'Theme',
+    light: 'Light',
+    dark: 'Dark',
+    techWriting: 'Technical Writing ↗',
+    soapTitle: 'UMMS SOAP Test Stand — local synthetic mock',
+    soapSub: '3 operations: findRecord, applyChange, rollbackChange · endpoint http://127.0.0.1:8099/mock · 4 Python tests · 1 XSD for findRecord',
+    soapStatusDefault: 'NOT CONNECTED · local simulation only',
+    soapSkipped: 'SKIPPED · no endpoint configured',
+    soapChecking: 'CHECKING · SOAP POST...',
+    soapResponds: 'ENDPOINT RESPONDS · HTTP',
+    soapFault: 'SOAP FAULT · HTTP',
+    soapUnreachable: 'ENDPOINT UNREACHABLE',
+    soapRun: 'Local simulation',
+    soapCheck: 'Check real status (SOAP POST)',
+    soapReset: 'Reset'
+  }
 };
 
-export default PROJECTS;
+const BASE = import.meta.env.BASE_URL;
+const PROFILE_URL = 'https://github.com/ekatmoz88-alt';
+const TECH_WRITING_URL = 'https://ekatmoz88-alt.github.io/technical-writing-portfolio/';
+const SOAP_ENDPOINT = 'http://127.0.0.1:8099/mock';
+
+const SOAP_OPERATIONS = [
+  { id: 'findRecord', title: 'findRecord', desc: '200 · findRecordResponse (DEMO-RECORD-001)' },
+  { id: 'applyChange', title: 'applyChange', desc: '200 · status=APPLIED' },
+  { id: 'rollbackChange', title: 'rollbackChange', desc: '200 · status=ROLLED_BACK · order previousState → newState → changeMetadata → reversalMetadata' }
+];
+
+const SOAP_FAULTS = [
+  { id: 'invalid-xml', title: 'Malformed XML', desc: '500 · soap:Client Fault' },
+  { id: 'invalid-namespace', title: 'Invalid namespace', desc: '500 · soap:Client Fault' },
+  { id: 'invalid-order', title: 'Invalid rollback order', desc: '500 · soap:Client Fault' },
+  { id: 'unknown-op', title: 'Unknown operation', desc: '500 · soap:Client Fault' }
+];
+
+function formatDate(value) {
+  if (!value) return '—';
+  return new Date(value).toLocaleDateString('ru-RU', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+export default function RolePortfolio() {
+  const [language, setLanguage] = useState(() => getStoredLanguage());
+  const [theme, setTheme] = useState(() => getStoredTheme());
+  const [cubeMode, setCubeMode] = useState(false);
+  const copy = PAGE_COPY[language];
+  const [githubData, setGithubData] = useState(null);
+
+  const [soapPreset, setSoapPreset] = useState(SOAP_OPERATIONS[0].id);
+  const [soapStatus, setSoapStatus] = useState(copy.soapStatusDefault);
+  const [soapLog, setSoapLog] = useState('');
+
+  useEffect(() => { applyTheme(theme); }, [theme]);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${BASE}data/github.json`)
+      .then((response) => {
+        if (!response.ok) throw new Error('GitHub data is unavailable');
+        return response.json();
+      })
+      .then((data) => {
+        if (active) setGithubData(data);
+      })
+      .catch(() => {
+        // Keep the empty-state fallback when GitHub data is unavailable.
+      });
+    return () => { active = false; };
+  }, []);
+
+  const languages = useMemo(() => {
+    if (!githubData?.repositories) return [];
+    const counts = githubData.repositories.reduce((result, repository) => {
+      if (repository.language && !repository.private) {
+        result[repository.language] = (result[repository.language] || 0) + 1;
+      }
+      return result;
+    }, {});
+    const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
+    return Object.entries(counts)
+      .map(([name, count]) => ({ name, count, percent: Math.round((count / total) * 100) }))
+      .sort((a, b) => b.count - a.count);
+  }, [githubData]);
+
+  async function runSoapPost() {
+    if (!SOAP_ENDPOINT) {
+      setSoapStatus(copy.soapSkipped);
+      return;
+    }
+    setSoapStatus(copy.soapChecking);
+    setSoapLog('');
+    try {
+      const res = await fetch(SOAP_ENDPOINT, {
+        method: 'POST',
+        mode: 'cors',
+        headers: { 'Content-Type': 'text/xml; charset=utf-8', SOAPAction: '' },
+        body: '<?xml version="1.0" encoding="UTF-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body/></soap:Envelope>'
+      });
+      const text = await res.text();
+      setSoapLog(text);
+      setSoapStatus(res.ok ? `${copy.soapResponds} ${res.status}` : `${copy.soapFault} ${res.status}`);
+    } catch (err) {
+      setSoapStatus(copy.soapUnreachable);
+      setSoapLog(String(err));
+    }
+  }
+
+  function simulateSoap() {
+    setSoapStatus('SIMULATION · local only · not connected');
+    setSoapLog(copy.soapSub);
+  }
+
+  function resetSoap() {
+    setSoapStatus(copy.soapStatusDefault);
+    setSoapLog('');
+  }
+
+  return (
+    <div className="app-shell">
+      <header className="topbar">
+        <a className="brand" href={BASE}>PORTFOLIO <span>／ SYSTEMS ANALYSIS</span></a>
+        <div className="topbar-right">
+          <button type="button" className="theme-toggle" aria-pressed={theme === "dark"} onClick={() => setTheme((current) => current === "light" ? "dark" : "light")}>{copy.theme}: {theme === "light" ? copy.light : copy.dark}</button>
+          <a className="github-link" href={TECH_WRITING_URL} target="_blank" rel="noopener noreferrer">{copy.techWriting}</a>
+          <a className="github-link" href={PROFILE_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </header>
+
+      <main className="dashboard">
+        <section className="hero profile-hero bauhaus-hero">
+          <div className="bauhaus-hero-copy">
+            <div className="bauhaus-identity">
+              <img className="profile-avatar" src="https://avatars.githubusercontent.com/u/334588904?v=4" alt="Kate Motsar" />
+              <div>
+                <p className="eyebrow">{copy.eyebrow}</p>
+                <p className="profile-name">Kate Motsar</p>
+              </div>
+            </div>
+            <h1 className="bauhaus-title">SYSTEMS ANALYST</h1>
+            <p className="bauhaus-subtitle">{copy.subtitle}</p>
+            <div className="bauhaus-career-path" aria-label="Technical Writing to Systems Analysis to AI Systems Verification">
+              <span>Technical Writing</span>
+              <span className="bauhaus-path-arrow" aria-hidden="true">→</span>
+              <span>Systems Analysis</span>
+              <span className="bauhaus-path-arrow" aria-hidden="true">→</span>
+              <span>AI Systems Verification</span>
+            </div>
+            <div className="profile-metrics">
+              <span>{copy.projects}</span>
+              <span>{copy.focus}</span>
+              <span>{copy.stack}</span>
+            </div>
+          </div>
+
+          <div className="bauhaus-hero-art">
+            <div className="hero-cube-card">
+              <svg className="hero-cube" viewBox="0 0 240 220" role="img" aria-labelledby="hero-cube-title">
+                <title id="hero-cube-title">{language === 'ru' ? 'Куб проектов в стиле Баухаус' : 'Bauhaus project cube'}</title>
+                <path d="M120 18 211 68 120 119 29 68Z" fill="#eaf5fa" stroke="#718d9b" strokeWidth="2"/>
+                <path d="M29 68 120 119V205L29 153Z" fill="#c6e4f0" stroke="#718d9b" strokeWidth="2"/>
+                <path d="M211 68 120 119V205L211 153Z" fill="#dceef5" stroke="#718d9b" strokeWidth="2"/>
+                <path d="m120 18 0 101M29 68l91 51 91-51" fill="none" stroke="#718d9b" strokeWidth="1.5" opacity=".8"/>
+                <path d="m67 47 53 29 53-29" fill="none" stroke="#e28a72" strokeWidth="8" strokeLinecap="round"/>
+                <path d="M55 111 101 137v38l-46-26Z" fill="#f2c56b" opacity=".95"/>
+                <path d="M139 137 185 111v38l-46 26Z" fill="#7fb5c9" opacity=".95"/>
+                <circle cx="120" cy="68" r="13" fill="#e28a72" stroke="#fff" strokeWidth="3"/>
+                <path d="m120 119 0 86" fill="none" stroke="#718d9b" strokeWidth="1.5" opacity=".6"/>
+              </svg>
+              <p>{language === 'ru' ? '10 проектов · одна карта' : '10 projects · one map'}</p>
+              <button type="button" className="cube-launch" aria-pressed={cubeMode} onClick={() => setCubeMode((current) => !current)}>
+                {cubeMode ? (language === 'ru' ? 'Вернуться к карточкам' : 'Back to project cards') : (language === 'ru' ? 'Исследовать 3D-куб ↗' : 'Explore the 3D cube ↗')}
+              </button>
+            </div>
+          </div>
+
+          <div className="hero-controls bauhaus-hero-controls">
+            <div className="hero-language-switch" role="group" aria-label="Portfolio language">
+              <button type="button" className={language === 'ru' ? 'active' : ''} aria-pressed={language === 'ru'} onClick={() => setLanguage(saveLanguage('ru'))}>Русский</button>
+              <button type="button" className={language === 'en' ? 'active' : ''} aria-pressed={language === 'en'} onClick={() => setLanguage(saveLanguage('en'))}>English</button>
+            </div>
+            <a className="github-link" href={PROFILE_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </section>
+
+        {/* The ten project cards and their methodology come first. */}
+        <div className="portfolio-showcase">
+          {cubeMode
+            ? <BauhausCube language={language} />
+            : <PortfolioShowcase language={language} />}
+        </div>
+
+        {/* SOAP block: 3 operations + 4 faults, local endpoint only */}
+        <section className="portfolio-data-footer" aria-label="UMMS SOAP test stand" id="soapDemo">
+          <aside className="side-column">
+            <section className="panel" aria-labelledby="soap-title">
+              <div className="panel-heading">
+                <h2 id="soap-title">{copy.soapTitle}</h2>
+              </div>
+              <p className="panel-note">{copy.soapSub}</p>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
+                {SOAP_OPERATIONS.map((op) => (
+                  <button
+                    key={op.id}
+                    type="button"
+                    onClick={() => setSoapPreset(op.id)}
+                    aria-pressed={soapPreset === op.id}
+                  >
+                    {op.title}
+                  </button>
+                ))}
+                {SOAP_FAULTS.map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setSoapPreset(f.id)}
+                    aria-pressed={soapPreset === f.id}
+                  >
+                    {f.title}
+                  </button>
+                ))}
+              </div>
+              <p className="panel-note">{soapStatus}</p>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
+                <button type="button" onClick={simulateSoap}>{copy.soapRun}</button>
+                <button type="button" onClick={runSoapPost}>{copy.soapCheck}</button>
+                <button type="button" onClick={resetSoap}>{copy.soapReset}</button>
+              </div>
+              {soapLog ? <pre className="soap-log">{soapLog}</pre> : null}
+            </section>
+          </aside>
+        </section>
+
+        {/* GitHub repository list and language statistics stay below the portfolio showcase. */}
+        <section className="portfolio-data-footer" aria-label="GitHub language statistics">
+          <aside className="side-column">
+          <section className="panel" aria-labelledby="languages-title">
+            <div className="panel-heading">
+              <h2 id="languages-title">{copy.languages}</h2>
+            </div>
+            <p className="panel-note">{copy.languageNote}</p>
+            {languages.length ? languages.map((language) => (
+              <div className="language-row" key={language.name}>
+                <div><span>{language.name}</span><strong>{language.percent}% · {language.count}</strong></div>
+                <div className="bar-track"><span style={{ width: `${language.percent}%` }} /></div>
+              </div>
+            )) : <p className="empty-state">{copy.loading}</p>}
+          </section>
+          </aside>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <span>{copy.footer}</span>
+        <a href={TECH_WRITING_URL} target="_blank" rel="noopener noreferrer">Technical Writing ↗</a>
+        <a href="https://www.linkedin.com/in/kate-motsar-b56974267/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </footer>
+    </div>
+  );
+}
